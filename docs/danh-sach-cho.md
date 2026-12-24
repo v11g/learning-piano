@@ -35,12 +35,12 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Buông đôi tay nhau ra, Sơn Tùng M-TP
 - [x] Chúng ta không thuộc về nhau, Sơn Tùng M-TP
 - [x] Ngày mai người ta lấy chồng, Thành Đạt
-- [x] Giá như anh là em, Lệ Quyên
-- [ ] Kẻ say tình, Quốc Thiên
+- [ ] Giá như anh là em, Lệ Quyên (đã xem, chưa đủ hai nguồn)
+- [x] Kẻ say tình, Quốc Thiên
 - [ ] Diễm xưa, Trịnh Công Sơn (nhạc sĩ) (đã xem, chưa đủ hai nguồn)
 - [x] Bài thánh ca buồn, Nguyễn Vũ (nhạc sĩ)
 - [x] Người ấy, Trịnh Thăng Bình
-- [x] Khi người lớn cô đơn, Phạm Hồng Phước
+- [ ] Khi người lớn cô đơn, Phạm Hồng Phước (đã xem, chưa đủ hai nguồn)
 - [x] Mưa tháng sáu, Văn Mai Hương
 - [x] Sài Gòn đau lòng quá, Hứa Kim Tuyền, Hoàng Duyên
 - [x] Em không sai, chúng ta sai, ERIK
@@ -74,7 +74,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 夜空中最亮的星, 逃跑计划
 - [x] 你，好不好？, 周興哲
 - [x] 以後別做朋友, 周興哲
-- [ ] 暮色回响, 吉星出租
+- [x] 暮色回响, 吉星出租
 - [x] 孤勇者, 陈奕迅
 - [x] 跳楼机, LBI利比
 - [x] 太陽與地球, 盧廣仲
@@ -87,7 +87,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 像晴天像雨天, 汪苏泷
 - [ ] 任性, 五月天 (đã xem, chưa đủ hai nguồn)
 - [x] 至少还有你, 林忆莲
-- [x] 成都, 赵雷
+- [ ] 成都, 赵雷 (đã xem, chưa đủ hai nguồn)
 - [x] 平凡之路, 朴树
 - [x] 如果可以, 韋禮安
 - [x] 年少有为, 李荣浩
@@ -96,21 +96,21 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 
 ## Hàn Quốc
 
-- [ ] 꿈꾸던 어른이 되었나요?, 머무르
+- [ ] 꿈꾸던 어른이 되었나요?, 머무르 (đã xem, chưa đủ hai nguồn)
 - [x] 첫눈처럼 너에게 가겠다, 에일리
 - [x] 모든 날, 모든 순간, 폴킴
 - [x] 밤편지, 아이유
 - [x] 너의 모든 순간, 성시경
-- [ ] 생각을 멈추다 보면, 최유리
+- [ ] 생각을 멈추다 보면, 최유리 (đã xem, chưa đủ hai nguồn)
 - [x] 봄날, 방탄소년단
 - [x] 주저하는 연인들을 위해, 잔나비
 - [x] 사랑하게 될 거야, 한로로
 - [x] 나는 반딧불, 황가람
-- [ ] 널, 이소라
+- [ ] 널, 이소라 (đã xem, chưa đủ hai nguồn)
 - [x] 비와 당신, 이무진
 - [x] Drowning, WOODZ
 - [x] 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지, AKMU
-- [ ] 모르시나요, 조째즈
+- [ ] 모르시나요, 조째즈 (đã xem, chưa đủ hai nguồn)
 - [x] 사랑하게 될 줄 알았어, 전미도
 - [x] 걱정말아요 그대, 이적
 - [x] 아로하, 조정석
@@ -125,16 +125,16 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 오늘도 빛나는 너에게, 마크툽 (MAKTUB) feat. 이라온
 - [x] 사랑인가 봐, 멜로망스
 - [x] 사랑은 늘 도망가, 임영웅
-- [x] 처음부터 너와 나, 볼빨간사춘기
+- [ ] 처음부터 너와 나, 볼빨간사춘기 (đã xem, chưa đủ hai nguồn)
 - [x] 어른, Sondia (손디아)
 - [x] 시작, 가호 (Gaho)
 - [x] 이 사랑, 다비치
 - [x] Beautiful, Crush
 - [x] 고백, 델리스파이스
-- [x] 사랑하기 때문에, 유재하
+- [ ] 사랑하기 때문에, 유재하 (đã xem, chưa đủ hai nguồn)
 - [x] 내게 사랑이 뭐냐고 물어본다면, 로이킴
-- [x] 너에게 닿기를, 10CM
-- [x] APT., 로제 (ROSÉ), Bruno Mars
+- [ ] 너에게 닿기를, 10CM (đã xem, chưa đủ hai nguồn)
+- [ ] APT., 로제 (ROSÉ), Bruno Mars (đã xem, chưa đủ hai nguồn)
 - [x] 너에게 난, 나에게 넌, 자전거 탄 풍경
 - [ ] Must Have Love, SG워너비, 브라운아이드걸스 (đã xem, chưa đủ hai nguồn)
 - [x] 응급실, 이지 (izi)
@@ -167,7 +167,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] ハッピーエンド, back number
 - [x] Soranji, Mrs. GREEN APPLE
 - [x] ケセラセラ, Mrs. GREEN APPLE
-- [ ] lulu., Mrs. GREEN APPLE
+- [x] lulu., Mrs. GREEN APPLE
 - [x] 糸, 中島みゆき
 - [x] 小さな恋のうた, MONGOL800
 - [x] シンデレラボーイ, Saucy Dog
@@ -175,7 +175,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] さよならエレジー, 菅田将暉
 - [x] 君はロックを聴かない, あいみょん
 - [x] 群青, YOASOBI
-- [x] 宿命, Official髭男dism
+- [ ] 宿命, Official髭男dism (đã xem, chưa đủ hai nguồn)
 - [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS
 - [x] 帰ろう, 藤井風
 - [x] 正解, RADWIMPS
@@ -197,7 +197,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Die With A Smile, Lady Gaga, Bruno Mars
 - [x] So Easy (To Fall in Love), Olivia Dean
 - [ ] Risk It All, Bruno Mars (đã xem, chưa đủ hai nguồn)
-- [ ] Die on This Hill, Sienna Spiro (đã xem, chưa đủ hai nguồn)
+- [x] Die on This Hill, Sienna Spiro
 - [x] When I Was Your Man, Bruno Mars
 - [x] Piano Man, Billy Joel
 - [x] Imagine, John Lennon
@@ -245,18 +245,18 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Never Enough, Loren Allred
 - [x] Over the Rainbow, Judy Garland
 - [x] Can You Feel the Love Tonight, Elton John
-- [x] I See the Light, Mandy Moore, Zachary Levi
+- [ ] I See the Light, Mandy Moore, Zachary Levi (đã xem, chưa đủ hai nguồn)
 - [x] What Was I Made For?, Billie Eilish
 - [x] Always Remember Us This Way, Lady Gaga
 - [x] 美丽的神话, 成龙, 金喜善
 - [x] Beauty and the Beast, Céline Dion, Peabo Bryson
 - [x] A Whole New World, Peabo Bryson, Regina Belle
-- [ ] Another Day of Sun, La La Land Cast (đã xem, chưa đủ hai nguồn)
+- [x] Another Day of Sun, La La Land Cast
 - [ ] Someone in the Crowd, Emma Stone, Callie Hernandez, Sonoya Mizuno, Jessica Rothe
 - [x] I Will Always Love You, Whitney Houston
 - [x] You've Got a Friend in Me, Randy Newman
 - [x] Iris, Goo Goo Dolls
-- [ ] She Used to Be Mine, Sara Bareilles (đã xem, chưa đủ hai nguồn)
+- [x] She Used to Be Mine, Sara Bareilles
 - [x] Once Upon a December, Liz Callaway
 - [ ] Remember Me, Miguel, Natalia Lafourcade
 - [ ] For Good, Cynthia Erivo, Ariana Grande (đã xem, chưa đủ hai nguồn)
@@ -264,17 +264,17 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] (Everything I Do) I Do It for You, Bryan Adams
 - [x] I Don't Want to Miss a Thing, Aerosmith
 - [ ] Do You Want to Build a Snowman?, Kristen Bell, Agatha Lee Monn, Katie Lopez (đã xem, chưa đủ hai nguồn)
-- [ ] Colors of the Wind, Judy Kuhn (đã xem, chưa đủ hai nguồn)
+- [x] Colors of the Wind, Judy Kuhn
 - [x] Reflection, Lea Salonga
 - [ ] Go the Distance, Michael Bolton (đã xem, chưa đủ hai nguồn)
 - [x] Moon River, Audrey Hepburn
-- [ ] Steal The Show, Lauv
-- [ ] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried (đã xem, chưa đủ hai nguồn)
-- [ ] The Climb, Miley Cyrus (đã xem, chưa đủ hai nguồn)
+- [x] Steal The Show, Lauv
+- [x] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried
+- [x] The Climb, Miley Cyrus
 - [x] You'll Be in My Heart, Phil Collins
 - [x] Stand by Me, Ben E. King
 - [ ] いつも何度でも, 木村弓
 - [ ] 君をのせて, 井上あずみ
-- [ ] Hopelessly Devoted to You, Olivia Newton-John (đã xem, chưa đủ hai nguồn)
-- [ ] Edelweiss, Christopher Plummer, Julie Andrews (đã xem, chưa đủ hai nguồn)
+- [x] Hopelessly Devoted to You, Olivia Newton-John
+- [x] Edelweiss, Christopher Plummer, Julie Andrews
 - [x] Rainbow Connection, Kermit the Frog (Jim Henson)
