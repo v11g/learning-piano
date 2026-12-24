@@ -439,7 +439,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .summary small { font-weight: 400; font-size: 13px; color: var(--muted); }
   .control-options { position: absolute; z-index: 2; right: max(8px, env(safe-area-inset-right)); bottom: calc(100% + 8px); display: none; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, calc(100% - 16px)); padding: 14px; border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(12, 13, 18, 0.35); }
   .control-options.open { display: grid; }
-  .control-options .choice, .control-options .speed { grid-column: 1 / -1; }
+  .control-options .choice, .control-options .speed, .control-options > button:last-child { grid-column: 1 / -1; }
   .control-options .speed input { flex: 1; }
 }
 /* Điện thoại: nút phụ chỉ còn biểu tượng */
@@ -456,6 +456,9 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   /* Gọi nút ra giữa bài: hàng nút nằm trên vùng nốt rơi, phím đàn vẫn bấm được */
   .focused:not(.bare) > .controls { top: var(--stage-top, 50%); bottom: auto; }
   .bare > .controls { display: none; }
+  .control-options { grid-template-columns: repeat(6, 1fr); width: min(660px, calc(100% - 16px)); }
+  .control-options .choice { grid-column: span 3; }
+  .control-options > button, .control-options > button:last-child { grid-column: span 2; }
   .listening { top: calc(13px - var(--top-bar, 48px)); }
   .sheet { overflow: visible; }
   .practice-top { flex-wrap: nowrap; padding-block: 2px; }
