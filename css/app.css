@@ -152,6 +152,7 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .also { margin-top: 28px; }
 .also li { margin-top: 6px; }
 .degrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; margin-top: 12px; }
+.keys-visual > .row { margin-top: 14px; }
 .degree { flex-direction: column; gap: 0; padding: 8px; }
 .degree small { font-weight: 400; color: var(--muted); }
 .degree b { font-size: 24px; font-weight: 800; }
@@ -162,7 +163,7 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .check-step { color: var(--muted); font-size: 15px; }
 .check { position: relative; }
 .check .coach { padding-inline: 0; text-align: left; min-height: 48px; }
-.check-notation { position: relative; height: 210px; overflow: hidden; color: var(--ink); }
+.check-notation { position: relative; height: 230px; overflow: hidden; color: var(--ink); }
 .check-count { position: absolute; right: 28px; top: 12px; font-size: 64px; line-height: 1; font-weight: 800; color: var(--right); }
 .check .branch { background: var(--ground); }
 .flat-keyboard [data-state="hit"] rect { fill: #12a566; }

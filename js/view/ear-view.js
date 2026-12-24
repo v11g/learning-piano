@@ -25,7 +25,7 @@ export function earView(root, ear, random = Math.random) {
   const slots = h("ol.slots", { hidden: !ear.loops });
   const answers = h("div.answers");
   const actions = h("div.row");
-  const card = h("section.check", progress, slots, coach, answers, keyboard.root, actions);
+  const card = h("section.check", progress, slots, coach, answers, actions, keyboard.root);
   const options = ear.pool ?? ["major", "minor"];
   let round = 0, right = 0, asked = 0, question, given, locked = true, timer = 0, recent = [];
 
@@ -51,7 +51,9 @@ export function earView(root, ear, random = Math.random) {
   }
   function draw() {
     slots.replaceChildren(...(ear.loops ? question.map((name, i) => h(`li${locked && given.length === 4 ? (given[i] === name ? ".right" : ".wrong") : ""}`, h("b", given[i] ?? "?"), locked && given.length === 4 && given[i] !== name && h("small", name))) : []));
+    const focused = [...answers.children].indexOf(document.activeElement);
     answers.replaceChildren(...options.map((name) => h("button.answer", { type: "button", disabled: locked, onclick: () => answer(name) }, NAMES[name] ?? name)));
+    if (focused >= 0) answers.children[focused].focus({ preventScroll: true });
     actions.replaceChildren(
       h("button", { type: "button", onclick: () => play() }, icon("ear"), h("span", "Nghe lại")),
       h("button", { type: "button", onclick: () => play({ broken: true }) }, "Nghe rải từng nốt"),

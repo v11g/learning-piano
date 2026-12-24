@@ -21,9 +21,12 @@ const go = async (hash) => {
   await settle();
   await settle();
   run(0.1);
+  noStrayWords();
 };
 const heard = (midis, at = clock.time) => hub.dispatchEvent(new CustomEvent("heard", { detail: fromKeys(at, midis) }));
 const button = (text) => [...app.querySelectorAll("button")].find((b) => b.textContent.includes(text));
+/** replaceChildren in thẳng null, false ra chữ: soát mọi màn hình đã qua. */
+const noStrayWords = () => assert.doesNotMatch(app.textContent, /\b(null|undefined|NaN|false|true)\b/);
 const coach = () => app.querySelector(".coach").textContent;
 const midisOf = (step) => [...new Set(step.notes.map((n) => n.midi))];
 
@@ -271,6 +274,7 @@ test("kiểm tra đầu vào: chơi đúng hết thì qua mọi phần và đư�
   }
   Math.random = random;
   assert.equal(app.querySelectorAll(".check .branch").length, 2);
+  noStrayWords();
   button("Chọn Cổ điển").click();
   assert.equal(settings.branch, "co-dien");
   assert.equal(settings.start, "staccato");
@@ -293,6 +297,7 @@ test("kiểm tra đầu vào: đọc nốt đúng thì sang phần sau, chưa h�
   assert.equal(app.querySelector(".check h2").textContent, PLACEMENT[1].title);
   button("Chưa học phần này").click();
   assert.match(app.querySelector(".check h2").textContent, /Bắt đầu từ bài 2/);
+  noStrayWords();
   button("Vào bài 2").click();
   assert.equal(settings.start, "do-dai-not");
 });
@@ -308,6 +313,7 @@ test("kiểm tra đầu vào: nghe nhầm thì được thử lại, không bị
     heard([midi]);
   }
   Math.random = random;
+  noStrayWords();
   assert.match(coach(), /0\/4 chỗ đúng ngay lần đầu\. Micro cũng có thể nghe nhầm/);
   assert.ok(button("Thử lại") && button("Phần này tôi biết rồi") && button("Học từ bài 1"));
 });
@@ -382,6 +388,7 @@ test("luyện nghe: đủ câu, chấm đúng, lưu kết quả, bấm lại tr�
         clock.time += 2;
         heard(SOUND.C);
       } else find(ear.pool ? (round === 3 ? "F" : "C") : round === 3 ? "Thứ" : "Trưởng").click();
+      assert.doesNotMatch(host.textContent, /null|undefined|false/);
       (find("Câu sau") ?? find("Xem kết quả")).click();
     }
     assert.match(host.querySelector(".check h2").textContent, ear.loops ? /20\/20/ : /9\/10/, ear.id);

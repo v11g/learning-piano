@@ -29,7 +29,7 @@ export function placementView(root) {
   const coach = h("p.coach", { role: "status", "aria-live": "polite" });
   const actions = h("div.row");
   let index = 0;
-  let score, steps, session, keyboard, tempo, wrongs, firstAt, frame = 0, timer = 0, phase = "idle";
+  let score, steps, session, keyboard, tempo, wrongs, firstAt, frame = 0, timer = 0, phase = "idle", played = false;
 
   const say = (text, tone = "") => {
     coach.textContent = text;
@@ -51,7 +51,7 @@ export function placementView(root) {
     keyboard = flatKeyboard(...rangeFor([48, 72, ...midis]), { onKey: (midi) => hub.press(midi) });
     card.replaceChildren(
       h("p.check-step", `Phần ${index + 1} trên ${PLACEMENT.length}`),
-      h("h2", part.title), h("p", part.ask), host, count, coach, keyboard.root, actions);
+      h("h2", part.title), h("p", part.ask), host, count, coach, actions, keyboard.root);
     notation.render(score, { hands, names: false, fingers: "none" });
     session = new WaitSession(steps);
     wrongs = 0;
@@ -59,7 +59,7 @@ export function placementView(root) {
     phase = part.kind === "read" ? "read" : "ready";
     if (phase === "read") {
       mark();
-      say(hub.ready ? "Bấm nốt đang sáng." : "Bật micro hoặc nối đàn điện. Bấm phím trên màn hình cũng được.");
+      say(hub.ready || played ? "Bấm nốt đang sáng." : "Bật micro hoặc nối đàn điện. Bấm phím trên màn hình cũng được.");
       buttons();
     } else {
       say("Bấm Bắt đầu, nghe đếm một ô rồi vào.");
@@ -144,7 +144,7 @@ export function placementView(root) {
     const run = () => {
       const t = now();
       for (; zero + beat * beatSeconds < Math.min(end, t + 0.15); beat++) playClick(zero + beat * beatSeconds, beat % score.beats === 0);
-      const left = Math.ceil((zero - t) / beatSeconds);
+      const left = Math.min(score.beats, Math.ceil((zero - t) / beatSeconds));
       count.hidden = left <= 0;
       if (left > 0) count.textContent = left;
       notation.follow(Math.max(0, (t - zero) / spt));
@@ -182,7 +182,7 @@ export function placementView(root) {
     }
     card.replaceChildren(
       h("h2", `Bắt đầu từ bài ${lesson.number}: ${lesson.title}`), h("p", lesson.goal),
-      lesson.number > 12 ? h("p", h("a", { href: "#/bai/gam-do" }, "Bài 12"), " dạy luồn ngón. Trang không nghe được số ngón, nên xem qua nếu bạn chưa quen.") : null,
+      lesson.number > 12 ? h("p", h("a", { href: "#/bai/gam-do" }, "Bài 12"), " dạy luồn ngón. Trang không nghe được số ngón, nên xem qua nếu bạn chưa quen.") : "",
       h("div.row", h("button.primary", { type: "button", onclick: () => go(lesson) }, `Vào bài ${lesson.number}`), h("button", { type: "button", onclick: () => open(0) }, "Làm lại từ đầu")));
     card.querySelector("button").focus({ preventScroll: true });
   }
@@ -204,6 +204,7 @@ export function placementView(root) {
     count.hidden = true;
   }
   hub.addEventListener("heard", ({ detail }) => {
+    played = true;
     if (phase === "read") read(detail);
     else if (phase === "rhythm") rhythm(detail);
   }, { signal });

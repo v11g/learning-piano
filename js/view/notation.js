@@ -230,6 +230,11 @@ export class Notation {
           if (up) top = Math.min(top, topY - 2 - room);
           else low = Math.max(low, topY + 2 + room);
         }
+        if (event.staccato) {
+          // chấm nảy nằm ở phía đầu nốt, chừa chỗ để số ngón không đè lên
+          if (note.getStemDirection() > 0) low += 9;
+          else top -= 9;
+        }
         const x = note.getAbsoluteX() + 6;
         const fresh = event.pitches.filter((p) => !p.tied);
         if (view.fingers !== "none") {

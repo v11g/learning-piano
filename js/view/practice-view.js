@@ -288,7 +288,7 @@ export class PracticeView {
     const origin = pickup ? measure.end : from;
     const lead = Math.ceil((this.score.measure + origin - from) / beat);
     const zero = now() + 0.25 + (lead * beat - (origin - from)) * spt;
-    this.clock = { zero, from, spt, origin, until: this.loop ? this.score.measures[this.loop[1]].end : this.score.length };
+    this.clock = { zero, from, spt, origin, lead, until: this.loop ? this.score.measures[this.loop[1]].end : this.score.length };
     this.nextBeat = -lead;
     this.beatsPerBar = this.score.measure / beat;
     this.tempoSteps = this.steps.slice(a, b);
@@ -379,7 +379,7 @@ export class PracticeView {
         if (this.click || tick < from) playClick(at, accent);
         this.nextBeat++;
       }
-      const left = Math.ceil((from - this.tick) / beat);
+      const left = Math.min(this.clock.lead, Math.ceil((from - this.tick) / beat));
       this.count.hidden = left <= 0;
       if (left > 0) this.count.textContent = left;
       for (const { step, midis } of this.tempo.expire(t - (hub.midiNames.length ? 0 : LISTEN_LAG))) {
