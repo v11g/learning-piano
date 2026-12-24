@@ -4,7 +4,7 @@ import { drillRecord, earRecord } from "../store.js";
 import { h } from "./dom.js";
 
 export function drillsView(root) {
-  const list = (items) => h("ul.drills", items.map(([href, title, best]) => h("li", h("a", { href }, h("span", title), h("small", best)))));
+  const list = (items) => h("ul.drills", items.map(([href, title, best]) => h("li", h("a", { href }, h("span", title), best ? h("small", best) : null))));
   root.replaceChildren(h("main.drills-page",
     h("header.page-top", h("h1", "Luyện tập")),
     h("div.cards",

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xem thử ở cỡ khác</title>
+<meta name="robots" content="noindex">
+<!-- Mở ứng dụng trong khung cỡ điện thoại, máy tính bảng: khung.html?rong=390&cao=844&may=android&nen=dark#/lo-trinh -->
+<style>body{margin:0;background:#7d8a93}iframe{display:block;border:0;background:#fff}</style>
+</head>
+<body>
+<script>
+const ask = new URLSearchParams(location.search);
+const frame = document.createElement("iframe");
+frame.title = "Ứng dụng";
+frame.width = ask.get("rong") ?? 390;
+frame.height = ask.get("cao") ?? 844;
+frame.style.colorScheme = ask.get("nen") ?? "light";
+frame.src = `../${location.hash || "#/"}`;
+const AGENTS = { android: "Mozilla/5.0 (Linux; Android 15) Chrome Mobile", iphone: "Mozilla/5.0 (iPhone) Safari" };
+frame.onload = () => {
+  const inside = frame.contentWindow;
+  if (!AGENTS[ask.get("may")]) return;
+  Object.defineProperty(inside.navigator, "userAgent", { value: AGENTS[ask.get("may")] });
+  inside.dispatchEvent(new inside.Event("hashchange"));
+};
+document.body.append(frame);
+</script>
+</body>
+</html>

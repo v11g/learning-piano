@@ -96,11 +96,10 @@ export class Shell {
     const { lesson } = this.#now;
     const shown = lesson ?? next;
     const at = this.tree.scrollTop;
-    if (lesson) this.#open.set(partOf(lesson).id, true);
     this.tree.replaceChildren(...PARTS.map((part) => {
       const lessons = lessonsOf(part.branch);
       const states = lessons.map(lessonProgress);
-      const group = h("details", { open: this.#open.get(part.id) ?? part.id === partOf(shown).id },
+      const group = h("details", { open: (lesson && part === partOf(lesson)) || (this.#open.get(part.id) ?? part === partOf(shown)) },
         h("summary", h("span", part.title), part.branch && part.branch === chosenBranch()?.id ? h("small", "đang theo") : "", h("small.count", `${states.filter((s) => s.complete).length}/${lessons.length}`)),
         h("ol.side-keys", lessons.map((l, i) => {
           const state = states[i];
@@ -110,15 +109,15 @@ export class Shell {
               h("b", String(l.number)), h("span", l.title),
               state.complete ? [icon("check"), h("span.sr", "Đã xong")] : state.started ? h("small", `${state.done}/${state.total}`) : null));
         })));
-      group.addEventListener("toggle", () => this.#open.set(part.id, group.open));
+      group.firstChild.addEventListener("click", () => this.#open.set(part.id, !group.open)); // chỉ nhớ nhóm người dùng tự mở, tự đóng
       return group;
     }));
     this.tree.scrollTop = at;
     // Bài đang mở nằm ngoài khung nhìn của thanh bên thì kéo vào
     const mark = this.tree.querySelector("[aria-current]") ?? this.tree.querySelector(".next a");
     if (mark && this.tree.clientHeight) {
-      const top = mark.offsetTop - this.tree.offsetTop;
-      if (top < at || top > at + this.tree.clientHeight - 60) this.tree.scrollTop = top - this.tree.clientHeight / 3;
+      const top = mark.getBoundingClientRect().top - this.tree.getBoundingClientRect().top; // tính từ mép trên khung nhìn
+      if (top < 44 || top > this.tree.clientHeight - 60) this.tree.scrollTop += top - this.tree.clientHeight / 3;
     }
   }
 }
