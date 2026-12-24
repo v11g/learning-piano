@@ -109,6 +109,12 @@ function struckAgain(heard, midi, played) {
   return heard.rise(midi) >= (heard.glitch ? 9 : THRESHOLDS.riseRepeat);
 }
 
+/**
+ * Hai nốt cách nhau một quãng tám trong cùng một lần bấm gần như chồng khít lên nhau, micro khó tách.
+ * Nghe ra một nốt thì nhận luôn nốt kia. Phím từ MIDI thì vẫn đòi đủ.
+ */
+const octaves = (heard, need, hits) => (heard.exact ? [] : need.filter((m) => !hits.includes(m) && (hits.includes(m - 12) || hits.includes(m + 12))));
+
 const unique = (notes) => [...new Set(notes.map((n) => n.midi))];
 
 /** Chế độ chờ: đứng yên ở một bước cho tới khi đủ nốt đúng. */
@@ -172,6 +178,8 @@ export class WaitSession {
     // Vẫn xét cả những nốt đã có: gõ lại cả hợp âm thì tính lần mới.
     const { hits, wrongs: strangers } = judge(heard, this.need, ignore);
     const fresh = hits.filter((m) => !(this.recent.has(m) && heard.time - this.recent.get(m) < 0.12) && (this.got.has(m) || struckAgain(heard, m, this.played)));
+    const also = heard.exact ? [] : (this.steps[step].also ?? []).map((n) => n.midi).filter((m) => heard.evidence(m) >= THRESHOLDS.hit && struckAgain(heard, m, this.played));
+    fresh.push(...octaves(heard, this.need, [...fresh, ...also]));
     for (const m of fresh) this.got.set(m, heard.time);
     const advanced = this.missing.length === 0;
     const suspects = strangers.filter((m) => credible(heard, m, this.played));
@@ -257,6 +265,12 @@ export class TempoSession {
       this.items[step].notes.set(m, offset);
       this.at = Math.max(this.at, step);
       result.hits.push({ midi: m, step, offset });
+      const { notes } = this.items[step];
+      for (const pair of octaves(heard, [...notes.keys()], [m])) {
+        if (notes.get(pair) !== null || hits.includes(pair)) continue;
+        notes.set(pair, offset);
+        result.hits.push({ midi: pair, step, offset });
+      }
     }
     if (result.hits.length) this.drift = 0.5 * this.drift + 0.5 * median(result.hits.map((h) => h.offset));
     for (const m of [...hits, ...suspects]) this.played.add(m, heard.time);
@@ -306,7 +320,8 @@ export class TempoSession {
         for (let n = 1; n <= Math.min(4, j); n++) {
           const event = heard[j - n];
           if (heard[j - 1].time - event.time > ROLL || Math.abs(event.time - it.time - lag) > this.reach) break;
-          for (const m of judge(event.heard, need).hits) if (!event.stale.has(m)) notes.set(m, event.time - it.time);
+          const hits = judge(event.heard, need).hits.filter((m) => !event.stale.has(m));
+          for (const m of [...hits, ...octaves(event.heard, need, hits)]) notes.set(m, event.time - it.time);
           if (!notes.size) continue;
           let gain = 0;
           for (const offset of notes.values()) gain += 1 - 0.3 * (Math.abs(offset - lag) / this.reach);

@@ -126,3 +126,31 @@ test("bài dày hợp âm: micro chấm giai điệu và chỗ đổi hợp âm,
   assert.ok(session.hear(fromKeys(3, [72, 54, 57, 64])).advanced);
   assert.equal(session.cleanSteps, 2);
 });
+
+test("quãng tám bấm cùng lúc: micro nghe ra một nốt là đủ, MIDI vẫn đòi cả hai", async () => {
+  const { fromAudio, fromKeys, TempoSession, WaitSession } = await import("../js/practice/match.js");
+  const step = [{ notes: [{ midi: 60 }, { midi: 72 }] }];
+  const mic = (time, midis) => fromAudio({ time, probs: Array.from({ length: 60 }, (_, i) => (midis.includes(i + 40) ? 0.95 : 0)) }, 40);
+  assert.ok(new WaitSession(step).hear(mic(1, [72])).advanced);
+  assert.ok(!new WaitSession([{ notes: [{ midi: 60 }, { midi: 67 }] }]).hear(mic(1, [67])).advanced);
+  assert.ok(!new WaitSession(step).hear(fromKeys(1, [72])).advanced);
+  for (const [heard, missed] of [[mic(1, [60]), 0], [fromKeys(1, [60]), 1]]) {
+    const tempo = new TempoSession([{ time: 1, ...step[0] }], 1);
+    tempo.hear(heard);
+    assert.equal(tempo.summary().missed.length, missed);
+  }
+});
+
+test("nốt trầm gõ dồn trên một phím: micro chỉ chấm lần đầu, giai điệu lặp thì vẫn chấm đủ", async () => {
+  const { buildScore, mainSteps, stepsFor } = await import("../js/practice/score.js");
+  const main = mainSteps(stepsFor(buildScore({ id: "x", time: "3/8", absolute: true, R: "e''8 e'' e'' |", L: "a,16 a, a, a, a, a, |" }), "RL"));
+  assert.deepEqual(main.map((s) => s.notes.map((n) => n.midi)), [[76, 45], [76], [76]]);
+});
+
+test("chùm hai chia đều ba móc đơn, nốt móc bốn được nhận", async () => {
+  const { buildScore, QUARTER } = await import("../js/practice/score.js");
+  const { steps, measures } = buildScore({ id: "x", time: "3/8", absolute: true, R: "\\d { c'8 e' } | c'8. d'64 e' f' g' a' b' c'' d'' r16 |" });
+  assert.deepEqual(steps.slice(0, 3).map((s) => s.start / QUARTER), [0, 0.75, 1.5]);
+  assert.equal(steps[4].start - steps[3].start, QUARTER / 16);
+  assert.equal(measures.length, 2);
+});

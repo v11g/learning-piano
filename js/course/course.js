@@ -9,6 +9,7 @@
  */
 import { BOTH, LEFT, RIGHT, demo, ly, rhythm } from "./course-parts.js";
 import { TRUNG_CAP_STAGES } from "./course-trung-cap.js";
+import { CAO_CAP_STAGES } from "./course-cao-cap.js";
 
 /** Ba cấp, học lần lượt. Cấp sau mở khi đạt bài kiểm tra của cấp trước, xem levels.js. */
 export const LEVELS = [
@@ -17,6 +18,12 @@ export const LEVELS = [
     branches: {
       "dem-hat": "Vòng ii V I, vỏ hợp âm, rải và đệm dồn nhịp, bass đi, đàn giai điệu cùng hợp âm, sang giọng giữa bài.",
       "co-dien": "Burgmüller, Satie, Schumann và hai prelude của Chopin, thêm quãng ba đôi và quãng tám.",
+    },
+  },
+  { id: "cao-cap", title: "Cao cấp", common: "Phần chung", about: "Gam ở mọi giọng, đa nhịp, quãng tám, ba tầng tiếng, rồi Chopin, Bach và Mozart.",
+    branches: {
+      "dem-hat": "Hợp âm chín, thay hợp âm, stride, ragtime, gospel, câu nối, ứng tác, và một bài soạn trọn vẹn.",
+      "co-dien": "Für Elise trọn bài, Bach, Sonata Ánh trăng, Träumerei, Nocturne của Chopin, Clair de lune.",
     },
   },
 ];
@@ -321,6 +328,7 @@ export const STAGES = [
     ],
   },
   ...TRUNG_CAP_STAGES,
+  ...CAO_CAP_STAGES,
 ];
 
 export const LESSONS = STAGES.flatMap((stage, i) => stage.lessons.map((lesson) => ({ ears: [], also: [], ...lesson, stage: i, branch: stage.branch ?? null, level: stage.level ?? "so-cap" })));
@@ -344,6 +352,8 @@ export const EARS = [
   { id: "vong-bon", title: "Vòng bốn hợp âm", pool: ["C", "F", "G", "Am"], rounds: 5, loops: ["C G Am F", "C Am F G", "Am F C G", "C F G C", "C F C G", "F G C Am", "Am G F G", "C G F C"] },
   { id: "mau-bay", title: "Bốn màu hợp âm bảy", kinds: ["maj7", "7", "m7", "m7b5"], rounds: 12 },
   { id: "vong-hai-nam-mot", title: "Vòng hợp âm bảy", pool: ["Dm7", "G7", "Cmaj7", "Am7"], rounds: 5, loops: ["Dm7 G7 Cmaj7 Am7", "Cmaj7 Am7 Dm7 G7", "Am7 Dm7 G7 Cmaj7", "Dm7 G7 Am7 Cmaj7", "Cmaj7 Dm7 G7 Am7", "Dm7 Am7 G7 Cmaj7"] },
+  { id: "mau-chin", title: "Bốn màu hợp âm chín", kinds: ["maj9", "9", "m9", "7b9"], rounds: 12 },
+  { id: "vong-thay-the", title: "G7 hay Db7", pool: ["Dm7", "G7", "Db7", "Cmaj7", "Am7"], rounds: 5, loops: ["Am7 Dm7 G7 Cmaj7", "Am7 Dm7 Db7 Cmaj7", "Cmaj7 Am7 Dm7 G7", "Cmaj7 Am7 Dm7 Db7", "Dm7 G7 Cmaj7 Am7", "Dm7 Db7 Cmaj7 Am7"] },
 ];
 export const lessonOfEar = (id) => LESSONS.find((l) => l.ears.includes(id));
 

@@ -119,6 +119,19 @@ test("người đã biết chơi: đạt hết bài kiểm tra thì mở cấp s
   assert.ok(LESSONS.every(isOpen));
 });
 
+test("Cao cấp chỉ mở khi qua cả Sơ cấp lẫn Trung cấp", async () => {
+  const saved = exportProgress();
+  const all = JSON.parse(saved);
+  importProgress(JSON.stringify({ ...all, tests: { "so-cap": all.tests["so-cap"] } }));
+  assert.ok(unlocked("trung-cap") && !unlocked("cao-cap"));
+  for (const hash of ["#/bai/anh-trang", "#/bai/ragtime/maple-leaf-1/RL", "#/nghe-hop-am/mau-chin", "#/kiem-tra/cao-cap"]) {
+    await go(hash);
+    assert.match(app.querySelector(".locked-card").textContent, /Cao cấp mở khi bạn qua Trung cấp/, hash);
+  }
+  importProgress(saved);
+  assert.ok(unlocked("cao-cap"));
+});
+
 test("tiến độ cũ và tệp cũ không có bài kiểm tra vẫn dùng được", async () => {
   assert.equal(JSON.parse(exportProgress()).pieces.joy.runs, 1);
   importProgress(JSON.stringify({ version: 1, pieces: { joy: best(1) }, settings: { branch: "dem-hat" } }));

@@ -8,6 +8,7 @@
  *   c4~ c                  dấu nối
  *   c4-.                   nảy ngón (staccato)
  *   \t { c8 e g }          chùm ba (3 nốt trong thời gian của 2)
+ *   \d { c8 e }            chùm hai trong nhịp kép (2 nốt trong thời gian của 3)
  *   \clef treble           đổi khóa giữa bài (treble hoặc bass)
  *   s4                     chừa chỗ trống trong bè thứ hai (không vẽ dấu lặng)
  *   |                      vạch nhịp, chỉ để dễ đọc và để kiểm tra
@@ -25,11 +26,11 @@ const SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 export const NOTE_NAMES = ["Đô", "Rê", "Mi", "Fa", "Sol", "La", "Si"];
 
 const NOTE = /^([a-g])(isis|eses|is|es|s)?([',]*)[!?]?/;
-const DURATION = /^(16|32|1|2|4|8)(\.*)/;
-const TOKEN = /\\clef\s+(?:treble|bass)|\\t|\{|\}|\||q[^\s{}|]*|<[^>]*>[^\s{}|]*|[^\s{}|]+/g;
+const DURATION = /^(16|32|64|1|2|4|8)(\.*)/;
+const TOKEN = /\\clef\s+(?:treble|bass)|\\[td](?![a-z])|\{|\}|\||q[^\s{}|]*|<[^>]*>[^\s{}|]*|[^\s{}|]+/g;
 
 /** @typedef {{midi:number, step:number, alter:number, octave:number, finger:number|null, tied:boolean, id:string}} Pitch */
-/** @typedef {{start:number, ticks:number, base:number, dots:number, rest:boolean, hidden:boolean, wholeRest:boolean, triplet:number|null, clef:string|null, staccato:boolean, tieNext:boolean, pitches:Pitch[], id:string}} Event */
+/** @typedef {{start:number, ticks:number, base:number, dots:number, rest:boolean, hidden:boolean, wholeRest:boolean, triplet:number|null, tuplet:2|3|null, clef:string|null, staccato:boolean, tieNext:boolean, pitches:Pitch[], id:string}} Event */
 
 export function midiOf(step, alter, octave) {
   return 12 * (octave + 1) + SEMITONES[step] + alter;
@@ -63,6 +64,7 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
   let dots = 0;
   let triplet = null;
   let triplets = 0;
+  let tuplet = null;
   let chord = null;
   let tied = new Set();
   let clef = null; // null: khóa mặc định của tay đó
@@ -96,12 +98,12 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
     }
     let ticks = WHOLE / base;
     for (let d = 0, half = ticks / 2; d < dots; d++, half /= 2) ticks += half;
-    if (triplet !== null) ticks = (ticks * 2) / 3;
+    if (tuplet) ticks *= tuplet === 3 ? 2 / 3 : 3 / 2;
     const repeat = Number(/^\*(\d+)/.exec(tail)?.[1] ?? 1);
     for (let i = 0; i < repeat; i++) {
       const id = `${prefix}${events.length}`;
       events.push({
-        id, start: time, ticks, base, dots, triplet,
+        id, start: time, ticks, base, dots, triplet, tuplet,
         rest: pitches.length === 0, hidden: false, wholeRest: false, clef,
         staccato: tail.includes("-."), tieNext: tail.includes("~"),
         pitches: pitches.map((p, k) => ({ ...p, tied: tied.has(p.midi), id: `${id}-${k}` })),
@@ -116,9 +118,12 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
   for (const [token] of text.matchAll(TOKEN)) {
     if (token === "|") bars.push(time);
     else if (token.startsWith("\\clef")) clef = token.split(/\s+/)[1];
-    else if (token === "\\t") triplet = triplets++;
+    else if (token === "\\t" || token === "\\d") {
+      triplet = triplets++;
+      tuplet = token === "\\t" ? 3 : 2;
+    }
     else if (token === "{") continue;
-    else if (token === "}") triplet = null;
+    else if (token === "}") triplet = tuplet = null;
     else if (token[0] === "r") add([], token.slice(1));
     else if (token[0] === "s") add([], token.slice(1), { hidden: true });
     else if (token[0] === "R") add([], token.slice(1), { wholeRest: true });
@@ -266,6 +271,8 @@ export function stepsFor(score, hands) {
 export function mainSteps(steps) {
   const last = {}; // hợp âm gần nhất của mỗi tay
   const list = [];
+  let at = -Infinity; // lúc tay trái bấm gần nhất
+  let drone = false; // đang gõ dồn trên một phím
   for (const step of steps) {
     const needed = [];
     const sounding = { ...last }; // đang vang ở mỗi tay
@@ -274,6 +281,13 @@ export function mainSteps(steps) {
       const outer = step.notes.filter((n) => n.hand === hand).sort((a, b) => (hand === "R" ? b.midi - a.midi : a.midi - b.midi));
       if (!outer.length) continue;
       last[hand] = outer.map((n) => n.midi);
+      if (hand === "L") {
+        // Nốt trầm gõ dồn trên một phím: tiếng trước còn ngân, micro không đếm được từng lần gõ
+        const same = outer.length === 1 && sounding.L?.length === 1 && sounding.L[0] === outer[0].midi;
+        drone = same && (drone || step.start - at <= QUARTER / 2);
+        at = step.start;
+        if (drone) continue;
+      }
       if (outer.length === 1) {
         // Tay kia vừa đánh đúng phím này trong hợp âm thì không phân biệt được là tay nào
         if (!sounding[hand === "R" ? "L" : "R"]?.includes(outer[0].midi)) needed.push(outer[0]);

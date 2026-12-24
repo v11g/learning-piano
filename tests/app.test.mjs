@@ -492,7 +492,7 @@ test("luyện nghe: đủ câu, chấm đúng, lưu kết quả, bấm lại tr�
         assert.match(host.querySelector(".coach").textContent, /nghe ra G/);
         clock.time += 2;
         heard(SOUND.C);
-      } else if (ear.kinds) find(round === 3 ? "Át bảy" : "Trưởng bảy").click();
+      } else if (ear.kinds) find((round === 3 ? "Át " : "Trưởng ") + (ear.kinds[0] === "maj9" ? "chín" : "bảy")).click();
       else find(ear.pool ? (round === 3 ? "F" : "C") : round === 3 ? "Thứ" : "Trưởng").click();
       assert.doesNotMatch(host.textContent, /null|undefined|false/);
       (find("Câu sau") ?? find("Xem kết quả")).click();

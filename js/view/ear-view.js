@@ -10,10 +10,10 @@ import { inputBar } from "./input-bar.js";
 import { flatKeyboard } from "./visuals.js";
 
 /** Nốt trầm rồi ba nốt tay phải, các thế gần nhau. */
-const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69], F: [41, 60, 65, 69], Dm7: [50, 60, 65, 69], G7: [43, 59, 65, 67], Cmaj7: [48, 59, 64, 67], Am7: [45, 60, 64, 67] };
-const NAMES = { major: "Trưởng", minor: "Thứ", maj7: "Trưởng bảy", 7: "Át bảy", m7: "Thứ bảy", m7b5: "Nửa giảm" };
+const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69], F: [41, 60, 65, 69], Dm7: [50, 60, 65, 69], G7: [43, 59, 65, 67], Cmaj7: [48, 59, 64, 67], Am7: [45, 60, 64, 67], Db7: [49, 59, 65, 68] };
+const NAMES = { major: "Trưởng", minor: "Thứ", maj7: "Trưởng bảy", 7: "Át bảy", m7: "Thứ bảy", m7b5: "Nửa giảm", maj9: "Trưởng chín", 9: "Át chín", m9: "Thứ chín", "7b9": "Át chín giáng" };
 /** Các nốt của một màu hợp âm, tính từ nốt gốc. */
-const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], maj7: [0, 4, 7, 11], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10] };
+const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], maj7: [0, 4, 7, 11], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10], maj9: [0, 4, 7, 11, 14], 9: [0, 4, 7, 10, 14], m9: [0, 3, 7, 10, 14], "7b9": [0, 4, 7, 10, 13] };
 const SPREAD = 1.2; // giây, để gom các nốt của một hợp âm gõ rải
 
 export function earView(root, ear, random = Math.random, back = "#/luyen") {
@@ -145,7 +145,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
   const best = earRecord(ear.id)?.best;
   root.replaceChildren(h("main.listen",
     h("header.lesson-top", h("a.icon-button", { href: back, "aria-label": "Quay lại" }, icon("back")),
-      h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : ear.kinds ? "Trang chơi một hợp âm bảy, bạn chọn màu của nó." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
+      h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : ear.kinds ? "Trang chơi một hợp âm, bạn chọn màu của nó." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
     card, input && h("section.check-manual", h("h2", "Trả lời bằng đàn"), input)));
   progress.textContent = `${ear.rounds} câu`;
   say("Bấm để nghe câu đầu.");

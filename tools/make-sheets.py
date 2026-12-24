@@ -75,6 +75,7 @@ def voice(piece, name):
     # Chùm ba chia cho hai tay: số 3 chỉ ghi một lần, ở tay vào trước
     body = re.sub(r"\\t(?= \{ s)", lambda _: r"\once \omit TupletNumber \tuplet 3/2", piece[name])
     body = re.sub(r"\\t(?![a-z])", lambda _: r"\tuplet 3/2", body)
+    body = re.sub(r"\\d(?![a-z])", lambda _: r"\tuplet 2/3", body)
     return "{ %s }" % body if piece.get("absolute") else r"\relative c%s { %s }" % (mark, body)
 
 
@@ -222,7 +223,7 @@ def build(stages):
 
 
 def main():
-    stages = json.loads(subprocess.run(["node", "--input-type=module", "-e", JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    stages = json.loads(subprocess.run(["node", "--input-type=module", "-e", JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout.replace("ʻ", "‘"))  # phông in không có dấu ʻokina
     with tempfile.TemporaryDirectory() as name:
         folder = pathlib.Path(name)
         fonts(folder)

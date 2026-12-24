@@ -114,4 +114,55 @@ export const LEVEL_TESTS = {
       ]),
     },
   ],
+  "cao-cap": [
+    {
+      id: "doc-not", title: "Đọc nốt trong giọng bốn, năm dấu hóa", kind: "read", slow: 3, ask: "Tay phải một ô, tay trái một ô, có cả nốt ngoài khuông.",
+      make: (r) => one(r, [["E", 4, false, 87, 51], ["B", 11, false, 82, 58], ["Ab", 8, true, 85, 49], ["Db", 1, true, 78, 54]].map(([key, tonic, flats, high, low]) => ({
+        key,
+        R: `${quarters(pick(scale(tonic, MAJOR, 57, 88), 4, r, high), flats)} | R1 |`,
+        L: `R1 | ${quarters(pick(scale(tonic, MAJOR, 36, 63), 4, r, low), flats)} |`,
+      }))),
+    },
+    {
+      id: "gam", title: "Gam nhiều phím đen, hai tay", kind: "read", slow: 1.2, ask: "Hai quãng tám, đi lên rồi đi xuống, hai tay song song.",
+      make: (r) => one(r, [["B", 59, 0], ["E", 64, 0], ["Ab", 56, 1], ["Db", 61, 1]].map(([key, low, flats]) => {
+        const up = [0, 12].flatMap((o) => MAJOR.map((s) => low + o + s)).concat(low + 24);
+        return { key, ...together(up, 12, Boolean(flats)) };
+      })),
+    },
+    {
+      id: "rai-bay", title: "Rải hợp âm bảy hai quãng tám", kind: "read", slow: 1.5, ask: "Bốn nốt mỗi vị trí rồi luồn ngón cái, hai tay song song.",
+      make: (r) => one(r, [["C", 55, "G7", [0, 4, 7, 10]], ["F", 60, "C7", [0, 4, 7, 10]], ["C", 62, "Dm7", [0, 3, 7, 10]], ["G", 57, "Am7", [0, 3, 7, 10]]].map(([key, low, chords, shape]) => (
+        { key, chords, ...together([...shape, ...shape.map((s) => s + 12), 24].map((s) => low + s), 24, key === "F") }))),
+    },
+    {
+      id: "nhip", title: "Chùm ba, móc đơn, móc kép", kind: "rhythm", ask: "Bấm phím Sol theo độ dài trên khuông. Phách đứng yên, chỉ cách chia đổi.",
+      make: (r) => ({ absolute: false, tempo: 60, R: one(r, [
+        ly`g'8 g \t { g g g } g4 \t { g8 g g } | g8 g g16 g g g g2 |`, ly`\t { g'8 g g } g8 g g16 g g g g4 | \t { g8 g g } g8 g g2 |`, ly`g'16 g g g g8 g \t { g g g } g4 | g8 g \t { g g g } g2 |`]) }),
+    },
+    {
+      id: "hai-choi-ba", title: "Hai chọi ba", kind: "read", slow: 2, ask: "Một tay chùm ba, một tay móc đơn, rồi đổi vai.",
+      make: (r) => one(r, [
+        { R: ly`\t { c'8 d' e' f' e' d' } e'4 g' | e'8 f' g' a' g'2 |`, L: ly`c8 g e g c4 e | \t { c8 g e f, c a, } c2 |` },
+        { key: "G", R: ly`b'8 a' g' a' b'4 d'' | \t { b'8 c'' d'' c'' b' a' } g'2 |`, L: ly`\t { g,8 d b, d a, fis, } g,4 b, | g,8 d d, d g,2 |` },
+        { key: "Am", R: ly`\t { a'8 b' c'' d'' c'' b' } c''4 e'' | c''8 b' a' gis' a'2 |`, L: ly`a,8 e d gis a,4 c | \t { a,8 e c e, b, gis, } a,2 |` },
+      ]),
+    },
+    {
+      id: "ba-tang", title: "Ba tầng tiếng", kind: "read", slow: 3.5, ask: "Giai điệu giữ phím, bè giữa đi nhỏ, tay trái giữ nốt trầm.",
+      make: (r) => one(r, [
+        { key: "Eb", R: ly`g'2 f' | es'1 |`, R2: ly`s8 bes es' bes s bes d' bes | s bes g bes g2 |`, L: ly`es2 bes, | es1 |` },
+        { key: "D", R: ly`a'2 g' | fis'1 |`, R2: ly`s8 d' fis' d' s cis' e' cis' | s d' a d' a2 |`, L: ly`d2 a, | d1 |` },
+        { key: "Cm", R: ly`g'2 as' | g'1 |`, R2: ly`s8 c' es' c' s c' f' c' | s c' es' c' es'2 |`, L: ly`c2 f, | c1 |` },
+      ]),
+    },
+    {
+      id: "hai-tay", title: "Đọc và chơi hai tay", kind: "read", slow: 2.5, ask: "Bốn ô, chơi một mạch, không dừng lại sửa.",
+      make: (r) => one(r, [
+        { key: "Ab", R: ly`es''4 c''8 des'' es'' as'' g'' f'' | es''8. des''16 c''4 bes'2 | des''8 c'' bes' as' g' bes' es'' des'' | c''1 |`, L: ly`as,8 es c es as, es c es | as, es c es es, bes, g bes, | bes, f es as, es, bes, es g | <as, es as>1 |` },
+        { key: "E", R: ly`gis'8 b' e'' dis'' cis'' b' a' gis' | fis'8. gis'16 a'4 b'2 | cis''8 b' a' gis' fis' a' dis' fis' | e'1 |`, L: ly`e,8 b, gis b, e, b, gis b, | b, fis dis fis e, b, gis b, | a, e cis' e b, fis a b, | <e, b, e>1 |` },
+        { key: "Fm", R: ly`c''4 f''8 e'' f'' c'' as' f' | g'8. as'16 bes'4 c''2 | des''8 c'' bes' as' g' bes' e' g' | f'1 |`, L: ly`f,8 c as c f, c as c | c g e g f, c as c | bes, f des f c g e c | <f, c f>1 |` },
+      ]),
+    },
+  ],
 };

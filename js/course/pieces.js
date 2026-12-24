@@ -3,6 +3,7 @@
  * Bài tập tự soạn cho giáo trình PDF; bài có `source` là nhạc thuộc phạm vi công cộng.
  * `tempo` là số phách mỗi phút ở tốc độ gốc (phách = nốt đen, hoặc nốt đen chấm trong nhịp 6/8).
  */
+import { CAO_CAP } from "./pieces-cao-cap.js";
 import { TRUNG_CAP } from "./pieces-trung-cap.js";
 
 const ly = String.raw;
@@ -677,6 +678,7 @@ export const PIECES = [
       <a-5 c-3 e-1>4 q | <a-5 d-2 f-1>4 q | <a-5 c-3 e-1>4 q | <a-5 d-2 f-1>4 q | e16-1 d c b a8-5-. r | <a'-5 e'-1>2 |`,
   },
   ...TRUNG_CAP,
+  ...CAO_CAP,
 ];
 
 export const pieceById = (id) => PIECES.find((p) => p.id === id);

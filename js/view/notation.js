@@ -6,7 +6,7 @@ import { NOTE_NAMES, QUARTER, voicesOf } from "../practice/score.js";
 
 const LETTERS = "cdefgab";
 const LEFT = 14;
-const NAMES = { 1: "w", 2: "h", 4: "q", 8: "8", 16: "16", 32: "32" };
+const NAMES = { 1: "w", 2: "h", 4: "q", 8: "8", 16: "16", 32: "32", 64: "64" };
 const SVG = "http://www.w3.org/2000/svg";
 
 const keyOf = (p) => `${LETTERS[p.step]}${{ 1: "#", "-1": "b", 2: "##", "-2": "bb" }[p.alter] ?? ""}/${p.octave}`;
@@ -165,7 +165,7 @@ export class Notation {
 
   /** Một bè trong một ô. stem: 0 là tự chọn chiều đuôi nốt. */
   #line(score, hand, voice, measure, { signs, map, stem }) {
-    const { StaveNote, GhostNote, ClefNote, Beam, Tuplet, Accidental, Dot, Articulation, Fraction } = Vex.Flow;
+    const { StaveNote, GhostNote, ClefNote, NoteSubGroup, Beam, Tuplet, Accidental, Dot, Articulation, Fraction } = Vex.Flow;
     const home = openingClef(score, hand);
     const all = voice.events;
     const events = all.filter((e) => e.start >= measure.start && e.start < measure.end);
@@ -174,11 +174,12 @@ export class Notation {
     const notes = events.map((event) => {
       // Dấu đổi khóa chỉ viết ở bè chính, bè kia đi theo
       const clef = voice.prefix === hand ? event.clef ?? home : this.#clefAt(score, hand, event.start);
-      if (voice.prefix === hand && clef !== (all[all.indexOf(event) - 1]?.clef ?? home)) tickables.push(new ClefNote(clef, "small"));
+      const change = voice.prefix === hand && clef !== (all[all.indexOf(event) - 1]?.clef ?? home) && new ClefNote(clef, "small");
       const duration = NAMES[event.base] + "d".repeat(event.dots);
       const pitches = [...event.pitches].sort((a, b) => a.midi - b.midi);
       let note;
       if (event.hidden) {
+        if (change) tickables.push(change);
         note = new GhostNote({ duration });
         note.setStemDirection(stem || 1); // chùm ba hỏi chiều đuôi của mọi nốt trong nhóm
       } else {
@@ -190,6 +191,7 @@ export class Notation {
         for (let d = 0; d < event.dots; d++) Dot.buildAndAttach([note], { all: true });
         pitches.forEach((p, i) => signs.has(p.id) && note.addModifier(new Accidental(signs.get(p.id)), i));
         if (event.staccato) note.addModifier(new Articulation("a.").setPosition(note.getStemDirection() > 0 ? 4 : 3), 0);
+        if (change) note.addModifier(new NoteSubGroup([change]), 0); // gắn vào nốt để bè kia và tay kia vẫn thẳng hàng
         note.setAttribute("id", `n-${event.id}`);
         map.set(event.id, note);
       }
@@ -202,14 +204,15 @@ export class Notation {
     });
     // Nhóm \t gồm nhiều chùm ba: tách theo từng khoảng bằng hai nốt gốc của chùm.
     const tuplets = [...groups.values()].flatMap((list) => {
-      const span = Math.min(...list.map(({ event }) => event.ticks)) * 3;
+      const { tuplet: size } = list[0].event;
+      const span = Math.min(...list.map(({ event }) => event.ticks)) * size;
       const sets = new Map();
       for (const { note, event } of list) {
         const k = Math.floor((event.start - list[0].event.start) / span + 1e-6);
         sets.set(k, [...(sets.get(k) ?? []), note]);
       }
       return [...sets.values()].flatMap((set) => {
-        const tuplet = new Tuplet(set, { num_notes: 3, notes_occupied: 2, bracketed: false, ...(stem < 0 && { location: -1 }) });
+        const tuplet = new Tuplet(set, { num_notes: size, notes_occupied: 5 - size, bracketed: false, ...(stem < 0 && { location: -1 }) });
         if (!set.some((n) => n instanceof GhostNote)) return [tuplet];
         if (!(set[0] instanceof GhostNote)) this.shared.push(set.filter((n) => !(n instanceof GhostNote))); // chùm ba chia cho hai tay
         return [];
@@ -282,7 +285,7 @@ export class Notation {
         if (event.base > 1) {
           const up = note.getStemDirection() > 0;
           const { topY } = note.getStemExtents(); // đầu đuôi nốt, đã tính cả thanh ngang
-          const room = event.triplet !== null ? 14 : 0; // chừa chỗ cho số 3 của chùm ba
+          const room = event.triplet !== null ? 14 : 0; // chừa chỗ cho con số của chùm
           if (up) top = Math.min(top, topY - 2 - room);
           else low = Math.max(low, topY + 2 + room);
         }

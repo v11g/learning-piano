@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory() as d:
             o = p.get("octave" + h, p.get("octave" + h[0], default))
             mark = "'" * (o - 3) if o >= 3 else "," * (3 - o)
             body = re.sub(r"\\t(?![a-z])", lambda _: r"\tuplet 3/2", p[h])
+            body = re.sub(r"\\d(?![a-z])", lambda _: r"\tuplet 2/3", body)
             body = "{ %s }" % body if p.get("absolute") else r"\relative c%s { %s }" % (mark, body)
             voices += r"\new Staff { \time %s \key %s %s }" % (p["time"], key(p["key"]), body)
         out += (
