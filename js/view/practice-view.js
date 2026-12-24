@@ -1,0 +1,573 @@
+/**
+ * Màn hình tập một bài: khuông nhạc ở trên, bàn phím 3D ở dưới.
+ * Ba trạng thái: chờ nốt (wait), chạy theo nhịp (tempo), nghe mẫu (demo).
+ */
+import { audio, now } from "../audio/engine.js";
+import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js";
+import { hub } from "../input/hub.js";
+import { TempoSession, WaitSession } from "../practice/match.js";
+import { NOTE_NAMES, QUARTER, buildScore, midiName, stepsFor } from "../practice/score.js";
+import { recordDrill, recordPiece, settings } from "../store.js";
+import { choice, h, icon } from "./dom.js";
+import { inputBar } from "./input-bar.js";
+import { rangeFor } from "./keyboard-layout.js";
+import { Notation } from "./notation.js";
+import { Stage2D } from "./stage2d.js";
+
+const HAND_LABEL = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
+const LISTEN_LAG = 0.22; // micro cần chừng này giây để báo xong một nốt
+const COMPUTER_KEYS = "awsedftgyhujkolp";
+const HINT_AFTER = 6; // giây, trong bài luyện đọc nốt
+
+export class PracticeView {
+  /**
+   * @param {HTMLElement} root
+   * @param {{piece:object, hands?:string, names?:boolean, drill?:object, back:string, next?:{href:string, label:string}, stage?:object}} options
+   */
+  constructor(root, options) {
+    this.root = root;
+    this.options = options;
+    this.drill = options.drill ?? null;
+    this.score = buildScore(options.piece);
+    const available = Object.keys(this.score.hands);
+    this.hands = options.hands && [...options.hands].every((x) => available.includes(x)) ? options.hands : available.length > 1 ? "RL" : available[0];
+    this.allHands = available.length > 1 ? "RL" : available[0];
+    this.mode = "wait";
+    this.speed = settings.speed ?? 0.7;
+    this.names = options.names ?? settings.names ?? false;
+    this.click = settings.click ?? true;
+    this.loop = null;
+    this.running = null; // null | "demo" | "tempo"
+    this.tick = 0;
+    this.held = new Set();
+    this.errors = new Array(this.score.measures.length).fill(0);
+    this.abort = new AbortController();
+    this.#build();
+    this.#listen();
+    this.#prepare();
+    this.lastFrame = performance.now();
+    this.frame = requestAnimationFrame((t) => this.#draw(t));
+    navigator.wakeLock?.request("screen").then((lock) => (this.wakeLock = lock), () => {});
+  }
+
+  // ---------- giao diện ----------
+
+  #build() {
+    const { options, score } = this;
+    this.notationHost = h("div.notation", { "aria-label": "Khuông nhạc. Bấm vào một ô nhịp để tập riêng ô đó." });
+    this.notation = new Notation(this.notationHost, { onMeasure: (i) => this.#toggleMeasure(i) });
+    this.canvas = h("canvas", { "aria-label": "Bàn phím" });
+    this.coach = h("p.coach", { role: "status", "aria-live": "polite" });
+    this.count = h("div.count-in", { hidden: true, "aria-hidden": "true" });
+    this.input = inputBar({ compact: true });
+    this.result = h("div.result", { hidden: true });
+
+    this.playButton = h("button.primary", { type: "button", onclick: () => this.#toggleTempo() });
+    this.demoButton = h("button", { type: "button", onclick: () => this.#toggleDemo() }, icon("ear"), h("span", "Nghe mẫu"));
+    this.loopButton = h("button", { type: "button", "aria-pressed": "false", onclick: () => this.#clearLoop() }, icon("loop"), h("span", "Chọn ô để lặp"));
+    this.clickButton = h("button", { type: "button", "aria-pressed": String(this.click), onclick: () => this.#toggleClick() }, icon("click"), h("span", "Tiếng nhịp"));
+    this.speedLabel = h("output", { for: "speed" });
+    this.speedInput = h("input", { id: "speed", type: "range", min: 40, max: 120, step: 5, value: Math.round(this.speed * 100), "aria-label": "Tốc độ", oninput: () => this.#setSpeed(this.speedInput.value / 100) });
+    const nameButton = h("button.text", { type: "button", "aria-pressed": String(this.names), onclick: () => {
+      this.names = !this.names;
+      settings.names = this.names;
+      nameButton.setAttribute("aria-pressed", String(this.names));
+      this.#renderNotation();
+    } }, "Tên nốt");
+
+    const hands = Object.keys(score.hands).length > 1
+      ? choice("Tay", ["R", "L", "RL"].map((k) => [k, HAND_LABEL[k]]), this.hands, (k) => { this.hands = k; this.#prepare(); })
+      : null;
+    const modes = this.drill ? null : choice("Chế độ", [["wait", "Chờ nốt đúng"], ["tempo", "Theo nhịp"]], this.mode, (k) => { this.mode = k; this.#prepare(); });
+
+    this.root.replaceChildren(h("main.practice",
+      h("header.practice-top",
+        h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
+        h("div.practice-title", h("h1", score.title), options.piece.source && h("p", options.piece.source)),
+        this.input),
+      h("section.sheet", this.notationHost, this.coach),
+      h("section.stage", this.canvas, this.count, this.result),
+      h("footer.controls",
+        hands, modes,
+        h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel),
+        h("div.control-buttons", this.playButton, this.drill ? null : this.demoButton, this.drill ? null : this.loopButton, this.drill ? null : this.clickButton, this.drill ? null : nameButton))));
+    this.root.querySelector(".practice").classList.toggle("is-drill", Boolean(this.drill));
+    this.#setSpeed(this.speed);
+    this.#openStage();
+    const resize = () => {
+      this.notation.layout();
+      this.stage?.resize();
+    };
+    this.observer = new ResizeObserver(resize);
+    this.observer.observe(this.notationHost);
+    this.observer.observe(this.canvas);
+  }
+
+  async #openStage() {
+    const onKey = (midi) => hub.press(midi);
+    let Stage = Stage2D;
+    if (!this.options.stage && settings.view !== "2d") {
+      try {
+        const three = await import("./stage3d.js");
+        if (three.webglAvailable()) Stage = three.Stage3D;
+      } catch (error) {
+        console.warn("Không nạp được 3D, dùng bản 2D.", error);
+      }
+    }
+    if (this.abort.signal.aborted) return;
+    try {
+      this.stage = this.options.stage ?? new Stage(this.canvas, { onKey });
+    } catch (error) {
+      console.warn("Không khởi tạo được 3D, dùng bản 2D.", error);
+      const fresh = this.canvas.cloneNode();
+      this.canvas.replaceWith(fresh);
+      this.canvas = fresh;
+      this.observer.observe(fresh);
+      this.stage = new Stage2D(fresh, { onKey });
+    }
+    this.stage.resize();
+    this.#fillStage();
+  }
+
+  #listen() {
+    const { signal } = this.abort;
+    hub.addEventListener("heard", ({ detail }) => this.#hear(detail), { signal });
+    hub.addEventListener("keydown", ({ detail }) => this.held.add(detail), { signal });
+    hub.addEventListener("keyup", ({ detail }) => this.held.delete(detail), { signal });
+    hub.addEventListener("change", () => this.#coachNext(), { signal });
+    window.addEventListener("keydown", (event) => {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === " " && !event.target.closest("button, input")) {
+        event.preventDefault();
+        if (this.mode === "tempo") this.#toggleTempo();
+        else this.#restart();
+        return;
+      }
+      const index = COMPUTER_KEYS.indexOf(event.key.toLowerCase());
+      if (index >= 0 && event.key.length === 1) hub.press(60 + index);
+    }, { signal });
+    document.addEventListener("visibilitychange", () => document.hidden && this.running && this.#stop(), { signal });
+  }
+
+  #renderNotation() {
+    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given" });
+    this.notation.showLoop(this.loop);
+    if (this.mode === "wait" && this.session) this.#markWaiting();
+  }
+
+  /** Dựng lại mọi thứ sau khi đổi tay, chế độ hoặc đoạn lặp. */
+  #prepare() {
+    this.#stop();
+    this.steps = stepsFor(this.score, this.hands);
+    this.#renderNotation();
+    this.#fillStage();
+    this.#restart();
+  }
+
+  #fillStage() {
+    if (!this.stage || !this.steps) return;
+    const midis = this.score.steps.flatMap((s) => s.notes.map((n) => n.midi));
+    this.stage.setScore(this.score, this.drill ? [] : this.steps, rangeFor(this.drill ? [48, 79, ...midis] : midis));
+    this.stage.clearMarks();
+  }
+
+  #range() {
+    if (!this.loop) return [0, this.steps.length];
+    const from = this.score.measures[this.loop[0]].start;
+    const to = this.score.measures[this.loop[1]].end;
+    const a = this.steps.findIndex((s) => s.start >= from);
+    const after = this.steps.findIndex((s) => s.start >= to);
+    return a < 0 ? [0, this.steps.length] : [a, after < 0 ? this.steps.length : after];
+  }
+
+  // ---------- chế độ chờ nốt ----------
+
+  #restart() {
+    this.result.hidden = true;
+    this.errors.fill(0);
+    this.notation.clearMarks();
+    this.stage?.clearMarks();
+    const [from, to] = this.#range();
+    this.session = new WaitSession(this.steps, from, to);
+    this.tick = this.steps[from]?.start ?? 0;
+    this.startedAt = null;
+    this.waitingSince = now();
+    this.wrongHere = 0;
+    this.#markWaiting();
+    this.#coachNext();
+    this.#buttons();
+  }
+
+  #markWaiting() {
+    if (this.mode !== "wait" || this.running || this.session.done) return;
+    for (const note of this.steps[this.session.index].notes) this.notation.mark(note.id, this.session.got.has(note.midi) ? "hit" : "now");
+  }
+
+  #hear(heard) {
+    if (this.running === "demo" || !this.result.hidden) return;
+    if (this.mode === "wait") this.#hearWaiting(heard);
+    else if (this.running === "tempo") this.#hearInTempo(heard);
+    else for (const midi of heard.strong(0.8)) this.stage?.flash(midi, "hit");
+  }
+
+  #hearWaiting(heard) {
+    const { session } = this;
+    if (session.done) return;
+    this.startedAt ??= heard.time;
+    const step = this.steps[session.index];
+    const { hits, wrongs, advanced } = session.hear(heard);
+    for (const midi of hits) this.stage?.flash(midi, "hit");
+    for (const note of step.notes) if (hits.includes(note.midi)) this.notation.mark(note.id, "hit");
+    if (wrongs.length) {
+      this.wrongHere++;
+      this.errors[this.#measureOf(step.start)]++;
+      for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
+      if (!advanced) this.#say(`Bạn vừa đánh ${wrongs.map((m) => this.#nameNear(m)).join(", ")}. Cần ${this.#describe(step)}.`, "wrong");
+    } else if (!advanced && hits.length) {
+      const missing = step.notes.filter((n) => session.missing.includes(n.midi));
+      this.#say(`Còn thiếu ${missing.map((n) => this.#noteLabel(n)).join(", ")}. Đánh lại cả hợp âm.`, "partial");
+    }
+    if (!advanced) return;
+    for (const note of step.notes) this.stage?.markNote(step.index, note.midi, "hit");
+    this.waitingSince = now();
+    this.wrongHere = 0;
+    if (session.done) this.#finishWaiting(heard.time);
+    else {
+      this.#markWaiting();
+      this.#coachNext();
+    }
+  }
+
+  #finishWaiting(time) {
+    const { session } = this;
+    const total = session.to - session.from;
+    if (this.loop) {
+      this.#say(session.wrongCount ? `Xong một lượt, ${session.wrongCount} nốt nhầm. Lặp lại.` : "Sạch cả đoạn. Lặp lại.", "good");
+      this.loopTimer = setTimeout(() => this.#restart(), 900);
+      return;
+    }
+    const seconds = Math.max(1, Math.round(time - this.startedAt));
+    if (this.drill) recordDrill(this.drill.id, { seconds, correct: session.cleanSteps, total });
+    else recordPiece(this.score.id, { hands: this.hands, mode: "wait", accuracy: session.cleanSteps / total, speed: 1 });
+    this.#showResult({
+      headline: session.cleanSteps === total ? "Đúng hết" : `${session.cleanSteps}/${total} lượt bấm đúng ngay`,
+      lines: this.drill ? [`${seconds} giây, trung bình ${(seconds / total).toFixed(1).replace(".", ",")} giây một ${this.drill.chords ? "hợp âm" : "nốt"}.`] : [],
+      good: session.cleanSteps / total >= 0.9,
+    });
+  }
+
+  // ---------- chạy theo nhịp và nghe mẫu ----------
+
+  get #secondsPerTick() {
+    return 60 / (this.score.tempo * this.speed) / this.score.beat;
+  }
+
+  #toggleTempo() {
+    if (this.running) this.#stop();
+    else if (this.mode === "tempo") this.#startTempo();
+    else this.#restart();
+    this.#buttons();
+  }
+
+  #startTempo() {
+    audio();
+    this.#restart();
+    const spt = this.#secondsPerTick;
+    const [a, b] = this.#range();
+    const measure = this.score.measures[this.#measureOf(this.steps[a].start)];
+    const from = measure.start;
+    const { beat } = this.score;
+    // Lưới phách bám vào vạch nhịp; bài có ô lấy đà thì vạch đầu tiên nằm sau ô đó
+    const pickup = measure.index === 0 && this.score.pickup > 0;
+    const origin = pickup ? measure.end : from;
+    const lead = Math.ceil((this.score.measure + origin - from) / beat);
+    const zero = now() + 0.25 + (lead * beat - (origin - from)) * spt;
+    this.clock = { zero, from, spt, origin, until: this.loop ? this.score.measures[this.loop[1]].end : this.score.length };
+    this.nextBeat = -lead;
+    this.beatsPerBar = this.score.measure / beat;
+    this.tempoSteps = this.steps.slice(a, b);
+    this.tempo = new TempoSession(this.tempoSteps.map((s) => ({ time: zero + (s.start - from) * spt, notes: s.notes })), this.score.beat * spt, hub.midiNames.length ? 0 : settings.inputDelay ?? 0);
+    this.running = "tempo";
+    this.#say(hub.ready ? "Đếm một ô rồi vào." : "Bật micro hoặc nối đàn để được chấm.", "");
+  }
+
+  #hearInTempo(heard) {
+    const { hits, wrongs } = this.tempo.hear(heard);
+    for (const { midi, step, offset } of hits) {
+      this.stage?.flash(midi, "hit");
+      const item = this.tempoSteps[step];
+      for (const note of item.notes) if (note.midi === midi) this.notation.mark(note.id, "hit");
+      this.stage?.markNote(item.index, midi, "hit");
+      const late = Math.abs(offset) > this.tempo.onTime;
+      this.#say(late ? (offset < 0 ? "Hơi sớm" : "Hơi trễ") : "Đúng nhịp", late ? "partial" : "good");
+    }
+    for (const midi of wrongs) {
+      this.stage?.flash(midi, "wrong", this.#nameNear(midi));
+      this.errors[this.#measureOf(this.tick)]++;
+    }
+    if (wrongs.length && !hits.length) this.#say(`Nốt lạ: ${wrongs.map((m) => this.#nameNear(m)).join(", ")}`, "wrong");
+  }
+
+  async #toggleDemo() {
+    if (this.running) {
+      this.#stop();
+      return;
+    }
+    audio();
+    this.#say("Đang tải tiếng đàn…", "");
+    try {
+      await loadPiano();
+    } catch {
+      this.#say("Chưa tải được tiếng đàn mẫu. Kiểm tra mạng rồi thử lại.", "wrong");
+      return;
+    }
+    if (this.running || this.abort.signal.aborted) return;
+    clearTimeout(this.loopTimer);
+    const spt = this.#secondsPerTick;
+    const [a, b] = this.#range();
+    // Nghe từ chỗ đang dừng nếu đang ở giữa bài
+    const start = this.mode === "wait" && !this.session.done && !this.loop ? this.session.index : a;
+    const from = this.steps[start].start;
+    const zero = now() + 0.15;
+    const until = this.loop ? this.score.measures[this.loop[1]].end : this.score.length;
+    this.clock = { zero, from, spt, until };
+    for (const step of this.steps.slice(start, b)) {
+      for (const note of step.notes) playNote({ midi: note.midi, at: zero + (step.start - from) * spt, duration: Math.max(0.1, note.ticks * spt * 0.95), gain: note.hand === "L" ? 0.5 : 0.7 });
+    }
+    hub.mute(zero, zero + (until - from) * spt);
+    this.running = "demo";
+    this.#say("Đang nghe mẫu. Micro tạm nghỉ.", "");
+    this.#buttons();
+  }
+
+  #stop() {
+    clearTimeout(this.loopTimer);
+    const was = this.running;
+    this.running = null;
+    stopPlaying();
+    this.count.hidden = true;
+    if (was === "demo") {
+      hub.unmute();
+      if (this.mode === "wait" && !this.session.done) this.tick = this.steps[this.session.index].start;
+      this.#coachNext();
+    } else if (was === "tempo") {
+      this.tempo = null;
+      this.#say("Đã dừng.", "");
+    }
+    if (this.playButton) this.#buttons();
+  }
+
+  #advanceClock() {
+    const { zero, from, spt, until } = this.clock;
+    const t = now();
+    this.tick = from + (t - zero) / spt;
+    if (this.running === "tempo") {
+      const { origin } = this.clock;
+      const { beat } = this.score;
+      // Lên lịch tiếng nhịp trước 0,15 giây
+      for (;;) {
+        const tick = origin + this.nextBeat * beat;
+        const at = zero + (tick - from) * spt;
+        if (at > t + 0.15 || tick >= until) break;
+        const accent = this.nextBeat % this.beatsPerBar === 0;
+        if (this.click || tick < from) playClick(at, accent);
+        this.nextBeat++;
+      }
+      const left = Math.ceil((from - this.tick) / beat);
+      this.count.hidden = left <= 0;
+      if (left > 0) this.count.textContent = left;
+      for (const { step, midis } of this.tempo.expire(t - (hub.midiNames.length ? 0 : LISTEN_LAG))) {
+        const item = this.tempoSteps[step];
+        this.errors[this.#measureOf(item.start)] += midis.length;
+        for (const note of item.notes) if (midis.includes(note.midi)) this.notation.mark(note.id, "missed");
+        for (const midi of midis) this.stage?.markNote(item.index, midi, "missed");
+      }
+      if (t > zero + (until - from) * spt + LISTEN_LAG + 0.35) this.#finishTempo();
+    } else if (this.tick >= until + this.score.beat * 0.5) {
+      const again = this.loop;
+      this.#stop();
+      if (again) this.#coachNext();
+    }
+  }
+
+  #finishTempo() {
+    const s = this.tempo.summary();
+    const errors = [...this.errors];
+    this.running = null;
+    if (this.loop) {
+      this.#say(`${s.hit}/${s.total} nốt, ${s.onTime} đúng nhịp. Lặp lại.`, s.hit === s.total ? "good" : "partial");
+      this.loopTimer = setTimeout(() => {
+        this.#startTempo();
+        this.#buttons();
+      }, 900);
+      return;
+    }
+    const accuracy = Math.max(0, s.hit - s.wrong * 0.5) / s.total;
+    recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy, speed: this.speed });
+    this.errors = errors;
+    const lines = [`${s.onTime} nốt đúng nhịp, ${s.early} sớm, ${s.late} trễ.`];
+    if (s.wrong) lines.push(`${s.wrong} nốt lạ.`);
+    // Lệch đều một phía và ít tản mát thường là độ trễ của micro, không phải của người chơi
+    const delay = Math.round((s.median + (settings.inputDelay ?? 0)) * 1000);
+    const steady = s.hit >= 12 && Math.abs(s.median) > 0.045 && s.spread < 0.09 && !hub.midiNames.length;
+    this.#showResult({
+      headline: `${s.hit}/${s.total} nốt đúng`, lines, good: accuracy >= 0.9,
+      extra: steady ? h("button", { type: "button", onclick: (e) => {
+        settings.inputDelay = delay / 1000;
+        e.target.textContent = `Đã bù ${delay} ms`;
+        e.target.disabled = true;
+      } }, `Bạn lệch đều ${Math.round(s.median * 1000)} ms. Bù độ trễ micro`) : null,
+    });
+    this.#buttons();
+  }
+
+  // ---------- kết quả, đoạn lặp, lời nhắc ----------
+
+  #showResult({ headline, lines, good, extra = null }) {
+    const worst = Math.max(...this.errors);
+    const hard = this.errors.map((n, i) => ({ n, i })).filter(({ n }) => n > 0);
+    const bars = !this.drill && hard.length > 0 && h("div.trouble",
+      h("p", "Ô nhịp còn vấp. Bấm một cột để tập riêng."),
+      h("div.trouble-bars", this.errors.map((n, i) => h("button", { type: "button", disabled: n === 0, "aria-label": `Ô ${i + 1}, ${n} lỗi`, onclick: () => this.#setLoop([i, Math.min(i + 1, this.errors.length - 1)]) },
+        h("i", { style: `height:${n ? Math.round(12 + (44 * n) / worst) : 3}px` }), h("span", String(i + 1))))));
+    const again = h("button.primary", { type: "button", onclick: () => (this.options.again && this.drill ? this.options.again() : this.mode === "tempo" ? (this.#toggleTempo(), undefined) : this.#restart()) }, this.drill ? "Lượt mới" : "Chơi lại");
+    const { next } = this.options;
+    this.result.replaceChildren(h("div.result-card", { class: `result-card${good ? " good" : ""}` },
+      h("h2", headline), lines.map((l) => h("p", l)), bars || null,
+      h("div.result-actions", again, next && h("a.button", { href: next.href }, next.label), extra)));
+    this.result.hidden = false;
+    this.#say("", "");
+    again.focus({ preventScroll: true });
+  }
+
+  #toggleMeasure(i) {
+    if (this.drill || this.running) return;
+    if (!this.loop) this.#setLoop([i, i]);
+    else if (i < this.loop[0]) this.#setLoop([i, this.loop[1]]);
+    else if (i > this.loop[1]) this.#setLoop([this.loop[0], i]);
+    else this.#clearLoop();
+  }
+  #setLoop(range) {
+    this.loop = range;
+    this.#stop();
+    this.notation.showLoop(range);
+    this.#restart();
+  }
+  #clearLoop() {
+    if (!this.loop) {
+      this.#say("Bấm vào ô nhịp đầu, rồi ô nhịp cuối của đoạn muốn lặp.", "");
+      return;
+    }
+    this.loop = null;
+    this.#stop();
+    this.notation.showLoop(null);
+    this.#restart();
+  }
+  #toggleClick() {
+    this.click = !this.click;
+    settings.click = this.click;
+    this.clickButton.setAttribute("aria-pressed", String(this.click));
+  }
+  #setSpeed(value) {
+    this.speed = value;
+    settings.speed = value;
+    this.speedLabel.textContent = `${Math.round(value * 100)}%`;
+    if (this.running) this.#stop();
+  }
+
+  #buttons() {
+    const label = this.running === "tempo" ? "Dừng" : this.mode === "tempo" ? "Bắt đầu" : "Từ đầu";
+    this.playButton.replaceChildren(icon(this.running === "tempo" ? "stop" : "play"), h("span", label));
+    this.demoButton.lastChild.textContent = this.running === "demo" ? "Dừng nghe" : "Nghe mẫu";
+    this.loopButton.setAttribute("aria-pressed", String(Boolean(this.loop)));
+    this.loopButton.toggleAttribute("data-long", Boolean(this.loop)); // khung hẹp chỉ hiện chữ khi đang lặp
+    this.loopButton.lastChild.textContent = this.loop ? (this.loop[0] === this.loop[1] ? `Lặp ô ${this.loop[0] + 1}` : `Lặp ô ${this.loop[0] + 1}–${this.loop[1] + 1}`) : "Chọn ô để lặp";
+    this.root.querySelector(".practice")?.classList.toggle("mode-tempo", this.mode === "tempo");
+  }
+
+  #say(text, tone = "") {
+    this.coach.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+    this.coach.dataset.tone = tone;
+  }
+  #coachNext() {
+    if (this.running) return;
+    if (this.mode === "tempo") {
+      this.#say(hub.ready ? "Bấm Bắt đầu, trang đếm một ô rồi vào." : "Bật micro hoặc nối đàn điện, rồi bấm Bắt đầu.", "");
+      return;
+    }
+    if (!this.session || this.session.done) return;
+    const step = this.steps[this.session.index];
+    if (this.drill) this.#say(this.hinting ? this.#describe(step) : hub.ready ? "Đọc nốt đang sáng rồi bấm trên đàn." : "Bật micro hoặc nối đàn điện để bắt đầu.", "");
+    else this.#say(hub.ready ? `${this.hands === "RL" ? "" : "Bấm "}${this.#describe(step)}` : `Bật micro hoặc nối đàn điện, rồi bấm ${this.#describe(step)}`, "");
+  }
+
+  #noteLabel(note) {
+    return NOTE_NAMES[note.step] + (note.alter > 0 ? " thăng" : note.alter < 0 ? " giáng" : "");
+  }
+  #nameNear(midi) {
+    return midiName(midi, this.score.fifths < 0);
+  }
+  #describe(step) {
+    const parts = [];
+    for (const hand of ["R", "L"]) {
+      const notes = [...new Map(step.notes.filter((n) => n.hand === hand).map((n) => [n.midi, n])).values()].sort((a, b) => a.midi - b.midi);
+      if (!notes.length) continue;
+      const fingers = !this.drill && notes.every((n) => n.finger) ? ` (ngón ${notes.map((n) => n.finger).join(" ")})` : "";
+      const prefix = this.hands === "RL" ? `${HAND_LABEL[hand].toLowerCase()}: ` : "";
+      parts.push(`${prefix}${notes.map((n) => this.#noteLabel(n)).join(" ")}${fingers}`);
+    }
+    return parts.join(", ");
+  }
+  #measureOf(tick) {
+    const i = this.score.measures.findIndex((m) => tick < m.end);
+    return i < 0 ? this.score.measures.length - 1 : i;
+  }
+
+  // ---------- vẽ ----------
+
+  #draw(time) {
+    const delta = Math.min(0.1, (time - this.lastFrame) / 1000);
+    this.lastFrame = time;
+    if (this.running) this.#advanceClock();
+    else if (this.mode === "wait" && this.session && !this.session.done) {
+      const goal = this.steps[this.session.index].start;
+      this.tick += (goal - this.tick) * (1 - Math.exp(-delta * 11));
+      if (Math.abs(goal - this.tick) < 0.5) this.tick = goal;
+    }
+    this.notation.follow(Math.max(0, this.tick));
+
+    let targets = new Map();
+    let step = 0;
+    if (this.running) {
+      step = Math.max(0, this.steps.findLastIndex((s) => s.start <= this.tick + 6));
+      const next = this.steps.findIndex((s) => s.start > this.tick + 6);
+      const current = this.steps[step];
+      if (this.running === "demo" && current) {
+        for (const n of current.notes) if (this.tick < current.start + n.ticks * 0.92) targets.set(n.midi, n.hand);
+      } else if (next >= 0 && this.steps[next].start - this.tick < QUARTER * 0.45) {
+        step = next;
+        targets = new Map(this.steps[next].notes.map((n) => [n.midi, n.hand]));
+      } else if (current && this.tick < current.start + QUARTER * 0.3) targets = new Map(current.notes.map((n) => [n.midi, n.hand]));
+    } else if (this.mode === "wait" && this.session && !this.session.done) {
+      step = this.session.index;
+      const hinting = !this.drill || this.wrongHere >= 2 || (hub.ready && now() - this.waitingSince > HINT_AFTER);
+      if (hinting !== this.hinting) {
+        this.hinting = hinting;
+        if (this.drill && hinting) this.#coachNext();
+      }
+      if (this.hinting) targets = new Map(this.steps[step].notes.filter((n) => !this.session.got.has(n.midi)).map((n) => [n.midi, n.hand]));
+    } else if (this.mode === "tempo") targets = new Map(this.steps[0].notes.map((n) => [n.midi, n.hand]));
+    this.stage?.update({ tick: this.tick, step, targets, delta, held: this.held });
+    this.frame = requestAnimationFrame((t) => this.#draw(t));
+  }
+
+  dispose() {
+    this.#stop();
+    this.abort.abort();
+    cancelAnimationFrame(this.frame);
+    this.observer.disconnect();
+    this.input.dispose();
+    this.stage?.dispose();
+    this.wakeLock?.release().catch(() => {});
+  }
+}

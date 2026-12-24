@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tự kiểm tra | Tập piano</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<style>table{border-collapse:collapse;width:100%;margin-top:16px}td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;width:45%}</style>
+</head>
+<body>
+<main class="listen">
+<h1>Tự kiểm tra trình duyệt</h1>
+<p>Phát tiếng đàn mẫu vào thẳng bộ nghe, không qua micro và không ra loa. Dùng để biết trình duyệt có chạy đủ các phần không.</p>
+<button class="primary" id="run" type="button">Chạy kiểm tra</button>
+<table><tbody id="out"></tbody></table>
+<p><a href="./">Về trang tập</a></p>
+</main>
+<script type="module">
+import { NoteListener } from "./js/audio/note-listener.js";
+import { NoteModel } from "./js/audio/note-model.js";
+import { microphoneProblem } from "./js/audio/microphone.js";
+import { WaitSession, fromAudio } from "./js/practice/match.js";
+import { midiName } from "./js/practice/score.js";
+import { webglAvailable } from "./js/view/stage3d.js";
+
+const out = document.getElementById("out");
+const row = (name, value) => { const r = out.insertRow(); r.insertCell().textContent = name; r.insertCell().textContent = value; };
+// Nốt đơn, nốt lặp, quãng trầm, hợp âm và hai tay
+const PHRASE = [[60], [62], [64], [64], [67], [48], [43], [60, 64, 67], [53, 57, 60], [48, 52, 55, 67], [41, 72]];
+
+document.getElementById("run").onclick = async (event) => {
+  event.target.disabled = true;
+  out.replaceChildren();
+  row("Địa chỉ an toàn (https hoặc localhost)", window.isSecureContext ? "Có" : "Không, micro sẽ bị chặn");
+  row("Micro", { null: "Trình duyệt hỗ trợ", insecure: "Bị chặn vì địa chỉ không an toàn", unsupported: "Trình duyệt không hỗ trợ" }[String(microphoneProblem())]);
+  row("MIDI", "requestMIDIAccess" in navigator ? "Trình duyệt hỗ trợ" : "Không hỗ trợ, dùng micro");
+  row("Hình 3D", webglAvailable() ? "Chạy được" : "Không, trang sẽ dùng bản 2D");
+  try {
+    const sampleRate = 48000;
+    const offline = new OfflineAudioContext(1, sampleRate * (PHRASE.length * 0.8 + 1), sampleRate);
+    const files = { 48: "C3", 60: "C4", 72: "C5", 54: "Fs3", 66: "Fs4", 42: "Fs2" };
+    const buffers = new Map(await Promise.all(Object.entries(files).map(async ([midi, name]) => [Number(midi), await offline.decodeAudioData(await (await fetch(`assets/piano/${name}.mp3`)).arrayBuffer())])));
+    PHRASE.forEach((midis, i) => midis.forEach((midi) => {
+      const base = [...buffers.keys()].reduce((a, b) => (Math.abs(b - midi) < Math.abs(a - midi) ? b : a));
+      const source = offline.createBufferSource();
+      const gain = offline.createGain();
+      source.buffer = buffers.get(base);
+      source.playbackRate.value = 2 ** ((midi - base) / 12);
+      gain.gain.setValueAtTime(0.4, 0);
+      gain.gain.setTargetAtTime(0, 0.5 + i * 0.8 + 0.6, 0.05);
+      source.connect(gain).connect(offline.destination);
+      source.start(0.5 + i * 0.8);
+    }));
+    const audio = (await offline.startRendering()).getChannelData(0);
+    const model = new NoteModel(await (await fetch("assets/note-model.json")).json());
+    const listener = new NoteListener({ sampleRate, model });
+    const events = [];
+    const began = performance.now();
+    for (let i = 0; i < audio.length; i += 512) events.push(...listener.push(audio.subarray(i, i + 512)));
+    const spent = performance.now() - began;
+    const failed = PHRASE.filter((midis, i) => {
+      const at = 0.5 + i * 0.8;
+      const session = new WaitSession([{ notes: midis.map((midi) => ({ midi })) }]);
+      for (const e of events) if (Math.abs(e.time - at) < 0.15) session.hear(fromAudio(e, model.lowest));
+      return !session.done || session.wrongCount > 0;
+    });
+    row("Nghe đúng các lần gõ mẫu", `${PHRASE.length - failed.length}/${PHRASE.length}${failed.length ? `, trượt: ${failed.map((m) => m.map((x) => midiName(x)).join(" ")).join("; ")}` : ""}`);
+    row("Tốc độ xử lý", `Nhanh gấp ${Math.round((audio.length / sampleRate) * 1000 / spent)} lần tiếng thật`);
+  } catch (error) {
+    row("Bộ nghe", `Lỗi: ${error.message}`);
+    console.error(error);
+  }
+  event.target.disabled = false;
+};
+</script>
+</body>
+</html>

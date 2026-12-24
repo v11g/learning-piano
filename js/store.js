@@ -1,0 +1,76 @@
+/** Tiến độ và tùy chọn, chỉ nằm trong trình duyệt này (localStorage). */
+const KEY = "tap-piano/v1";
+const EMPTY = { version: 1, pieces: {}, drills: {}, settings: {}, days: {} };
+
+let state = load();
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved?.version === 1) return { ...structuredClone(EMPTY), ...saved };
+  } catch {
+    /* trình duyệt chặn lưu trữ, hoặc dữ liệu hỏng */
+  }
+  return structuredClone(EMPTY);
+}
+/** @returns {boolean} đã lưu được hay chưa */
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const settings = new Proxy({}, {
+  get: (_, name) => state.settings[name],
+  set: (_, name, value) => {
+    state.settings[name] = value;
+    save();
+    return true;
+  },
+});
+
+const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD theo giờ máy
+
+/**
+ * Kết quả tốt nhất của mỗi bài, tách theo tay (R, L, RL) và chế độ.
+ * @param {{hands:string, mode:"wait"|"tempo", accuracy:number, speed:number}} result
+ */
+export function recordPiece(id, result) {
+  const entry = (state.pieces[id] ??= { runs: 0, best: {} });
+  entry.runs++;
+  entry.last = Date.now();
+  const key = `${result.hands}/${result.mode}`;
+  const best = entry.best[key];
+  const better = !best || result.accuracy > best.accuracy || (result.accuracy === best.accuracy && result.speed > best.speed);
+  if (better) entry.best[key] = { accuracy: result.accuracy, speed: result.speed };
+  state.days[today()] = (state.days[today()] ?? 0) + 1;
+  save();
+  return better;
+}
+export const pieceRecord = (id) => state.pieces[id] ?? null;
+
+/** Một bài coi là xong khi chơi trọn (đủ các tay của bài) đúng từ 90% trở lên. */
+export function pieceDone(id, hands) {
+  const best = state.pieces[id]?.best ?? {};
+  return ["wait", "tempo"].some((mode) => (best[`${hands}/${mode}`]?.accuracy ?? 0) >= 0.9);
+}
+
+export function recordDrill(id, { seconds, correct, total }) {
+  const entry = (state.drills[id] ??= { runs: 0, best: null });
+  entry.runs++;
+  if (correct === total && (!entry.best || seconds < entry.best)) entry.best = seconds;
+  state.days[today()] = (state.days[today()] ?? 0) + 1;
+  save();
+}
+export const drillRecord = (id) => state.drills[id] ?? null;
+
+export const exportProgress = () => JSON.stringify(state, null, 1);
+export function importProgress(text) {
+  const data = JSON.parse(text);
+  if (data?.version !== 1 || typeof data.pieces !== "object") throw new Error("Tệp này không phải tiến độ của ứng dụng.");
+  state = { ...structuredClone(EMPTY), ...data };
+  if (!save()) throw new Error("Trình duyệt không cho lưu dữ liệu.");
+}
