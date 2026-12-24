@@ -153,7 +153,8 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .hero-items small { font-weight: 400; font-size: 14px; color: var(--muted); }
 .hero-items .icon { color: var(--right); }
 .hero-items .icon-check { color: var(--good); }
-.progress a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 52px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.progress li + li { margin-top: 10px; }
+.progress a { display: grid; align-content: center; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
 .progress a:hover span { text-decoration: underline; }
 .progress small { font-weight: 400; font-size: 14px; color: var(--muted); }
 .bar { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
@@ -407,7 +408,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .sheet-body { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
 }
 /* Điện thoại, máy tính bảng: thanh dưới còn một hàng, các lựa chọn nằm trong bảng bật lên */
-@media (max-width: 1279px), (max-height: 500px) {
+@media (max-width: 1339px), (max-height: 500px) {
   .controls { flex-wrap: nowrap; gap: 8px; }
   .control-buttons { flex: 1 1 auto; flex-wrap: nowrap; order: -1; margin-left: 0; }
   .options-toggle { display: inline-flex; flex: 0 1 auto; margin-left: auto; padding: 4px 12px; }
@@ -420,7 +421,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .control-options .choice, .control-options .speed { grid-column: 1 / -1; }
   .control-options .speed input { flex: 1; }
 }
-@media (min-width: 1280px) and (max-width: 1500px) and (min-height: 501px) {
+@media (min-width: 1340px) and (max-width: 1500px) and (min-height: 501px) {
   .controls { gap: 8px 10px; }
   .control-options .speed > span { display: none; }
   .control-options > button > span { font-size: 14px; }
