@@ -43,10 +43,10 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Khi người lớn cô đơn, Phạm Hồng Phước
 - [x] Mưa tháng sáu, Văn Mai Hương
 - [ ] Sài Gòn đau lòng quá, Hứa Kim Tuyền, Hoàng Duyên
-- [ ] Em không sai, chúng ta sai, ERIK
+- [x] Em không sai, chúng ta sai, ERIK
 - [ ] Một đêm say, Thịnh Suy
-- [ ] Lưu niên, Jack - J97
-- [ ] Từng ngày yêu em, buitruonglinh
+- [x] Lưu niên, Jack - J97
+- [x] Từng ngày yêu em, buitruonglinh
 
 ## Trung Quốc
 
@@ -66,14 +66,14 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 说好的幸福呢, 周杰伦
 - [ ] 贝加尔湖畔, 李健
 - [ ] 时间煮雨, 郁可唯
-- [ ] 演员, 薛之谦
+- [x] 演员, 薛之谦
 - [x] 海阔天空, Beyond
 - [x] 十年, 陈奕迅
 - [x] 红豆, 王菲
 - [x] 那些年, 胡夏
 - [x] 夜空中最亮的星, 逃跑计划
 - [x] 你，好不好？, 周興哲
-- [ ] 以後別做朋友, 周興哲
+- [x] 以後別做朋友, 周興哲
 - [ ] 暮色回响, 吉星出租
 - [ ] 孤勇者, 陈奕迅
 - [ ] 跳楼机, LBI利比
@@ -86,12 +86,12 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 甲乙丙丁（你我怎么两清）, 李佳薇
 - [ ] 像晴天像雨天, 汪苏泷
 - [ ] 任性, 五月天
-- [ ] 至少还有你, 林忆莲
-- [ ] 成都, 赵雷
+- [x] 至少还有你, 林忆莲
+- [x] 成都, 赵雷
 - [x] 平凡之路, 朴树
 - [ ] 如果可以, 韋禮安
 - [x] 年少有为, 李荣浩
-- [ ] 修煉愛情, 林俊傑
+- [x] 修煉愛情, 林俊傑
 - [x] 刻在我心底的名字, 盧廣仲
 
 ## Hàn Quốc
@@ -107,18 +107,18 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 사랑하게 될 거야, 한로로
 - [x] 나는 반딧불, 황가람
 - [ ] 널, 이소라
-- [ ] 비와 당신, 이무진
+- [x] 비와 당신, 이무진
 - [x] Drowning, WOODZ
 - [x] 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지, AKMU
 - [ ] 모르시나요, 조째즈
 - [ ] 사랑하게 될 줄 알았어, 전미도
 - [x] 걱정말아요 그대, 이적
-- [ ] 아로하, 조정석
+- [x] 아로하, 조정석
 - [x] 한 페이지가 될 수 있게, DAY6
 - [x] 예뻤어, DAY6
 - [x] 소나기, 이클립스 (ECLIPSE)
 - [x] 사건의 지평선, 윤하
-- [ ] Dynamite, 방탄소년단
+- [x] Dynamite, 방탄소년단
 - [x] Stay With Me, 찬열, 펀치
 - [x] 너를 만나, 폴킴
 - [ ] 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야, 장범준
@@ -135,8 +135,8 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 내게 사랑이 뭐냐고 물어본다면, 로이킴
 - [ ] 너에게 닿기를, 10CM
 - [ ] APT., 로제 (ROSÉ), Bruno Mars
-- [ ] 너에게 난, 나에게 넌, 자전거 탄 풍경
-- [ ] Must Have Love, SG워너비, 브라운아이드걸스
+- [x] 너에게 난, 나에게 넌, 자전거 탄 풍경
+- [ ] Must Have Love, SG워너비, 브라운아이드걸스 (đã xem, chưa đủ hai nguồn)
 - [x] 응급실, 이지 (izi)
 - [x] 신호등, 이무진
 
@@ -159,7 +159,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 猫, DISH//
 - [x] 炎, LiSA
 - [ ] スパークル, RADWIMPS
-- [ ] 恋, 星野源
+- [x] 恋, 星野源
 - [x] 白日, King Gnu
 - [x] 怪獣の花唄, Vaundy
 - [x] 高嶺の花子さん, back number
@@ -173,7 +173,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] シンデレラボーイ, Saucy Dog
 - [x] 3月9日, レミオロメン
 - [ ] さよならエレジー, 菅田将暉
-- [ ] 君はロックを聴かない, あいみょん
+- [x] 君はロックを聴かない, あいみょん
 - [x] 群青, YOASOBI
 - [x] 宿命, Official髭男dism
 - [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS
@@ -254,7 +254,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] Another Day of Sun, La La Land Cast
 - [ ] Someone in the Crowd, Emma Stone, Callie Hernandez, Sonoya Mizuno, Jessica Rothe
 - [x] I Will Always Love You, Whitney Houston
-- [ ] You've Got a Friend in Me, Randy Newman
+- [x] You've Got a Friend in Me, Randy Newman
 - [x] Iris, Goo Goo Dolls
 - [ ] She Used to Be Mine, Sara Bareilles
 - [ ] Once Upon a December, Liz Callaway
@@ -267,12 +267,12 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] Colors of the Wind, Judy Kuhn
 - [ ] Reflection, Lea Salonga
 - [ ] Go the Distance, Michael Bolton
-- [ ] Moon River, Audrey Hepburn
+- [x] Moon River, Audrey Hepburn
 - [ ] Steal The Show, Lauv
 - [ ] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried
 - [ ] The Climb, Miley Cyrus
 - [x] You'll Be in My Heart, Phil Collins
-- [ ] Stand by Me, Ben E. King
+- [x] Stand by Me, Ben E. King
 - [ ] いつも何度でも, 木村弓
 - [ ] 君をのせて, 井上あずみ
 - [ ] Hopelessly Devoted to You, Olivia Newton-John

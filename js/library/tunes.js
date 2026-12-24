@@ -609,4 +609,200 @@ export const TUNES = [
       a'2. | g'2 b4 | d'2. | c'2 b4 | 
       b2. | a2. | g2.~ | g4 r2 |`,
   },
+  {
+    id: "good-king-wenceslas", title: "Good King Wenceslas", source: "Dân ca trong tập Piae Cantiones, 1582", country: "au-my", kind: "giang-sinh", key: "G", meter: "4/4", tempo: 120,
+    chords: "G:1 Em:1 D7:2 | G D7 | C:1 G:1 C:1 D7:1 | G | G:1 Em:1 D7:2 | G D7 | C:1 G:1 C:1 D7:1 | G | G D7 | G:1 D7:1 Em:2 | C:1 G:1 C:1 D7:1 | G | G:2 C:1 B7:1 | Em D7 | G:2 C:1 D7:1 | Em C | G",
+    melody: ly`
+      g'4 g'4 g'4 a'4 | g'4 g'4 d'2 | e'4 d'4 e'4 fis'4 | g'2 g'2 | 
+      g'4 g'4 g'4 a'4 | g'4 g'4 d'2 | e'4 d'4 e'4 fis'4 | g'2 g'2 | 
+      d''4 c''4 b'4 a'4 | b'4 a'4 g'2 | e'4 d'4 e'4 fis'4 | g'2 g'2 | 
+      d'4 d'4 e'4 fis'4 | g'4 g'4 a'2 | d''4 c''4 b'4 a'4 | g'2 c''2 | 
+      g'1 |`,
+  },
+  {
+    id: "we-three-kings", title: "We Three Kings", source: "John H. Hopkins Jr., 1857", country: "au-my", kind: "giang-sinh", key: "Em", meter: "6/8", tempo: 60,
+    chords: "Em | B7 Em | Em | B7 Em | Em D | G | Am B7 | Em D7 | G | C G | G | C G | Em D | C D | G | C G",
+    melody: ly`
+      b'4 a'8 g'4 e'8 | fis'8 g'8 fis'8 e'4. | b'4 a'8 g'4 e'8 | fis'8 g'8 fis'8 e'4. | 
+      g'4 g'8 a'4 a'8 | b'4 b'8 d''8 c''8 b'8 | a'8 b'8 a'8 g'4 fis'8 | e'4. fis'4 a'8 | 
+      g'4 g'8 g'4 d'8 | g'4 e'8 g'4. | g'4 g'8 g'4 d'8 | g'4 e'8 g'4. | 
+      g'4 g'8 a'4 b'8 | c''4 b'8 a'4 b'8 | g'4 g'8 g'4 d'8 | g'4 e'8 g'4. |`,
+  },
+  {
+    id: "angels-we-have-heard", title: "Angels We Have Heard on High", source: "Dân ca Pháp", country: "au-my", kind: "giang-sinh", key: "F", meter: "4/4", tempo: 112, also: "Gloria in excelsis Deo",
+    chords: "F Am | C7 F | F C F | C7 F | F Am | C7 F | F C F | C7 F | F D7 | Gm C7 | F Bb | C7 | F C F Bb | F C7 | F D7 | Gm C7 | F Bb | C7 | F C F Bb | F C7 | F",
+    melody: ly`
+      a'4 a'4 a'4 c''4 | c''4. bes'8 a'2 | a'4 g'4 a'4 c''4 | a'4. g'8 f'2 | 
+      a'4 a'4 a'4 c''4 | c''4. bes'8 a'2 | a'4 g'4 a'4 c''4 | a'4. g'8 f'2 | 
+      c''2 d''8 c''8 bes'8 a'8 | bes'2 c''8 bes'8 a'8 g'8 | a'2 bes'8 a'8 g'8 f'8 | g'4. c'8 c'2 | 
+      f'4 g'4 a'4 bes'4 | a'2 g'2 | c''2 d''8 c''8 bes'8 a'8 | bes'2 c''8 bes'8 a'8 g'8 | 
+      a'2 bes'8 a'8 g'8 f'8 | g'4. c'8 c'2 | f'4 g'4 a'4 bes'4 | a'2 g'2 | 
+      f'1 |`,
+  },
+  {
+    id: "away-in-a-manger", title: "Away in a Manger", source: "James R. Murray, 1887", country: "au-my", kind: "giang-sinh", key: "G", meter: "3/4", tempo: 96, pickup: 1,
+    chords: "G | G | C | G | D7 | D7 | C:1 G:2 | G | G | G | C | G | D7 | G | Am:2 D7:1 | G",
+    melody: ly`
+      d''4 | d''4. c''8 b'4 | b'4. a'8 g'4 | g'4 fis'4 e'4 | 
+      d'2 d'4 | d'4. e'8 d'4 | d'4 a'4 fis'4 | e'4 d'4 g'4 | 
+      b'2 d''4 | d''4. c''8 b'4 | b'4. a'8 g'4 | g'4 fis'4 e'4 | 
+      d'2 d'4 | c''4. b'8 a'4 | b'4 a'4 g'4 | a'4 e'4 fis'4 | 
+      g'2 r4 |`,
+  },
+  {
+    id: "o-little-town-of-bethlehem", title: "O Little Town of Bethlehem", source: "Lewis H. Redner, 1868", country: "au-my", kind: "giang-sinh", key: "G", meter: "4/4", tempo: 96, pickup: 1,
+    chords: "G | Am | D7 | G | G E7 | Am | D7 | G | G Am | B7 | Em | B7 | G | Am C | G D7 | G",
+    melody: ly`
+      b'4 | b'4 b'4 ais'4 b'4 | d''4 c''4 e'4 a'4 | g'4 fis'8 g'8 a'4 d'4 | 
+      b'2. b'4 | b'4 b'4 e''4 d''4 | d''4 c''4 e'4 a'4 | g'4 fis'8 g'8 b'4 a'4 | 
+      g'2. b'4 | b'4 b'4 a'4 g'4 | fis'2 fis'4 fis'4 | e'4 fis'4 g'4 a'4 | 
+      b'2. b'4 | b'4 b'4 ais'4 b'4 | d''4 c''4 e'4 e''4 | d''4 g'4 b'4. a'8 | 
+      g'2. r4 |`,
+  },
+  {
+    id: "jolly-old-st-nicholas", title: "Jolly Old Saint Nicholas", source: "Dân ca Mỹ, thế kỷ 19", country: "au-my", kind: "giang-sinh", key: "A", meter: "2/4", tempo: 104,
+    chords: "A | E | F#m D | A | D | A | E | E | A | E | F#m D | A | D | A | E | A",
+    melody: ly`
+      cis''8 cis''8 cis''8 cis''8 | b'8 b'8 b'4 | a'8 a'8 a'8 a'8 | cis''2 | 
+      fis'8 fis'8 fis'8 fis'8 | e'8 e'8 a'4 | b'8 a'8 b'8 cis''8 | b'2 | 
+      cis''8 cis''8 cis''8 cis''8 | b'8 b'8 b'4 | a'8 a'8 a'8 a'8 | cis''2 | 
+      fis'8 fis'8 fis'8 fis'8 | e'8 e'8 a'4 | b'8 a'8 b'8 cis''8 | a'2 |`,
+  },
+  {
+    id: "coventry-carol", title: "Coventry Carol", source: "Dân ca Anh, thế kỷ 16", country: "au-my", kind: "giang-sinh", key: "Am", meter: "3/4", tempo: 92,
+    chords: "Am:2 E7:1 | Am | Dm | E7 | Am | Dm:2 E7:1 | Am | Am | G:2 Am:1 | E7:2 Am:1 | Dm | E7 | Am | Dm:2 E7:1 | A | A",
+    melody: ly`
+      a'4 a'4 gis'4 | a'2 c''4 | b'2 a'4 | gis'2. | 
+      a'4 b'4 c''4 | d''2 b'4 | a'2.~ | a'4 r4 e''4 | 
+      d''2 c''4 | b'2 c''4 | b'2 a'4 | gis'2. | 
+      a'4 gis'4 a'4 | d''2 b'4 | cis''2.~ | c''2 r4 |`,
+  },
+  {
+    id: "when-the-saints", title: "When the Saints Go Marching In", source: "Thánh ca dân gian Mỹ", country: "au-my", kind: "dan-ca", key: "C", meter: "4/4", tempo: 132, pickup: 3,
+    chords: "C | C | C | C | C | C | G | G | C | C | F | F | C | F G | C | C",
+    melody: ly`
+      c'4 e'4 f'4 | g'1 | r4 c'4 e'4 f'4 | g'1 | 
+      r4 c'4 e'4 f'4 | g'2 e'2 | c'2 e'2 | d'1 | 
+      r4 e'4 e'4 d'4 | c'1 | e'2 g'2 | g'4 f'2. | 
+      r2 e'4 f'4 | g'2 e'2 | c'2 d'2 | c'1 | 
+      r4 r2. |`,
+  },
+  {
+    id: "red-river-valley", title: "Red River Valley", source: "Dân ca Bắc Mỹ, thế kỷ 19", country: "au-my", kind: "dan-ca", key: "G", meter: "4/4", tempo: 138, pickup: 2,
+    chords: "G | G | G | G | G | G | D7 | D7 | G | G | C | C | D7 | D7 | G | G",
+    melody: ly`
+      d'4 g'4 | b'2 b'4 b'4 | b'2 a'4 b'4 | a'4 g'2.~ | 
+      g'2 d'4 g'4 | b'2 g'4 b'4 | d''2 c''4 b'4 | a'1~ | 
+      a'2 d''4 c''4 | b'2 b'4 a'4 | g'2 a'4 b'4 | d''4 c''2.~ | 
+      c''2 fis'4 e'4 | d'2 fis'4 g'4 | a'2 b'4 a'4 | g'1~ | 
+      g'2 r2 |`,
+  },
+  {
+    id: "down-in-the-valley", title: "Down in the Valley", source: "Dân ca Mỹ", country: "au-my", kind: "dan-ca", key: "F", meter: "3/4", tempo: 108,
+    chords: "F | F | F | F | F | C7 | C7 | C7 | C7 | C7 | C7 | C7 | C7 | F | F | F",
+    melody: ly`
+      c'4 f'4 g'4 | a'2. | f'2.~ | f'4 r2 | 
+      a'4 g'4 f'4 | g'2.~ | g'2.~ | g'4 r2 | 
+      c'4 e'4 g'4 | bes'2. | g'2.~ | g'4 r2 | 
+      e'4 f'4 g'4 | f'2.~ | f'2.~ | f'4 r2 |`,
+  },
+  {
+    id: "star-of-the-county-down", title: "Star of the County Down", source: "Dân ca Ireland", country: "au-my", kind: "dan-ca", key: "Em", meter: "4/4", tempo: 132, pickup: 1,
+    chords: "Em | G D | Em | D | Em | G D | Em D | Em | G | D | Em | D | Em | G D | Em D | Em",
+    melody: ly`
+      b8 d'8 | e'4 e'4 e'4 d'8 e'8 | g'4 g'4 a'4 g'8 a'8 | b'4 a'8 g'8 e'4 b4 | 
+      d'2. b8 d'8 | e'4 e'4 e'4 d'8 e'8 | g'4 g'4 a'4 g'8 a'8 | b'4 a'8 g'8 e'4 d'4 | 
+      e'2. b'8 c''8 | d''4 b'4 b'4 a'8 g'8 | a'4 a'4 a'4 g'8 a'8 | b'4 a'8 g'8 e'4 e'4 | 
+      d'2. b8 d'8 | e'4 e'4 e'4 d'8 e'8 | g'4 g'4 a'4 g'8 a'8 | b'4 a'8 g'8 e'4 d'4 | 
+      e'2. r4 |`,
+  },
+  {
+    id: "molly-malone", title: "Molly Malone", source: "Dân ca Ireland, in năm 1884", country: "au-my", kind: "dan-ca", key: "C", meter: "3/4", tempo: 112, pickup: 1, also: "Cockles and Mussels",
+    chords: "C | Am | Dm | G7 | C | A7 | D7 | G7 | C | Am | Dm | G7 | C:2 F:1 | C:2 F:1 | C:2 G7:1 | C | C | Am | Dm | G7 | C:2 F:1 | C:2 F:1 | C:2 G7:1 | C",
+    melody: ly`
+      g4 | c'4 c'4. c'8 | c'8 e'4. c'4 | d'4 d'4. d'8 | 
+      d'8 f'4. d'4 | e'4. d'8 c'4 | g'4. f'8 e'4 | e'8 d'4. c'4 | 
+      d'2 g4 | c'4 c'4. c'8 | c'8 e'4. c'4 | d'4 d'4. d'8 | 
+      d'8 f'4. d'8 d'8 | e'8 g'4. f'4 | e'8 g'4. f'4 | e'4. c'8 d'4 | 
+      c'2 g4 | c'4. c'8 c'4 | c'8 e'4. c'4 | d'4. d'8 d'4 | 
+      d'8 f'4. d'8 d'8 | e'8 g'4. f'4 | e'8 g'4. f'4 | e'4. c'8 d'4 | 
+      c'2 r4 |`,
+  },
+  {
+    id: "drunken-sailor", title: "Drunken Sailor", source: "Bài ca thủy thủ, thế kỷ 19", country: "au-my", kind: "dan-ca", key: "Am", meter: "4/4", tempo: 116,
+    chords: "Am | Am | G | G | Am | Am | Em | Am",
+    melody: ly`
+      e''4 e''8 e''8 e''4 e''8 e''8 | e''4 a'4 c''4 e''4 | d''4 d''8 d''8 d''4 d''8 d''8 | d''4 g'4 b'4 d''4 | 
+      e''4 e''8 e''8 e''4 e''8 e''8 | e''4 fis''4 g''4 a''4 | g''4 e''4 d''4 b'4 | a'2 a'2 |`,
+  },
+  {
+    id: "whiskey-in-the-jar", title: "Whiskey in the Jar", source: "Dân ca Ireland", country: "au-my", kind: "dan-ca", key: "C", meter: "4/4", tempo: 132, pickup: 1,
+    chords: "C | C | Am | Am | F | F | C | C | C | C | Am | Am | F | F | C | C | G7 | G7 | C | C | Am | F | C G | C | C",
+    melody: ly`
+      g'4 | g'2 g'4 a'4 | g'4 e'4 e'4 e'4 | a'2 a'4 c''4 | 
+      a'4 e'2 a'4 | a'2 a'4 c''4 | c''4 c''4 b'4 a'4 | g'4 g'4 c''4 b'4 | 
+      a'4 e'2. | g'4. g'8 g'4 a'4 | g'4 e'2 e'4 | a'4. a'8 a'4 b'4 | 
+      a'4 e'4 e'4 e'4 | r4 a'4 a'4 b'4 | c''4 c''4 b'4 a'4 | g'4 g'4 c''4 b'4 | 
+      a'4 e'4 g'4 g'4 | d'4 d'4 d'4 d'4 | d'2 r2 | r4 e'4 e'4. d'8 | 
+      e'4 f'4 g'2 | r4 a'4 a'4. g'8 | a'4 b'4 c''4 c''4 | e'4 e'4 d'4 d'4 | 
+      c'1~ | c'4 r2 r4 |`,
+  },
+  {
+    id: "turkey-in-the-straw", title: "Turkey in the Straw", source: "Dân ca Mỹ, thế kỷ 19", country: "au-my", kind: "dan-ca", key: "G", meter: "2/4", tempo: 96, pickup: 0.5,
+    chords: "G | G | G | A7 D7 | G | G | G D7 | G | G | G | C | C | G | G D7 | G Em | D7 G",
+    melody: ly`
+      b'16 a'16 | g'16 fis'16 g'16 a'16 g'8 b16 c'16 | d'16 e'16 d'16 b16 d'8 g'16 a'16 | b'8 b'8 b'16 a'16 g'16 a'16 | 
+      b'8 a'8 a'8 b'16 a'16 | g'16 fis'16 g'16 a'16 g'8 b16 c'16 | d'16 e'16 d'16 b16 d'8 b'16 c''16 | b'16 a'16 b'16 c''16 d''16 b'16 g'16 a'16 | 
+      b'8 g'8 g'8 g'16 a'16 | b'16 c''16 d''16 e''16 d''8 d''16 c''16 | b'16 c''16 d''16 e''16 d''8 d''16 b'16 | c''16 d''16 e''16 fis''16 e''8 e''16 d''16 | 
+      c''16 d''16 e''16 fis''16 e''8 e''16 fis''16 | g''16 fis''16 g''16 e''16 e''16 d''16 b'16 d''16 | b'16 c''16 b'16 g'16 a'8 g'16 a'16 | b'8 b'16 g'16 a'16 g'16 e'16 g'16 | 
+      d'8 g'8 g'8 r8 |`,
+  },
+  {
+    id: "row-row-row-your-boat", title: "Row, Row, Row Your Boat", source: "Đồng dao Mỹ, 1881", country: "au-my", kind: "dan-ca", key: "D", meter: "2/4", tempo: 84,
+    chords: "D | D | D | D | D | D | A7 | D",
+    melody: ly`
+      d'4 d'4 | d'8. e'16 fis'4 | fis'8. e'16 fis'8. g'16 | a'2 | 
+      \t { d''8 d''8 d''8 } \t { a'8 a'8 a'8 } | \t { fis'8 fis'8 fis'8 } \t { d'8 d'8 d'8 } | a'8. g'16 fis'8. e'16 | d'2 |`,
+  },
+  {
+    id: "old-macdonald", title: "Old MacDonald Had a Farm", source: "Dân ca Mỹ, đoạn đầu và đoạn cuối", country: "au-my", kind: "dan-ca", key: "F", meter: "4/4", tempo: 120,
+    chords: "F | Bb F | G7 C7 | F | F | Bb F | G7 C7 | F",
+    melody: ly`
+      f'4 f'4 f'4 c'4 | d'4 d'4 c'2 | a'4 a'4 g'4 g'4 | f'2 r4 c'4 | 
+      f'4 f'4 f'4 c'4 | d'4 d'4 c'2 | a'4 a'4 g'4 g'4 | f'2 r2 |`,
+  },
+  {
+    id: "fengyang-huagu-2", title: "凤阳花鼓", source: "Dân ca An Huy", country: "hoa", kind: "dan-ca", key: "C", meter: "4/4", tempo: 92, also: "Phụng Dương hoa cổ, Fengyang Huagu",
+    chords: "C | Am C | C Am | G C | C | G | C Am | G C | C | G C | C | C | C | C | Am C",
+    melody: ly`
+      g'8 e'8 d'8 e'8 g'2 | e'8 g'8 a'8 c''8 g'2 | g'8 g'4 c''8 a'4 g'8 e'8 | d'8 g'8 e'8 d'8 c'2 | 
+      c'8 c'4 a8 g'4 g'8 e'8 | d'8 d'8 d'8 e'8 g'2 | g'8 g'4 c''8 a'4 g'8 e'8 | d'8 g'8 e'8 d'8 c'2 | 
+      g'4 g'16 e'16 d'8 c'8 d'8 e'8 g'8 | d'8 c'8 a8 d'8 c'2 | g'4 e'8 d'8 c'8 a8 c'4 | g'4 e'8 d'8 c'8 a8 c'4 | 
+      g'4 e'8 r8 g'4 e'8 r8 | g'8 c'8 g'8 c'8 c'8 a8 c'4 | c'8 c'8 c'8 a8 c'2 |`,
+  },
+  {
+    id: "dvorak-largo", title: "Largo, Giao hưởng Thế giới mới", source: "Antonín Dvořák, op. 95, chương 2, chủ đề", country: "au-my", kind: "co-dien", key: "C", meter: "4/4", tempo: 88, also: "New World Symphony, Goin' Home",
+    chords: "C | C | G7 | G7 | C | C | F G7 | C",
+    melody: ly`
+      e'4. g'8 g'2 | e'4. d'8 c'2 | d'4. e'8 g'4. e'8 | d'1 | 
+      e'4. g'8 g'2 | e'4. d'8 c'2 | d'4. e'8 d'4. c'8 | c'1 |`,
+  },
+  {
+    id: "pomp-and-circumstance-1", title: "Pomp and Circumstance số 1", source: "Edward Elgar, op. 39, đoạn trio, 1901", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 96, also: "Nhạc lễ tốt nghiệp, Land of Hope and Glory", cut: 8,
+    chords: "G D7 | G | C G | Am D | G A7 | D Bm | Em A | D D7 | G D7 | G | C G | Am D | G A7 | D G | C D7 | G | C D7 | G Em | Am D7 | G",
+    melody: ly`
+      g'2 fis'8 g'8 a'4 | e'2 d'2 | c'2 b8 c'8 d'4 | a1 | 
+      b2 cis'8 d'4 e'8 | a'2 d'2 | g'2 g'8 fis'4 e'8 | d'1 | 
+      g''2 fis''8 g''8 a''4 | e''2 d''2 | c''2 b'8 c''8 d''4 | a'1 | 
+      b'2 cis''8 d''4 e''8 | a''2 d''2 | c'''2 c'''8 b''4 a''8 | b''1 | 
+      e''2 fis''8 g''4 a''8 | d''2 g''2 | g'2 c''8 b'4 a'8 | g'1 |`,
+  },
+  {
+    id: "gymnopedie-1", title: "Gymnopédie số 1", source: "Erik Satie, 1888, 12 ô đầu của giai điệu", country: "au-my", kind: "co-dien", key: "D", meter: "3/4", tempo: 66,
+    chords: "Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7",
+    melody: ly`
+      r4 fis''4 a''4 | g''4 fis''4 cis''4 | b'4 cis''4 d''4 | a'2. | 
+      fis'2.~ | fis'2.~ | fis'2.~ | fis'2. | 
+      r4 fis''4 a''4 | g''4 fis''4 cis''4 | b'4 cis''4 d''4 | a'2. |`,
+  },
 ];

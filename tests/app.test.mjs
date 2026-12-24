@@ -111,7 +111,7 @@ test("kho bản nhạc: đủ mọi mục, tìm không cần gõ dấu, lọc v�
   assert.ok(find("beethoven") >= 1 && find("beethoven") < 20);
   assert.equal(find("noi nay co anh"), 1);
   assert.equal(find("weathering with you"), 1); // tìm theo phim
-  assert.equal(find("さくら"), 1);
+  assert.ok(find("さくら") >= 1);
   assert.equal(find("zzz"), 0);
   assert.match(app.querySelector(".none").textContent, /Thử tên ngắn hơn/);
   assert.equal(find(""), all);

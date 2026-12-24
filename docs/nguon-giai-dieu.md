@@ -61,6 +61,27 @@ Mọi giai điệu ở đây là dân ca không rõ tác giả, hoặc nhạc c�
 | Jesu, Joy of Man's Desiring | Johann Sebastian Bach, BWV 147, 8 ô đầu | [1](https://pianoletternotes.blogspot.com/2018/04/jesu-joy-of-mans-desiring-by-bach.html) | Một nguồn nốt, soát lại bằng tay |
 | La donna è mobile | Giuseppe Verdi, Rigoletto, 1851 | music21 corpus, verdi/laDonnaEMobile.mxl (piano reduction) | Một nguồn nốt, soát lại bằng tay |
 | Điệu valse người trượt băng | Émile Waldteufel, op. 183, 1882 | [1](https://tunearch.org/wiki/Skater's_Waltz) | Một nguồn nốt, soát lại bằng tay |
+| Good King Wenceslas | Dân ca trong tập Piae Cantiones, 1582 | [1](https://trillian.mit.edu/~jc/music/abc/xmas/Good_King_Wenceslas.abc), [2](http://trillian.mit.edu/~jc/music/abc/session/SudburyAncients/___/Christmas_Carols.abc), [3](https://trillian.mit.edu/~jc/music/book/EverydaySongBook/153_Good_King_Wenceslas.abc), [4](https://abc.sourceforge.net/NMD/nmd/xmas.txt) | Hai nguồn trở lên, chi tiết ở dưới |
+| We Three Kings | John H. Hopkins Jr., 1857 | [1](https://trillian.mit.edu/~jc/music/abc/xmas/We_Three_Kings.abc), [2](http://trillian.mit.edu/~jc/music/abc/session/SudburyAncients/___/Christmas_Carols.abc), [3](https://trillian.mit.edu/~jc/music/book/EverydaySongBook/154_We_Three_Kings_of_Orient_Are.abc) | Hai nguồn trở lên, chi tiết ở dưới |
+| Angels We Have Heard on High | Dân ca Pháp | [1](https://trillian.mit.edu/~jc/music/abc/xmas/Angels_We_Have_Heard_On_High.abc), [2](http://trillian.mit.edu/~jc/music/abc/session/SudburyAncients/___/Christmas_Carols.abc) | Hai nguồn trở lên, chi tiết ở dưới |
+| Away in a Manger | James R. Murray, 1887 | [1](http://trillian.mit.edu/~jc/music/abc/session/SudburyAncients/___/Christmas_Carols.abc) | Một nguồn nốt, soát lại bằng tay |
+| O Little Town of Bethlehem | Lewis H. Redner, 1868 | [1](http://trillian.mit.edu/~jc/music/abc/session/SudburyAncients/___/Christmas_Carols.abc), [2](https://trillian.mit.edu/~jc/music/abc/xmas/O_Little_Town_of_Bethlehem_J_G.abc) | Hai nguồn trở lên, chi tiết ở dưới |
+| Jolly Old Saint Nicholas | Dân ca Mỹ, thế kỷ 19 | [1](https://trillian.mit.edu/~jc/music/book/EverydaySongBook/021-Jolly_Old_St_Nicholas-V1.abc), [2](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/jolly-old-st-nicholas.abc) | Hai nguồn trở lên, chi tiết ở dưới |
+| Coventry Carol | Dân ca Anh, thế kỷ 16 | [1](https://trillian.mit.edu/~jc/music/abc/xmas/Coventry_Carol_Am.abc) | Một nguồn nốt, soát lại bằng tay |
+| When the Saints Go Marching In | Thánh ca dân gian Mỹ | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/when-the-saints.abc) | Một nguồn nốt, soát lại bằng tay |
+| Red River Valley | Dân ca Bắc Mỹ, thế kỷ 19 | [1](https://folktunefinder.com/tunes/19147), [2](https://www.tunearch.org/wiki/Red_River_Valley), [3](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/red-river-valley.abc) | Hai nguồn trở lên, chi tiết ở dưới |
+| Down in the Valley | Dân ca Mỹ | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/usa/down-in-the-valley.abc) | Một nguồn nốt, soát lại bằng tay |
+| Star of the County Down | Dân ca Ireland | [1](https://trillian.mit.edu/~jc/music/abc/song/Star_of_the_County_Down_Em_Ww.abc) | Một nguồn nốt, soát lại bằng tay |
+| Molly Malone | Dân ca Ireland, in năm 1884 | [1](https://trillian.mit.edu/~jc/music/abc/song/Cockles_and_Mussels_CWw.abc), music21 corpus, oneills1850/0401-0486.abc, "Sweet Molly Malone" (O'Neill's 483) | Một nguồn nốt, soát lại bằng tay |
+| Drunken Sailor | Bài ca thủy thủ, thế kỷ 19 | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/england/what-shall-we-phil.abc), music21 corpus, miscFolk/americanfifeopus.abc "The Drunken Sailor" (Jack Campin), third strain | Hai nguồn trở lên, chi tiết ở dưới |
+| Whiskey in the Jar | Dân ca Ireland | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/ireland/whiskey-in-the-jar.abc) | Một nguồn nốt, soát lại bằng tay |
+| Turkey in the Straw | Dân ca Mỹ, thế kỷ 19 | music21 corpus, ryansMammoth/OldZipCoonReel_G.abc (Ryan's Mammoth Collection) | Một nguồn nốt, soát lại bằng tay |
+| Row, Row, Row Your Boat | Đồng dao Mỹ, 1881 | [1](https://trillian.mit.edu/~jc/music/book/EverydaySongBook/075_Round_Row_Row_Row_Your_Boat.abc) | Một nguồn nốt, soát lại bằng tay |
+| Old MacDonald Had a Farm | Dân ca Mỹ, đoạn đầu và đoạn cuối | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/england/old-mac-donald-f/old-mac-donald-f-1.abc) | Một nguồn nốt, soát lại bằng tay |
+| 凤阳花鼓 | Dân ca An Huy | music21 corpus, essenFolksong/han1.abc no. 509 (Essen C0173; Chinese folk-song anthology vol. III p. 559) | Một nguồn nốt, soát lại bằng tay |
+| Largo, Giao hưởng Thế giới mới | Antonín Dvořák, op. 95, chương 2, chủ đề | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/dvorak-antonin/dvorak-largo.abc) | Một nguồn nốt, soát lại bằng tay |
+| Pomp and Circumstance số 1 | Edward Elgar, op. 39, đoạn trio, 1901 | [1](https://trillian.mit.edu/~jc/music/abc/classical/Elgar_Edward/PompAndCircumstance2ndTheme_G.abc) | Một nguồn nốt, soát lại bằng tay |
+| Gymnopédie số 1 | Erik Satie, 1888, 16 ô đầu của giai điệu | [1](https://www.ibiblio.org/mutopia/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly) | Một nguồn nốt, soát lại bằng tay |
 
 ## Chỗ chưa chắc
 

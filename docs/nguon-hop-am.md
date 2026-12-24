@@ -39,6 +39,19 @@ Mỗi bài được đối chiếu ở ít nhất hai nguồn; chỗ nào các n
 - **Buông đôi tay nhau ra**, Sơn Tùng M-TP: [1](https://chordify.net/chords/son-tung-m-tp-songs/buong-doi-tay-nhau-ra-chords), [2](https://hopamchuan.com/song/6804/buong-doi-tay-nhau-ra/GuitarClassicVN), [3](https://hopamviet.vn/chord/song/buong-doi-tay-nhau-ra/W8IUWC9I.html)
 - **Sóng gió**, Jack, K-ICM: [1](https://chordify.net/chords/lyric-song-gio-jack-ft-k-icm-b-red-devil), [2](https://hibro.vn/hop-am-song-gio-hi-bro-jack---k-icm.html), [3](https://www.guitarshare.vn/guitar-blog/song-gio-jack-x-k-icm-tab-intro-va-hop-html/)
 - **Cơn mưa ngang qua**, Sơn Tùng M-TP: [1](https://chordify.net/chords/con-mua-ngang-qua-son-tung-mtp-official-mv-son-tung-m-tp), [2](https://hopamviet.vn/chord/song/con-mua-ngang-qua/W8IUIOA6.html), [3](https://songbpm.com/@son-tung-m-tp/con-mua-ngang-qua-a3a41d65-cf5e-4357-aa42-3e49a6fdf1a7)
+- **Đường đến ngày vinh quang**, Bức Tường: [1](https://hopamviet.vn/chord/song/duong-den-ngay-vinh-quang/W8IUI70W.html), [2](https://hopamchuan.com/song/490/duong-den-ngay-vinh-quang-duong-den-vinh-quang/), [3](https://chordify.net/chords/buc-tuong-songs/duong-den-ngay-vinh-quang-chords), [4](https://en.wikipedia.org/wiki/B%E1%BB%A9c_T%C6%B0%E1%BB%9Dng)
+- **Bông hồng thủy tinh**, Bức Tường: [1](https://hopamchuan.com/song/567/bong-hong-thuy-tinh/), [2](https://chordify.net/chords/buc-tuong-songs/bong-hong-thuy-tinh-chords)
+- **Nhật ký của mẹ**, Hiền Thục: [1](https://hopamchuan.com/song/2752/nhat-ky-cua-me/), [2](https://hopam.org/article/detail/131), [3](https://chordify.net/chords/nhat-ky-cua-me-hien-thuc-official-hien-thuc), [4](https://en.wikipedia.org/wiki/Nh%E1%BA%ADt_k%C3%BD_c%E1%BB%A7a_m%E1%BA%B9)
+- **Một nhà**, Da LAB: [1](https://hopamviet.vn/chord/song/mot-nha/W8IUWIID.html), [2](https://chordify.net/chords/da-lab-songs/mot-nha-chords)
+- **Thanh xuân**, Da LAB: [1](https://hopamviet.vn/chord/song/thanh-xuan/W8IU7FED.html), [2](https://chordify.net/chords/thanh-xuan-da-lab-official-mv-anhemrap-official)
+- **Bước qua nhau**, Vũ.: [1](https://hopamviet.vn/chord/song/buoc-qua-nhau/W8IU79ZC.html), [2](https://hopamchuan.com/song/50867/buoc-qua-nhau/vansamlinh), [3](https://chordify.net/chords/buoc-qua-nhau-vu-official-mv-vu-official)
+- **Xe đạp**, Thùy Chi, M4U: [1](https://hopamchuan.com/song/282/xe-dap/), [2](https://chordify.net/chords/xe-dap-thuy-chi-ft-m4u-lyrics-video-mua-mua), [3](https://tunebat.com/Info/Xe-p-Th-y-Chi/2iTzIxM3EcXXnWYyqnwbZ6)
+- **Yêu lại từ đầu**, Khắc Việt: [1](https://hopamviet.vn/chord/song/yeu-lai-tu-dau/W8IUI7AZ.html), [2](https://hopamchuan.com/song/8/yeu-lai-tu-dau/), [3](https://chordify.net/chords/yeu-lai-tu-au-khac-viet-official-khac-viet)
+- **Tình thôi xót xa**, Lam Trường: [1](https://hopamchuan.com/song/429/tinh-thoi-xot-xa-chi-co-hop-am), [2](https://chordify.net/chords/tinh-thoi-xot-xa-lam-truong-thanh-am-ben-thong-official-music-video-thanh-am-ben-thong), [3](https://en.wikipedia.org/wiki/Lam_Tr%C6%B0%E1%BB%9Dng)
+- **Giấc mơ trưa**, Thùy Chi: [1](https://hopamviet.vn/chord/song/giac-mo-trua/W8IUI0ZA.html), [2](https://hopamchuan.com/song/2861/giac-mo-trua/), [3](https://chordify.net/chords/giac-mo-trua-thuy-chi-lyrics-mv-em-cung-khong-biet-nua)
+- **Em không sai, chúng ta sai**, ERIK: [1](https://hopamviet.vn/chord/song/em-khong-sai-chung-ta-sai/W8IU6BUW.html), [2](https://hopamchuan.com/song/34936/em-khong-sai-chung-ta-sai/), [3](https://chordify.net/chords/erik-em-khong-sai-chung-ta-sai-official-audio-teaser-erik-official), [4](https://songbpm.com/@erik/em-khong-sai-chung-ta-sai)
+- **Từng ngày yêu em**, buitruonglinh: [1](https://hopamviet.vn/chord/song/tung-ngay-yeu-em/W8IUAE7D.html), [2](https://chordify.net/chords/tung-ngay-yeu-em-buitruonglinh-buitruonglinh)
+- **Lưu niên**, Jack - J97: [1](https://hopamviet.vn/chord/song/luu-nien/W8IUDII0.html), [2](https://hopamchuan.com/song/88293/luu-nien/), [3](https://chordify.net/chords/jack-j97-luu-nien-album-tam-thai-tu-track-no-4-j97)
 
 ## Trung Quốc
 
@@ -68,6 +81,12 @@ Mỗi bài được đối chiếu ở ít nhất hai nguồn; chỗ nào các n
 - **红豆**, 王菲 (Faye Wong): [1](https://chordify.net/chords/wang-fei-songs/hong-dou-chords), [2](https://popguitarchords.blogspot.com/2020/10/WangFei-HongDou.html)
 - **刻在我心底的名字**, 盧廣仲 (Crowd Lu): [1](https://chordify.net/chords/lu-guang-zhong-crowd-lu-ke-zai-wo-xin-di-de-ming-zi-your-name-engraved-herein-official-music-video-k), [2](https://kanpu8.com/chords/your-name-engraved-herein/), [3](https://www.guitartabsexplorer.com/crowd-lu/20622a9633cc2dd8c4cdd8edd51e4f43-chords), [4](https://en.wikipedia.org/wiki/Your_Name_Engraved_Herein_(song))
 - **你，好不好？**, 周興哲 (Eric Chou): [1](https://chordify.net/chords/zhou-xing-zhe-songs/ni-hao-bu-hao-chords), [2](https://www.khmerchords.com/chords/202132)
+- **月亮代表我的心**, 鄧麗君 (Teresa Teng): [1](https://www.guitarstreet.sg/chords/yueliangdaibiaowodexin), [2](https://daydayguitar.blogspot.com/2013/01/VqKbXj97XE.html), [3](https://chordify.net/chords/deng-li-jun-songs/yue-liang-dai-biao-wo-de-xin-chords)
+- **童话**, 光良 (Michael Wong): [1](https://kanpu8.com/chords/fairy-tale/), [2](http://polygonguitar.blogspot.com/2012/11/chord_8743.html), [3](https://chordify.net/chords/michael-wong-guang-liang-tong-hua-fairy-tale-english-pinyin-sub-karaoke-rycolaa), [4](https://hooktheory.com/theorytab/view/guang-liang/tong-hua)
+- **演员**, 薛之谦 (Joker Xue): [1](https://chords-haven.blogspot.com/2016/11/blog-post_87.html), [2](https://chordify.net/chords/xue-zhi-qian-songs/yan-yuan-chords)
+- **至少还有你**, 林忆莲 (Sandy Lam): [1](https://polygonguitar.blogspot.com/2012/11/chord_6683.html), [2](https://www.passionet.my/chords/sandy-lam/zhi-shao-huan-you-ni-4a3128c8/), [3](https://chordify.net/chords/lin-yi-lian-songs/zhi-shao-hai-you-ni-chords)
+- **修煉愛情**, 林俊傑 (JJ Lin): [1](http://polygonguitar.blogspot.com/2016/03/chord.html), [2](https://chordify.net/chords/lin-jun-jie-songs/xiu-lian-ai-qing-chords)
+- **以後別做朋友**, 周興哲 (Eric Chou): [1](https://www.kanpu8.com/chords/11487/), [2](http://polygonguitar.blogspot.com/2016/07/16-chord.html), [3](https://chordify.net/chords/zhou-xing-zhe-songs/yi-hou-bie-zuo-peng-you-chords)
 
 ## Hàn Quốc
 
@@ -96,6 +115,11 @@ Mỗi bài được đối chiếu ở ít nhất hai nguồn; chỗ nào các n
 - **어떻게 이별까지 사랑하겠어, 널 사랑하는 거지**, 악뮤 (AKMU): [1](https://chordify.net/chords/agdongmyujisyeon-songs/eotteohge-ibyeolkkaji-salanghagess-eo-neol-salanghaneun-geoji-chords), [2](https://www.khmerchords.com/en/akmu/how-can-i-love-the-heartbreak-youre-the-one-i-love)
 - **사랑은 늘 도망가**, 임영웅 (Lim Young-woong): [1](https://guitar.weingchicken.com/scores/186), [2](https://chordify.net/chords/piano-agbo-im-yeong-ung-salang-eun-neul-domang-gaigyeileum-agboiswiun-beojeon-easy-ver-kodeuseutyu)
 - **신호등**, 이무진 (Lee Mujin): [1](https://chordify.net/chords/mv-lee-mujin-imujin-traffic-light-sinhodeung-1thek-wondeokei), [2](https://www.khmerchords.com/en/lee-mujin/traffic-light)
+- **처음부터 지금까지**, 류 (Ryu): [1](http://zimjamz.blogspot.com/2011/12/from-beginnig-until-nowwinter-sonata.html), [2](https://chordify.net/chords/from-the-beginning-until-now-ryu-lyrics-winter-sonata-ost-chill-music), [3](https://tabs.vn/from-the-beginning-until-now-chord-sYJAKO)
+- **Dynamite**, BTS: [1](https://guitartwitt.com/bts-dynamite-chords-for-guitar-piano-ukulele/), [2](https://chordify.net/chords/bts-dynamite-cyra-lyrics)
+- **너에게 난 나에게 넌**, 자전거 탄 풍경 (Jatanpung): [1](https://dgdg-recipe.com/tab/view/129), [2](https://chordify.net/chords/jajeongeo-tan-pung-gyeong-songs/neoege-nan-na-ege-neon-2-chords)
+- **아로하**, 조정석 (Jo Jung-suk): [1](https://tabs.ultimate-guitar.com/tab/5253438), [2](https://chordify.net/chords/seulgiloun-uisasaenghwal-ost-part-3-jojeongseog-cho-jung-seok-aloha-aloha-mv-stone-music-entertainme)
+- **비와 당신**, 이무진 (Lee Mujin): [1](https://www.malaykord.com/2022/03/lee-mujin-rain-and-you-chord.html), [2](https://chordify.net/chords/imujin-lee-mujin-biwa-dangsin-rain-and-you-seulgiloun-uisasaenghwal-sijeun2-ost-hospital-playlist-2-ost-part-1-kdramafull-ost)
 
 ## Nhật Bản
 
@@ -129,6 +153,13 @@ Mỗi bài được đối chiếu ở ít nhất hai nguồn; chỗ nào các n
 - **クリスマスソング**, back number: [1](https://ja.chordwiki.org/wiki/%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%82%BD%E3%83%B3%E3%82%B0), [2](https://music-chord.com/songs/%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%82%BD%E3%83%B3%E3%82%B0-back%20number/), [3](https://chordify.net/chords/back-number-songs/kurisumasusongu-chords)
 - **小さな恋のうた**, MONGOL800: [1](https://ja.chordwiki.org/wiki/%E5%B0%8F%E3%81%95%E3%81%AA%E6%81%8B%E3%81%AE%E6%AD%8C), [2](https://music-chord.com/songs/%E5%B0%8F%E3%81%95%E3%81%AA%E6%81%8B%E3%81%AE%E3%81%86%E3%81%9F-MONGOL800/), [3](https://saltmusic-score.com/chiisanakoinouta-score/)
 - **高嶺の花子さん**, back number: [1](https://ja.chordwiki.org/wiki/%E9%AB%98%E5%B6%BA%E3%81%AE%E8%8A%B1%E5%AD%90%E3%81%95%E3%82%93), [2](https://music-chord.com/songs/%E9%AB%98%E5%B6%BA%E3%81%AE%E8%8A%B1%E5%AD%90%E3%81%95%E3%82%93-back_number/), [3](https://chordify.net/chords/back-number-songs/gao-lingno-hua-zisan-chords)
+- **雪の華**, 中島美嘉 (Mika Nakashima): [1](https://ja.chordwiki.org/wiki/%E9%9B%AA%E3%81%AE%E8%8F%AF), [2](https://music.j-total.net/data/021na/017_nakashima_mika/008.html)
+- **粉雪**, レミオロメン (Remioromen): [1](https://ja.chordwiki.org/wiki/%E7%B2%89%E9%9B%AA+(%E3%83%AC%E3%83%9F%E3%82%AA%E3%83%AD%E3%83%A1%E3%83%B3)), [2](https://chordify.net/chords/remioromen-songs/fen-xue-chords)
+- **涙そうそう**, 夏川りみ (Rimi Natsukawa): [1](https://ja.chordwiki.org/wiki/%E6%B6%99%E3%81%9D%E3%81%86%E3%81%9D%E3%81%86), [2](https://gakufu.gakki.me/m/data/DT13735.html)
+- **恋**, 星野源 (Gen Hoshino): [1](https://ja.chordwiki.org/wiki/%E6%81%8B+(%E6%98%9F%E9%87%8E%E6%BA%90)), [2](https://chordify.net/chords/xing-ye-yuan-songs/lian-chords)
+- **さくら（独唱）**, 森山直太朗 (Naotaro Moriyama): [1](https://ja.chordwiki.org/wiki/%E3%81%95%E3%81%8F%E3%82%89%EF%BC%88%E6%A3%AE%E5%B1%B1%E7%9B%B4%E5%A4%AA%E6%9C%97%EF%BC%89), [2](https://music-chord.com/songs/%E3%81%95%E3%81%8F%E3%82%89%EF%BC%88%E7%8B%AC%E5%94%B1%EF%BC%89-%E6%A3%AE%E5%B1%B1%E7%9B%B4%E5%A4%AA%E6%9C%97/), [3](https://takechanmusic.com/sakura/)
+- **天体観測**, BUMP OF CHICKEN: [1](https://hatsukoiclub.com/chord-analysis-89), [2](https://ja.chordwiki.org/wiki/%E5%A4%A9%E4%BD%93%E8%A6%B3%E6%B8%AC)
+- **君はロックを聴かない**, あいみょん (Aimyon): [1](https://ja.chordwiki.org/wiki/%E5%90%9B%E3%81%AF%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E8%81%B4%E3%81%8B%E3%81%AA%E3%81%84), [2](https://chordify.net/chords/aimyon-songs/junharokkuwo-tingkanai-chords)
 
 ## Âu Mỹ
 
@@ -210,3 +241,24 @@ Mỗi bài được đối chiếu ở ít nhất hai nguồn; chỗ nào các n
 - **Last Christmas**, Wham!: [1](https://spytunes.com/last-christmas-chords/), [2](https://www.bellschristmasmusic.com/last-christmas-chords.html), [3](https://chordify.net/chords/wham-songs/last-christmas-4-chords)
 - **Birds of a Feather**, Billie Eilish: [1](https://ukutabs.com/b/billie-eilish/birds-of-a-feather/), [2](https://chordify.net/chords/billie-eilish-songs/birds-of-a-feather-chords), [3](https://chordify.net/chords/billie-eilish-birds-of-a-feather-official-music-video-billieeilishvevo)
 - **Another Love**, Tom Odell: [1](https://ukutabs.com/t/tom-odell/another-love/), [2](https://chordify.net/chords/tom-odell-songs/another-love-4-chords)
+- **Moon River**, Audrey Hepburn: [1](https://en.guitarsongs.club/song/36368), [2](https://chordify.net/chords/henry-mancini-audrey-hepburn-songs/moon-river-chords), [3](https://chordify.net/chords/henry-mancini-songs/moon-river-6-chords)
+- **Stand by Me**, Ben E. King: [1](https://spytunes.com/stand-by-me-chords/), [2](https://ukutabs.com/b/ben-e-king/stand-by-me/), [3](https://chordify.net/chords/ben-e-king-songs/stand-by-me-25-chords)
+- **You've Got a Friend in Me**, Randy Newman: [1](https://ukutabs.com/r/randy-newman/youve-got-a-friend-in-me/), [2](https://chordify.net/chords/randy-newman-songs/you-ve-got-a-friend-in-me-2-chords)
+- **Remember Me (Lullaby)**, Gael García Bernal, Gabriella Flores: [1](https://ukutabs.com/m/misc-cartoons/remember-me-lullaby-coco/), [2](https://chordify.net/chords/remember-me-lullaby-coco-soundtrack-exhero), [3](https://chordify.net/chords/coco-remember-me-lullaby-odie-official)
+- **When You Say Nothing at All**, Ronan Keating: [1](https://ukutabs.com/r/ronan-keating/when-you-say-nothing-at-all/), [2](https://chordify.net/chords/ronan-keating-songs/when-you-say-nothing-at-all-chords)
+- **Nothing's Gonna Change My Love for You**, George Benson: [1](https://guitarsongs.club/song/59268), [2](https://chordify.net/chords/george-benson-songs/nothing-s-gonna-change-my-love-for-you-chords)
+- **Take Me to Your Heart**, Michael Learns to Rock: [1](https://en.guitarsongs.club/song/84682), [2](https://chordify.net/chords/michael-learns-to-rock-songs/take-me-to-your-heart-chords)
+- **25 Minutes**, Michael Learns to Rock: [1](https://guitarsongs.club/song/104585), [2](https://chordify.net/chords/michael-learns-to-rock-songs/25-minutes-2-chords)
+- **Seasons in the Sun**, Westlife: [1](https://en.guitarsongs.club/song/98810), [2](https://chordify.net/chords/westlife-songs/seasons-in-the-sun-chords), [3](https://chordify.net/chords/westlife-songs/seasons-in-the-sun-2-chords)
+- **Big Big World**, Emilia: [1](https://www.songsterr.com/a/wsa/emilia-big-big-world-chords-s183894), [2](https://chordify.net/chords/emilia-songs/big-big-world-chords)
+- **I'm Yours**, Jason Mraz: [1](https://spytunes.com/im-yours-chords/), [2](https://ukutabs.com/j/jason-mraz/im-yours/), [3](https://chordify.net/chords/jason-mraz-songs/i-m-yours-chords)
+- **Lucky**, Jason Mraz, Colbie Caillat: [1](https://en.tab4u.com/tabs/songs/76270_Jason_Mraz_and_Colbie_Caillat_-_Lucky.html), [2](https://chordify.net/chords/jason-mraz-feat-colbie-caillat-songs/lucky-chords), [3](https://chordify.net/chords/jason-mraz-feat-colbie-caillat-songs/lucky-2-chords)
+- **Bad Day**, Daniel Powter: [1](https://en.tab4u.com/tabs/songs/2955_Daniel_Powter_-_Bad_Day.html), [2](https://chordify.net/chords/daniel-powter-songs/bad-day-4-chords), [3](https://chordify.net/chords/daniel-powter-songs/bad-day-chords)
+- **Complicated**, Avril Lavigne: [1](https://ukutabs.com/a/avril-lavigne/complicated-two/), [2](https://chordify.net/chords/avril-lavigne-songs/complicated-6-chords)
+- **I'm with You**, Avril Lavigne: [1](https://ukutabs.com/a/avril-lavigne/im-with-you/), [2](https://chordify.net/chords/avril-lavigne-songs/i-m-with-you-chords)
+- **Chasing Cars**, Snow Patrol: [1](https://en.tab4u.com/tabs/songs/5376_Snow_Patrol_-_Chasing_Cars.html), [2](https://chordify.net/chords/snow-patrol-songs/chasing-cars-5-chords), [3](https://chordify.net/chords/snow-patrol-songs/chasing-cars-4-chords)
+- **She Will Be Loved**, Maroon 5: [1](https://en.tab4u.com/tabs/songs/3316_Maroon_5_-_She_Will_Be_Loved.html), [2](https://ukutabs.com/m/maroon-5/she-will-be-loved/), [3](https://www.hooktheory.com/theorytab/view/maroon-5/she-will-be-loved), [4](https://chordify.net/chords/maroon-5-songs/if-i-never-see-your-face-again-2-chords)
+- **How to Save a Life**, The Fray: [1](https://ukutabs.com/t/the-fray/how-to-save-a-life/), [2](https://www.hooktheory.com/theorytab/view/the-fray/how-to-save-a-life), [3](https://chordify.net/chords/the-fray-songs/how-to-save-a-life-2-chords), [4](https://chordify.net/chords/the-fray-songs/how-to-save-a-life-5-chords)
+- **Good Riddance (Time of Your Life)**, Green Day: [1](https://ukutabs.com/g/green-day/good-riddance-time-of-your-life/), [2](https://chordify.net/chords/green-day-songs/good-riddance-time-of-your-life-13-chords)
+- **Linger**, The Cranberries: [1](https://ukutabs.com/t/the-cranberries/linger/), [2](https://hooktheory.com/theorytab/view/the-cranberries/linger), [3](https://chordify.net/chords/the-cranberries-songs/linger-7-chords), [4](https://chordify.net/chords/the-cranberries-songs/linger-17-chords), [5](https://songnotes.net/lessons/562/)
+- **Falling Slowly**, Glen Hansard, Markéta Irglová: [1](https://en.guitarsongs.club/song/96007), [2](https://chordify.net/chords/glen-hansard-marketa-irglova-songs/falling-slowly-chords), [3](https://ukutabs.com/g/glen-hansard-and-marketa-irglova/falling-slowly/)

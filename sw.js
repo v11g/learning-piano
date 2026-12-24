@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "ceced99";
+const VERSION = "4e5e418";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -67,13 +67,13 @@ const FILES = {
   "js/library/open/write.js": "794272f639cc3286",
   "js/library/open/zip.js": "556191b4ea6a345f",
   "js/library/own.js": "4d9f73aec14e84c0",
-  "js/library/songs-au-my.js": "9cd7430f24a04029",
-  "js/library/songs-han.js": "22eda21b6818413d",
-  "js/library/songs-hoa.js": "8a8478244c887a0c",
-  "js/library/songs-nhat.js": "82289e5242bdbe4f",
-  "js/library/songs-viet.js": "8babf61896b67662",
+  "js/library/songs-au-my.js": "aed4bc417a6d12f9",
+  "js/library/songs-han.js": "8d855e345e83b3d4",
+  "js/library/songs-hoa.js": "24c417e53248e537",
+  "js/library/songs-nhat.js": "4c039b3ba2090032",
+  "js/library/songs-viet.js": "141a8d6b779b9013",
   "js/library/tune.js": "b44080af712faab9",
-  "js/library/tunes.js": "cfcfc255d8ef9abf",
+  "js/library/tunes.js": "d127d7da3dee6e73",
   "js/main.js": "34604b71076e5fe9",
   "js/offline.js": "a49078095099ab61",
   "js/practice/fingering.js": "78156f1abf1f09dc",
