@@ -38,6 +38,7 @@ export function instrumentCard() {
     const kind = settings.instrument;
     title.textContent = kind ? "Đàn của bạn" : "Bạn chơi đàn điện hay đàn cơ?";
     help.replaceChildren(...(hub.source === "midi" || !kind ? [] : kind === "co" ? acoustic() : hub.midiSupported ? cable() : noMidi()));
+    input.hidden = !kind && !hub.ready; // hỏi xong mới tới cách nối
     linked.hidden = hub.source !== "midi";
     if (hub.source === "midi" && !linked.dataset.name) linked.textContent = `Đã nối ${hub.midiNames.join(", ")}. Bấm thử một phím.`;
     linked.dataset.name = hub.source === "midi" ? hub.midiNames.join() : "";

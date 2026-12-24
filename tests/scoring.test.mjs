@@ -34,7 +34,7 @@ test("chờ nốt qua micro: nốt lạ chỉ bị tính khi nốt đúng không
 test("chờ nốt qua micro: nốt đang ngân, tiếng hụt không bị coi là gõ nhầm", () => {
   const s = new WaitSession(steps(60, 62, 64));
   s.hear(mic(1, { 60: [0.99, 30] }));
-  s.hear(mic(1.8, { 60: [0.95, 4] })); // nhả phím, Đô còn ngân bị nghe lại
+  s.hear(mic(1.8, { 60: [0.95, 2] })); // nhả phím, Đô còn ngân bị nghe lại
   assert.deepEqual(s.settle(3), []);
   s.hear(mic(3.1, { 62: [0.99, 25] }));
   s.hear(mic(3.6, { 70: [0.99, 12] }, { glitch: true }));
