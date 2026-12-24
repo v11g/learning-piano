@@ -23,7 +23,7 @@ const yearOf = (year) => (!year ? null : year >= 2020 ? "2020" : year >= 2010 ? 
 const keyOf = (item) => plain([item.title, item.also, item.credit, item.film, item.writers].filter(Boolean).join(" "));
 
 const songs = [["viet", VIET], ["hoa", HOA], ["han", HAN], ["nhat", NHAT], ["au-my", AU_MY]].flatMap(([country, list]) => list.map((song) => ({
-  type: "song", id: song.id, title: song.title, also: song.also, credit: song.artist, writers: song.writers, film: song.film, year: song.year,
+  type: "song", id: song.id, title: song.title, also: song.also, credit: song.artist, writers: song.writers, film: song.film, year: song.year, decade: song.decade,
   country, kinds: ["nhac-moi", ...(song.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: song,
 })));
 const tunes = TUNES.map((tune) => ({
@@ -38,7 +38,7 @@ const pieces = PIECES.filter((piece) => lessonOf.has(piece.id)).map((piece) => (
 }));
 
 /** Thứ tự: bài quen trước, bài tập sau cùng. */
-export const ITEMS = [...songs, ...tunes, ...pieces.filter((p) => p.credit), ...pieces.filter((p) => !p.credit)].map((item) => ({ ...item, era: yearOf(item.year), key: keyOf(item) }));
+export const ITEMS = [...songs, ...tunes, ...pieces.filter((p) => p.credit), ...pieces.filter((p) => !p.credit)].map((item) => ({ ...item, era: yearOf(item.year ?? item.decade), key: keyOf(item) }));
 const byId = new Map(ITEMS.map((item) => [item.id, item]));
 export const itemById = (id) => byId.get(id) ?? ownItem(id);
 export const countAll = () => ITEMS.length + ownItems().length;

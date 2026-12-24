@@ -452,7 +452,7 @@ export const VIET = [
     },
   },
   {
-    id: "bong-hong-thuy-tinh", title: "Bông hồng thủy tinh", artist: "Bức Tường", writers: "Trần Lập", key: "G", bpm: 56, meter: "6/8", loose: true,
+    id: "bong-hong-thuy-tinh", title: "Bông hồng thủy tinh", artist: "Bức Tường", writers: "Trần Lập", decade: 2000, key: "G", bpm: 56, meter: "6/8", loose: true,
     order: "intro verse chorus inter verse chorus inter verse chorus outro".split(" "),
     sections: {
       intro: { bars: "G | D | Em | G | G | D | Em | G | D | G".split(" | ") },
@@ -504,7 +504,7 @@ export const VIET = [
     },
   },
   {
-    id: "xe-dap", title: "Xe đạp", artist: "Thùy Chi, M4U", writers: "Đinh Mạnh Ninh", key: "F", bpm: 83, loose: true,
+    id: "xe-dap", title: "Xe đạp", artist: "Thùy Chi, M4U", writers: "Đinh Mạnh Ninh", year: 2007, key: "F", bpm: 83, loose: true,
     order: "intro verse chorus verse-2 chorus chorus bridge verse-2 chorus chorus-2 outro".split(" "),
     sections: {
       intro: { bars: "Bb | Am7 | Gm7 | C".split(" | ") },
@@ -544,7 +544,7 @@ export const VIET = [
     },
   },
   {
-    id: "giac-mo-trua", title: "Giấc mơ trưa", artist: "Thùy Chi", writers: "Giáng Son, Nguyễn Vĩnh Tiến", key: "A", bpm: 115, loose: true,
+    id: "giac-mo-trua", title: "Giấc mơ trưa", artist: "Thùy Chi", writers: "Giáng Son, Nguyễn Vĩnh Tiến", year: 2005, key: "A", bpm: 115, loose: true,
     order: "intro verse chorus inter verse chorus outro".split(" "),
     sections: {
       intro: { bars: "A | A | F#m | F#m | Bm | Bm | E | E | A | A | F#m | F#m | Bm | D | E | E".split(" | ") },

@@ -81,7 +81,7 @@ Mọi giai điệu ở đây là dân ca không rõ tác giả, hoặc nhạc c�
 | 凤阳花鼓 | Dân ca An Huy | music21 corpus, essenFolksong/han1.abc no. 509 (Essen C0173; Chinese folk-song anthology vol. III p. 559) | Một nguồn nốt, soát lại bằng tay |
 | Largo, Giao hưởng Thế giới mới | Antonín Dvořák, op. 95, chương 2, chủ đề | [1](https://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/tunes/dvorak-antonin/dvorak-largo.abc) | Một nguồn nốt, soát lại bằng tay |
 | Pomp and Circumstance số 1 | Edward Elgar, op. 39, đoạn trio, 1901 | [1](https://trillian.mit.edu/~jc/music/abc/classical/Elgar_Edward/PompAndCircumstance2ndTheme_G.abc) | Một nguồn nốt, soát lại bằng tay |
-| Gymnopédie số 1 | Erik Satie, 1888, 16 ô đầu của giai điệu | [1](https://www.ibiblio.org/mutopia/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly) | Một nguồn nốt, soát lại bằng tay |
+| Gymnopédie số 1 | Erik Satie, 1888, 12 ô đầu của giai điệu | [1](https://www.ibiblio.org/mutopia/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly) | Một nguồn nốt, soát lại bằng tay |
 
 ## Chỗ chưa chắc
 
