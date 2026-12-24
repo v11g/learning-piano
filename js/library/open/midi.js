@@ -17,6 +17,7 @@ export function parseMidi(bytes) {
   const times = [];
   const keys = [];
   let count = 0;
+  let tiny = 0; // nốt bấm nhả cùng lúc, thường là nốt hoa mỹ
   for (let at = 8 + view.getUint32(4); at + 8 <= bytes.length; ) {
     const size = view.getUint32(at + 4);
     const end = Math.min(bytes.length, at + 8 + size);
@@ -72,6 +73,7 @@ export function parseMidi(bytes) {
         const started = own.open.get(a);
         if (started !== undefined) {
           if (tick > started) own.notes.push({ midi: a, start: started * scale, end: tick * scale });
+          else tiny++;
           own.open.delete(a);
         }
         if (kind === 0x9 && b > 0) {
@@ -80,10 +82,11 @@ export function parseMidi(bytes) {
         }
       }
     }
+    for (const own of channels.values()) tiny += own.open.size;
     for (const [channel, own] of channels) if (own.notes.length) tracks.push({ name: name || `Bè ${tracks.length + 1}`, channel, program: own.program, notes: own.notes });
     at = at + 8 + size;
   }
-  return { tracks, tempos, times, keys };
+  return { tracks, tempos, times, keys, tiny };
 }
 
 /** Đoán giọng từ các nốt khi tệp không ghi (so với khuôn Krumhansl). */
@@ -140,6 +143,32 @@ function quantize(notes) {
   });
   return { notes: result, error: error / Math.max(1, notes.length) };
 }
+
+/** Bản thu tay hay nhả phím sớm: kéo nốt tới nốt kế nếu chỉ hở dưới nửa phách, cho khuông nhạc đỡ dấu lặng vụn. */
+function fillGaps(notes) {
+  const starts = [...new Set(notes.map((n) => n.start))].sort((a, b) => a - b);
+  return notes.map((n) => {
+    const next = starts.find((t) => t >= n.end);
+    return next && next - n.end <= QUARTER / 2 && next - n.start <= QUARTER * 2 && starts.find((t) => t > n.start) === next ? { ...n, end: next } : n;
+  });
+}
+
+/** Đặt tên nốt. Nốt ngoài giọng đi lên nửa cung thì viết thăng, đi xuống nửa cung thì viết giáng. */
+function nameNotes(notes, fifths) {
+  const list = [...notes].sort((a, b) => a.start - b.start || a.midi - b.midi);
+  return list.map((n, i) => {
+    let name = spell(n.midi, fifths);
+    const at = list.slice(i + 1, i + 12).find((x) => x.start > n.start)?.start;
+    const near = (step) => list.slice(i + 1, i + 12).some((x) => x.start === at && x.midi === n.midi + step);
+    const inKey = spell(n.midi, fifths).alter === spellInKey(name.step, fifths);
+    if (!inKey) for (const [step, order] of [[1, fifths + 5], [-1, fifths - 3]]) if (near(step)) name = spell(n.midi, order);
+    return { ...n, name: pitchText(name) };
+  });
+}
+const spellInKey = (step, fifths) => {
+  const place = [1, 3, 5, 0, 2, 4, 6][step]; // thứ tự thăng: Fa Đô Sol Rê La Mi Si
+  return fifths > place ? 1 : fifths < 0 && 6 - place < -fifths ? -1 : 0;
+};
 
 /** Chia nốt của một bè duy nhất cho hai tay: theo chỗ trống lớn nhất quanh Đô giữa, không để một tay ôm quá một quãng mười. */
 function splitHands(notes) {
@@ -200,21 +229,22 @@ function twoVoices(notes, hand) {
 }
 
 export function readMidi(bytes, choice = null, fallbackTitle = "") {
-  const { tracks, tempos, times, keys } = parseMidi(bytes);
+  const { tracks, tempos, times, keys, tiny } = parseMidi(bytes);
   const drums = tracks.filter((t) => t.channel === 9);
   const all = tracks.filter((t) => t.channel !== 9);
   if (!all.length) throw new Error("Tệp MIDI này không có nốt nào chơi được trên piano.");
-  const report = ["MIDI chỉ ghi lúc bấm và lúc nhả phím, nên khuông nhạc do trang suy ra và có thể khác bản in."];
+  const report = ["MIDI chỉ ghi lúc bấm và lúc nhả phím, nên khuông nhạc do trang suy ra và có thể khác bản in. Bài có nhịp lấy đà thì vạch nhịp có thể lệch."];
+  if (tiny) report.push(`Bỏ ${tiny} nốt không có độ dài, thường là nốt hoa mỹ.`);
   if (drums.length) report.push("Bỏ bè trống.");
   const mean = (t) => t.notes.reduce((s, n) => s + n.midi, 0) / t.notes.length;
-  const pianos = all.filter((t) => t.program !== null && t.program < 8);
+  const pianos = all.filter((t) => (t.program ?? 0) < 8);
   let used;
   let part = null;
   if (choice !== null && all[choice]) {
     used = [all[choice]];
     part = choice;
   } else if (all.length <= 2) used = all;
-  else if (pianos.length === 1 || pianos.length === 2) used = pianos;
+  else if (pianos.length) used = pianos;
   else {
     part = all.reduce((best, t, i) => (t.notes.length > all[best].notes.length ? i : best), 0);
     used = [all[part]];
@@ -224,11 +254,15 @@ export function readMidi(bytes, choice = null, fallbackTitle = "") {
   if (outside) report.push(`Bỏ ${outside} nốt nằm ngoài bàn phím 88 phím.`);
   const flat = used.map((t) => t.notes.filter((n) => n.midi >= 21 && n.midi <= 108));
   const tidy = quantize(flat.flatMap((notes, i) => notes.map((n) => ({ ...n, track: i }))));
-  if (tidy.error > 5) report.push("Nốt trong tệp không bám phách, có lẽ là bản thu tay. Trang đã làm tròn, nên nhịp có thể sai.");
+  const loose = tidy.error > 1.5;
+  if (loose) report.push("Nốt trong tệp không bám phách, có lẽ là bản thu tay. Trang đã làm tròn, nên nhịp có thể sai.");
   let hands;
   if (used.length === 2) {
     const upper = mean(used[0]) >= mean(used[1]) ? 0 : 1;
     hands = { R: tidy.notes.filter((n) => n.track === upper), L: tidy.notes.filter((n) => n.track !== upper) };
+  } else if (used.length > 2 && used.some((t) => mean(t) >= 60) && used.some((t) => mean(t) < 60)) {
+    hands = { R: tidy.notes.filter((n) => mean(used[n.track]) >= 60), L: tidy.notes.filter((n) => mean(used[n.track]) < 60) };
+    report.push("Các bè cao được giao cho tay phải, các bè trầm cho tay trái.");
   } else {
     hands = splitHands(tidy.notes);
     if (hands.R.length && hands.L.length) report.push("Tệp không tách hai tay, trang tự chia theo độ cao.");
@@ -257,7 +291,7 @@ export function readMidi(bytes, choice = null, fallbackTitle = "") {
   let moved = 0;
   for (const hand of ["R", "L"]) {
     if (!hands[hand].length) continue;
-    const { voices, cut: short } = twoVoices(hands[hand].map((n) => ({ ...n, name: pitchText(spell(n.midi, fifths)) })), hand);
+    const { voices, cut: short } = twoVoices(nameNotes(loose ? fillGaps(hands[hand]) : hands[hand], fifths), hand);
     cut += short;
     voices.forEach((notes, v) => {
       if (!notes.length) return;

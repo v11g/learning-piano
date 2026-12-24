@@ -35,7 +35,7 @@ export function fakeBrowser({ width = 1200, height = 760 } = {}) {
   }
   window.AudioContext = FakeAudioContext;
   const globals = {
-    window, document: window.document, Node: window.Node, HTMLElement: window.HTMLElement, localStorage: window.localStorage, location: window.location,
+    window, document: window.document, Node: window.Node, HTMLElement: window.HTMLElement, localStorage: window.localStorage, sessionStorage: window.sessionStorage, DOMParser: window.DOMParser, location: window.location,
     ResizeObserver: class { observe() {} disconnect() {} },
     requestAnimationFrame: (fn) => { clock.frames.set(++clock.id, fn); return clock.id; },
     cancelAnimationFrame: (id) => clock.frames.delete(id),

@@ -49,7 +49,8 @@ const rewrite = (hash) => {
 // Kho bản nhạc chỉ nạp khi cần, để lần mở đầu tiên của ứng dụng vẫn nhẹ
 let library = null;
 const loadLibrary = async () => {
-  const [catalog, list, sheet] = await Promise.all([import("./library/catalog.js"), import("./view/sheets-view.js"), import("./view/sheet-view.js")]);
+  const [catalog, list, sheet, own] = await Promise.all([import("./library/catalog.js"), import("./view/sheets-view.js"), import("./view/sheet-view.js"), import("./library/own.js")]);
+  await own.loadOwn();
   library = { ...catalog, ...list, ...sheet };
 };
 
@@ -112,7 +113,7 @@ function sheetPractice(id, text, hands) {
   const item = library.itemById(id);
   if (!item) return sheetPage(id);
   const variant = library.read(item, text);
-  const next = item.type !== "piece" && variant.level < 3
+  const next = item.type !== "piece" && item.type !== "own" && variant.level < 3
     ? { href: `#/ban-nhac/${id}/${library.write(item, { ...variant, level: variant.level + 1 })}/${hands}`, label: `Lên mức ${variant.level + 1}` } : { href: listed, label: "Chọn bài khác" };
   const view = new PracticeView(root, { piece: library.pieceOf(item, variant), hands, back: origin ?? `#/ban-nhac/${id}/${text}`, next });
   return () => view.dispose();

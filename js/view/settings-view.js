@@ -40,7 +40,7 @@ export function settingsView(root, redraw) {
       h("section.card", h("h2", "Trong lúc chơi"),
         h("p", `Tiêu đề và các nút mờ đi khi bạn đánh đúng nốt đầu tiên. Chạm màn hình, di chuột hoặc nhấn Esc để hiện lại.${canFullscreen() ? " Bấm Bắt đầu thì mở toàn màn hình." : ""}`),
         choice("Trong lúc chơi", [["on", "Tự ẩn nút"], ["off", "Luôn hiện nút"]], settings.focus === false ? "off" : "on", (key) => (settings.focus = key === "on"))),
-      h("section.card", h("h2", "Tiến độ"), h("p", "Lưu trong máy này. Tải về nếu muốn chuyển sang máy khác, hoặc từ Safari sang ứng dụng đã cài."),
+      h("section.card", h("h2", "Tiến độ"), h("p", "Lưu trong máy này. Tải về nếu muốn chuyển sang máy khác, hoặc từ Safari sang ứng dụng đã cài. Tệp này không gồm các bản nhạc bạn tự mở, nên sang máy khác thì mở lại từ tệp gốc."),
         h("div.row", h("button", { type: "button", onclick: save }, "Tải tiến độ về"), h("button", { type: "button", onclick: () => file.click() }, "Mở tiến độ đã tải"), file), status))));
   if (opened) say("Đã mở tiến độ.");
   opened = false;

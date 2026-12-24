@@ -111,7 +111,7 @@ function readPart(node) {
         }
         longest = Math.max(longest, start + length);
         if (one(item, "cue")) {
-          lost.cue++;
+          if (item.getAttribute("print-object") !== "no") lost.cue++;
           continue;
         }
         const pitch = one(item, "pitch");
@@ -164,8 +164,21 @@ function readPart(node) {
   return { measures, lost, tempo, clef };
 }
 
-/** Thứ tự chơi khi viết liền các đoạn lặp và các ô kết 1, 2. */
-export function playOrder(measures, limit = MAX_BARS) {
+/** Có phần mềm ghi ngoặc kết ngắn hơn đoạn kết thật: kéo ngoặc tới tận dấu lặp. */
+function fullEndings(measures) {
+  const bars = measures.map(({ start, end, endings }) => ({ start, end, endings }));
+  for (let i = 0; i < bars.length; i++) {
+    if (!bars[i].endings || bars[i].end || bars[i + 1]?.endings) continue;
+    let j = i + 1;
+    while (j < bars.length && !bars[j].end && !bars[j].endings && !bars[j].start) j++;
+    if (bars[j]?.end && !bars[j].endings && bars[j + 1]?.endings) for (let k = i + 1; k <= j; k++) bars[k].endings = bars[i].endings;
+  }
+  return bars;
+}
+
+/** Thứ tự chơi khi viết liền các đoạn lặp và các ô kết 1, 2. Trả về null nếu dấu lặp làm sót ô nhịp. */
+export function playOrder(list, limit = MAX_BARS) {
+  const measures = fullEndings(list);
   const order = [];
   let start = 0;
   let pass = 1;
@@ -195,7 +208,7 @@ export function playOrder(measures, limit = MAX_BARS) {
     }
     i++;
   }
-  return order;
+  return order.length < limit && new Set(order).size < measures.length ? null : order;
 }
 
 /** Viết một bè theo đúng trị số ghi trong tệp. Trả về null nếu bè chồng nốt hoặc thiếu trị số. */
@@ -265,7 +278,12 @@ export function readMusicXml(root, choice = null, fallbackTitle = "") {
   if (parts.length > 1 && !pair) report.push(`Tệp có ${parts.length} bè, đang lấy bè "${parts[part].name}".`);
   if (pair) report.push("Tệp có hai bè một khuông: bè đầu cho tay phải, bè sau cho tay trái.");
   const { measures } = main;
-  const order = playOrder(measures).filter((i) => measures[i].length > 0);
+  let order = playOrder(measures);
+  if (!order) {
+    order = measures.map((_, i) => i).slice(0, MAX_BARS);
+    report.push("Dấu lặp trong tệp không khớp nhau, nên trang chơi một lượt từ đầu tới cuối.");
+  }
+  order = order.filter((i) => measures[i].length > 0);
   if (!order.length) throw new Error("Tệp này không có ô nhịp nào có nốt.");
   if (order.length > measures.length) report.push("Các đoạn lặp được viết liền ra.");
   if (order.length >= MAX_BARS) report.push(`Bài dài, chỉ mở ${MAX_BARS} ô đầu.`);
@@ -300,7 +318,6 @@ export function readMusicXml(root, choice = null, fallbackTitle = "") {
     const rank = [...heights.keys()].sort((a, b) => (hand === "R" ? mean(b) - mean(a) : mean(a) - mean(b)));
     const lines = [[], []];
     let second = false;
-    let from = 0;
     for (const i of order) {
       const { length } = measures[i];
       const notes = take(i, hand);
@@ -316,12 +333,10 @@ export function readMusicXml(root, choice = null, fallbackTitle = "") {
       lines[0].push(...(written[0] ?? gap(0, length)), { mark: "|" });
       lines[1].push(...(written[1] ?? gap(0, length, "s")), { mark: "|" });
       second ||= Boolean(written[1]);
-      from += length;
     }
-    void from;
-    const [one1, two] = lines.map(toText);
-    piece[hand] = one1.text;
-    broken += one1.broken;
+    const [upper, two] = lines.map(toText);
+    piece[hand] = upper.text;
+    broken += upper.broken;
     if (second) {
       piece[`${hand}2`] = two.text;
       broken += two.broken;

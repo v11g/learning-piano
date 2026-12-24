@@ -146,6 +146,7 @@ Sau khi thêm hoặc sửa bài, tạo lại tệp PDF để in bằng `python3 
 - `js/library/songs-*.js`: nhạc mới, chỉ có **vòng hợp âm từng đoạn**. `accompany.js` dựng phần đệm hai tay ba mức từ ba mẫu chung. Không chép giai điệu, lời, câu dạo hay bè trầm của bài hát còn bản quyền. Nguồn: [docs/nguon-hop-am.md](docs/nguon-hop-am.md).
 - `js/library/tunes.js`: giai điệu thuộc phạm vi công cộng. `tune.js` soạn hai tay ba mức. Nguồn và lý do được dùng: [docs/nguon-giai-dieu.md](docs/nguon-giai-dieu.md).
 - `js/library/catalog.js`: gộp danh mục, tìm và lọc.
+- `js/library/own.js` và `js/library/open/`: nút **Mở bản nhạc của bạn**, đọc MusicXML (`.musicxml`, `.xml`, `.mxl`) và MIDI ngay trong trình duyệt. Tệp gốc nằm trong IndexedDB của máy đó, không gửi đi đâu, không nằm trong tệp tiến độ tải về. Đoạn lặp được viết liền. Chỗ nào bị giản lược (nốt hoa mỹ, dấu quay lại D.C. và D.S., bè viết gộp, bản thu tay phải làm tròn) thì trang của bài nói rõ. Giới hạn: tệp 10 MB, 400 ô nhịp.
 - Bài sắp thêm và tình trạng: [docs/danh-sach-cho.md](docs/danh-sach-cho.md).
 
 ## Kiểm thử
