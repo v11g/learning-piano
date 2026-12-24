@@ -154,7 +154,11 @@ test("mở, xem, tập, đổi tên và bỏ một tệp, chữ trong tệp khô
   };
   await choose(upload("x.pdf", "%PDF"));
   assert.match(app.querySelector(".own-answer").textContent, /bản in/);
+  const until = async (ready) => {
+    for (let i = 0; i < 300 && !ready(); i++) await new Promise((done) => setTimeout(done, 10));
+  };
   await choose(upload("bai cua toi.mxl", zip("bai.xml", file([head() + whole("C"), whole("E")], { title: "&lt;img src=x onerror=alert(1)&gt;", parts: ["Hát", "Đàn", "Trống"] }))));
+  await until(() => window.location.hash.includes("cua-ban"));
   assert.match(window.location.hash, /^#\/ban-nhac\/cua-ban-\d+/);
   await go(window.location.hash);
   assert.equal(app.querySelector("h1").textContent, "<img src=x onerror=alert(1)>");

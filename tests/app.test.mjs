@@ -167,7 +167,7 @@ test("mọi bài trong kho, mọi mức và giọng đều dựng được, tay 
     assert.equal(score.chords.split("|").length, score.measures.length - (score.pickup ? 1 : 0), piece.id);
     const midis = score.steps.flatMap((s) => s.notes.map((n) => n.midi));
     assert.ok(Math.min(...midis) >= 28 && Math.max(...midis) <= 96, piece.id);
-    if (item.type === "song") assert.doesNotMatch(JSON.stringify(item.data), /melody|lyrics/);
+    if (item.type === "song") assert.doesNotMatch(JSON.stringify(item.data), /"(melody|lyrics|ly)":/);
   }
 });
 

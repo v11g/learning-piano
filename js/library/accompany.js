@@ -119,9 +119,10 @@ export function accompany(song, { level, original = false, whole = false }) {
         before = right;
         const bass = noteFrom(bassName(chord), level === 3 ? 36 : 41);
         const fifth = noteFrom(chord.bass ? chord.root : fifthOf(chord), bass.midi + 1);
-        const top = noteFrom(chord.bass ? fifthOf(chord) : chord.root, fifth.midi + 1);
+        let top = noteFrom(chord.bass ? fifthOf(chord) : chord.root, fifth.midi + 1);
+        if (top.midi >= right[0].midi && fifth.midi < right[0].midi) top = fifth; // không lấn sang chỗ tay phải
         const third = noteFrom(rightNames(chord, 3)[chord.quality.includes("7") ? 0 : 1], top.midi + 1);
-        const tenth = third.midi < right[0].midi ? third : top; // không lấn sang chỗ tay phải
+        const tenth = third.midi < right[0].midi ? third : top;
         const shape = right.map((x) => x.text).join(" ");
         const first = level !== 2 && !seen.has(shape) ? right.map((x, i) => ({ ...x, text: `${x.text}-${chordFingers(right)[i]}` })) : right;
         seen.add(shape);
