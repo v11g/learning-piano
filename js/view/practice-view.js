@@ -103,10 +103,8 @@ export class PracticeView {
     // Vạch tiến độ và chấm báo đang nghe là hai thứ còn lại khi các nút đã ẩn
     this.progress = h("i");
     this.dot = h("span.listening", { "aria-hidden": "true" }, h("i"));
-    this.main = h("main.practice", top,
-      h("section.sheet", this.dot, this.notationHost, this.coach),
-      h("section.stage", this.canvas, h("div.progress-line", { "aria-hidden": "true" }, this.progress), this.count, this.result),
-      bottom);
+    const stage = h("section.stage", this.canvas, h("div.progress-line", { "aria-hidden": "true" }, this.progress), this.count, this.result);
+    this.main = h("main.practice", top, h("section.sheet", this.dot, this.notationHost, this.coach), stage, bottom);
     this.main.classList.toggle("is-drill", Boolean(this.drill));
     this.root.replaceChildren(this.main);
     this.focus = new FocusMode(this.main, { bars: () => [top, bottom], busy: () => this.optionPanel.classList.contains("open"), signal: this.abort.signal });
@@ -115,7 +113,8 @@ export class PracticeView {
     // Hai thanh nằm đè lên trên, khuông nhạc và phím chừa chỗ theo chiều cao đo được
     const measure = () => {
       this.main.style.setProperty("--top-bar", `${top.offsetHeight}px`);
-      this.main.style.setProperty("--bottom-bar", `${bottom.offsetHeight}px`);
+      if (bottom.offsetHeight) this.main.style.setProperty("--bottom-bar", `${bottom.offsetHeight}px`); // điện thoại nằm ngang bỏ hẳn hàng nút khi ẩn
+      this.main.style.setProperty("--stage-top", `${stage.offsetTop}px`);
     };
     measure();
     this.observer = new ResizeObserver(() => {

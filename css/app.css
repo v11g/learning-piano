@@ -420,6 +420,10 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .practice-top .is-ready button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .practice-top .is-ready .meter { width: 40px; }
   .practice-title { flex: 1 1 0; }
+  /* Gọi nút ra giữa bài: thanh đầu gọn trong một hàng, để không che khuông nhạc */
+  .focused > .practice-top { flex-wrap: nowrap; }
+  .focused > .practice-top .input-bar { flex: none; padding: 0; }
+  .focused > .practice-top .input-row > button:nth-child(2) { display: none; }
   .coach { font-size: 16px; padding-inline: 12px; }
   .sheet-dialog { max-width: none; margin: auto 0 0; border-radius: 18px 18px 0 0; }
   .sheet-body { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
@@ -449,6 +453,9 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 @media (max-height: 500px) and (min-width: 560px) {
   .practice { grid-template-rows: minmax(100px, 1.35fr) minmax(90px, 1fr); }
   .practice.focused { padding-top: var(--top-bar, 48px); } /* lời nhắc đứng yên trên dải này, chỉ các nút biến mất */
+  /* Gọi nút ra giữa bài: hàng nút nằm trên vùng nốt rơi, phím đàn vẫn bấm được */
+  .focused:not(.bare) > .controls { top: var(--stage-top, 50%); bottom: auto; }
+  .bare > .controls { display: none; }
   .listening { top: calc(13px - var(--top-bar, 48px)); }
   .sheet { overflow: visible; }
   .practice-top { flex-wrap: nowrap; padding-block: 2px; }

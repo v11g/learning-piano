@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "7a73da5";
+const VERSION = "4a3edf4";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "42aab28771619f0e",
+  "css/app.css": "bc6981d4bcf420d7",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -72,7 +72,7 @@ const FILES = {
   "js/view/notation.js": "673e7ca3b507fbe1",
   "js/view/path-view.js": "3e724110ae2215a8",
   "js/view/placement-view.js": "224cba99decedcb8",
-  "js/view/practice-view.js": "948ea58422962081",
+  "js/view/practice-view.js": "f2a135a925132c56",
   "js/view/settings-view.js": "7ca660b0e3ce94f9",
   "js/view/sheets-view.js": "204b198527c7e696",
   "js/view/shell.js": "cad4d6c1b4e01e95",
