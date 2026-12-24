@@ -74,7 +74,8 @@ test("mở thẳng địa chỉ của bài còn khóa thì nói cần làm gì, 
   await go("#/luyen");
   assert.doesNotMatch(app.textContent, /Bốn màu hợp âm bảy/);
   await go("#/ban-nhac");
-  assert.equal([...app.querySelectorAll("a.sheet-play")].some((a) => a.getAttribute("href").includes("bach-prelude")), false);
+  for (let i = 0; i < 50 && /Đang mở kho/.test(app.textContent); i++) await new Promise((done) => setTimeout(done, 20));
+  assert.ok([...app.querySelectorAll("a.sheet-play")].some((a) => a.getAttribute("href").includes("bach-prelude")), "kho bản nhạc không khóa bài nào");
   assert.match(app.querySelector("main").textContent, /Prelude giọng Đô trưởng/);
 });
 

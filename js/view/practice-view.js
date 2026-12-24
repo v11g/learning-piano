@@ -8,7 +8,7 @@ import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js"
 import { pressFromComputer } from "../input/computer-keys.js";
 import { hub } from "../input/hub.js";
 import { TempoSession, WaitSession } from "../practice/match.js";
-import { NOTE_NAMES, QUARTER, buildScore, mainSteps, midiName, stepsFor } from "../practice/score.js";
+import { NOTE_NAMES, QUARTER, beatGrid, buildScore, mainSteps, midiName, stepsFor } from "../practice/score.js";
 import { recordDrill, recordPiece, settings } from "../store.js";
 import { choice, h, icon } from "./dom.js";
 import { FocusMode, enterFullscreen, focusWanted, keepAwake } from "./focus.js";
@@ -367,17 +367,13 @@ export class PracticeView {
     this.#restart();
     const spt = this.#secondsPerTick;
     const [a, b] = this.#range();
-    const measure = this.score.measures[this.#measureOf(this.steps[a].start)];
-    const from = measure.start;
-    const { beat } = this.score;
-    // Lưới phách bám vào vạch nhịp; bài có ô lấy đà thì vạch đầu tiên nằm sau ô đó
-    const pickup = measure.index === 0 && this.score.pickup > 0;
-    const origin = pickup ? measure.end : from;
-    const lead = Math.ceil((this.score.measure + origin - from) / beat);
-    const zero = now() + 0.25 + (lead * beat - (origin - from)) * spt;
-    this.clock = { zero, from, spt, origin, lead, until: this.loop ? this.score.measures[this.loop[1]].end : this.score.length };
-    this.nextBeat = -lead;
-    this.beatsPerBar = this.score.measure / beat;
+    const first = this.#measureOf(this.steps[a].start);
+    const last = this.loop ? this.loop[1] : this.score.measures.length - 1;
+    const from = this.score.measures[first].start;
+    const { lead, beats } = beatGrid(this.score, first, last);
+    const zero = now() + 0.25 + (from - lead[0].tick) * spt;
+    this.clock = { zero, from, spt, lead, beats: [...lead, ...beats], until: this.score.measures[last].end };
+    this.nextBeat = 0;
     this.tempoSteps = this.steps.slice(a, b);
     this.tempo = new TempoSession(this.tempoSteps.map((s) => ({ time: zero + (s.start - from) * spt, notes: s.notes })), this.score.beat * spt, hub.midiNames.length ? 0 : settings.inputDelay ?? 0);
     this.running = "tempo";
@@ -456,18 +452,15 @@ export class PracticeView {
     const t = now();
     this.tick = from + (t - zero) / spt;
     if (this.running === "tempo") {
-      const { origin } = this.clock;
-      const { beat } = this.score;
+      const { beats, lead } = this.clock;
       // Lên lịch tiếng nhịp trước 0,15 giây
-      for (;;) {
-        const tick = origin + this.nextBeat * beat;
+      for (; this.nextBeat < beats.length; this.nextBeat++) {
+        const { tick, accent } = beats[this.nextBeat];
         const at = zero + (tick - from) * spt;
-        if (at > t + 0.15 || tick >= until) break;
-        const accent = this.nextBeat % this.beatsPerBar === 0;
+        if (at > t + 0.15) break;
         if (this.click || tick < from) playClick(at, accent);
-        this.nextBeat++;
       }
-      const left = Math.min(this.clock.lead, Math.ceil((from - this.tick) / beat));
+      const left = this.tick >= from ? 0 : lead.filter((b) => b.tick > this.tick).length + (this.tick >= lead[0].tick ? 1 : 0);
       this.count.hidden = left <= 0;
       if (left > 0) this.count.textContent = left;
       for (const { step, midis } of this.tempo.expire(t - (hub.midiNames.length ? 0 : LISTEN_LAG))) {

@@ -9,6 +9,8 @@
  *   c4-.                   nảy ngón (staccato)
  *   \t { c8 e g }          chùm ba (3 nốt trong thời gian của 2)
  *   \d { c8 e }            chùm hai trong nhịp kép (2 nốt trong thời gian của 3)
+ *   \u5/4 { c16 d e f g }  chùm khác: 5 nốt trong thời gian của 4
+ *   <c~ e g>               chỉ nối nốt Đô sang nốt sau
  *   \clef treble           đổi khóa giữa bài (treble hoặc bass)
  *   s4                     chừa chỗ trống trong bè thứ hai (không vẽ dấu lặng)
  *   |                      vạch nhịp, chỉ để dễ đọc và để kiểm tra
@@ -27,10 +29,16 @@ export const NOTE_NAMES = ["Đô", "Rê", "Mi", "Fa", "Sol", "La", "Si"];
 
 const NOTE = /^([a-g])(isis|eses|is|es|s)?([',]*)[!?]?/;
 const DURATION = /^(16|32|64|1|2|4|8)(\.*)/;
-const TOKEN = /\\clef\s+(?:treble|bass)|\\[td](?![a-z])|\{|\}|\||q[^\s{}|]*|<[^>]*>[^\s{}|]*|[^\s{}|]+/g;
+const TOKEN = /\\clef\s+(?:treble|bass)|\\[td](?![a-z])|\\u\d+\/\d+|\{|\}|\||q[^\s{}|]*|<[^>]*>[^\s{}|]*|[^\s{}|]+/g;
 
-/** @typedef {{midi:number, step:number, alter:number, octave:number, finger:number|null, tied:boolean, id:string}} Pitch */
-/** @typedef {{start:number, ticks:number, base:number, dots:number, rest:boolean, hidden:boolean, wholeRest:boolean, triplet:number|null, tuplet:2|3|null, clef:string|null, staccato:boolean, tieNext:boolean, pitches:Pitch[], id:string}} Event */
+/** Làm tròn mốc thời gian: chùm lẻ sinh ra số lẻ, hai tay phải ra cùng một số. */
+const tidy = (tick, step = 0.01) => {
+  const near = Math.round(tick);
+  return Math.abs(tick - near) < 0.05 || step === 1 ? near : Math.round(tick / step) * step;
+};
+
+/** @typedef {{midi:number, step:number, alter:number, octave:number, finger:number|null, tied:boolean, tieNext?:boolean, id:string}} Pitch */
+/** @typedef {{start:number, ticks:number, base:number, dots:number, rest:boolean, hidden:boolean, wholeRest:boolean, triplet:number|null, tuplet:number|null, occupied:number|null, clef:string|null, staccato:boolean, tieNext:boolean, pitches:Pitch[], id:string}} Event */
 
 export function midiOf(step, alter, octave) {
   return 12 * (octave + 1) + SEMITONES[step] + alter;
@@ -64,7 +72,8 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
   let dots = 0;
   let triplet = null;
   let triplets = 0;
-  let tuplet = null;
+  let tuplet = null; // số nốt của chùm
+  let occupied = null; // chiếm chỗ của mấy nốt thường
   let chord = null;
   let tied = new Set();
   let clef = null; // null: khóa mặc định của tay đó
@@ -98,20 +107,20 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
     }
     let ticks = WHOLE / base;
     for (let d = 0, half = ticks / 2; d < dots; d++, half /= 2) ticks += half;
-    if (tuplet) ticks *= tuplet === 3 ? 2 / 3 : 3 / 2;
+    if (tuplet) ticks *= occupied / tuplet;
     const repeat = Number(/^\*(\d+)/.exec(tail)?.[1] ?? 1);
     for (let i = 0; i < repeat; i++) {
       const id = `${prefix}${events.length}`;
       events.push({
-        id, start: time, ticks, base, dots, triplet, tuplet,
+        id, start: time, ticks, base, dots, triplet, tuplet, occupied,
         rest: pitches.length === 0, hidden: false, wholeRest: false, clef,
-        staccato: tail.includes("-."), tieNext: tail.includes("~"),
-        pitches: pitches.map((p, k) => ({ ...p, tied: tied.has(p.midi), id: `${id}-${k}` })),
+        staccato: tail.includes("-."), tieNext: tail.includes("~") || pitches.some((p) => p.tieNext),
+        pitches: pitches.map((p, k) => ({ ...p, tied: tied.has(p.midi), tieNext: tail.includes("~") || Boolean(p.tieNext), id: `${id}-${k}` })),
         ...extra,
       });
-      time += ticks;
+      time = tidy(time + ticks);
     }
-    if (pitches.length) tied = new Set(tail.includes("~") ? pitches.map((p) => p.midi) : []);
+    if (pitches.length) tied = new Set(pitches.filter((p) => tail.includes("~") || p.tieNext).map((p) => p.midi));
     return tail;
   };
 
@@ -120,20 +129,28 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
     else if (token.startsWith("\\clef")) clef = token.split(/\s+/)[1];
     else if (token === "\\t" || token === "\\d") {
       triplet = triplets++;
-      tuplet = token === "\\t" ? 3 : 2;
+      [tuplet, occupied] = token === "\\t" ? [3, 2] : [2, 3];
+    }
+    else if (/^\\u\d/.test(token)) {
+      triplet = triplets++;
+      [tuplet, occupied] = token.slice(2).split("/").map(Number);
     }
     else if (token === "{") continue;
-    else if (token === "}") triplet = tuplet = null;
+    else if (token === "}") {
+      triplet = tuplet = occupied = null;
+      time = tidy(time, 1); // chùm 5, 7 có độ dài lẻ, hết chùm thì về đúng phách
+    }
     else if (token[0] === "r") add([], token.slice(1));
     else if (token[0] === "s") add([], token.slice(1), { hidden: true });
     else if (token[0] === "R") add([], token.slice(1), { wholeRest: true });
-    else if (token[0] === "q") add(chord.map((p) => ({ ...p, finger: null })), token.slice(1));
+    else if (token[0] === "q") add(chord.map((p) => ({ ...p, finger: null, tieNext: false })), token.slice(1));
     else if (token[0] === "<") {
       const close = token.indexOf(">");
       let from = ref;
       chord = token.slice(1, close).trim().split(/\s+/).map((src, i) => {
         const { pitch, rest } = readPitch(src, from);
         pitch.finger = readFinger(rest);
+        if (rest.includes("~")) pitch.tieNext = true;
         from = pitch;
         if (i === 0) ref = pitch;
         return pitch;
@@ -151,29 +168,74 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
 
 /** Số dấu hóa của mỗi giọng: dương là thăng, âm là giáng. */
 export const KEYS = {
-  C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6,
-  Am: 0, Em: 1, Bm: 2, "F#m": 3, "C#m": 4, "G#m": 5, Dm: -1, Gm: -2, Cm: -3, Fm: -4, Bbm: -5, Ebm: -6,
+  C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7,
+  Am: 0, Em: 1, Bm: 2, "F#m": 3, "C#m": 4, "G#m": 5, "D#m": 6, "A#m": 7, Dm: -1, Gm: -2, Cm: -3, Fm: -4, Bbm: -5, Ebm: -6, Abm: -7,
 };
 
 /** Các bè của một tay: bè chính, rồi bè thứ hai nếu có. */
 export const voicesOf = (part) => (part.inner ? [part, part.inner] : [part]);
 
+/** Nhịp và giọng của một ô. Nhịp 6/8 đếm theo nốt đen chấm, các nhịp khác theo mẫu số. */
+function meterOf(time, key) {
+  const [beats, unit] = time.split("/").map(Number);
+  const compound = unit === 8 && beats > 3 && beats % 3 === 0;
+  return { beats, unit, key, fifths: KEYS[key], measure: (WHOLE / unit) * beats, compound, beat: compound ? (WHOLE / 8) * 3 : WHOLE / unit };
+}
+
+/**
+ * Các phách từ ô `from` tới hết ô `to`, kèm phách đếm vào trước đó.
+ * @returns {{lead:{tick:number, accent:boolean}[], beats:{tick:number, accent:boolean}[]}} lead có tick nhỏ hơn đầu đoạn
+ */
+export function beatGrid(score, from, to) {
+  const opening = score.measures[from];
+  const { beat, measure } = opening.meter;
+  // Lưới phách bám vào vạch nhịp; ô lấy đà thì vạch đầu tiên nằm sau ô đó
+  const pickup = opening.index === 0 && score.pickup > 0;
+  const origin = pickup ? opening.end : opening.start;
+  const per = Math.round(measure / beat);
+  const count = Math.ceil((measure + origin - opening.start) / beat - 1e-6);
+  const lead = [];
+  const beats = [];
+  for (let k = -count; k < 0; k++) (origin + k * beat < opening.start ? lead : beats).push({ tick: origin + k * beat, accent: ((k % per) + per) % per === 0 });
+  for (const { start, end, meter } of score.measures.slice(from + (pickup ? 1 : 0), to + 1)) {
+    for (let tick = start; tick < end - 1e-6; tick += meter.beat) beats.push({ tick, accent: tick === start });
+  }
+  return { lead, beats };
+}
+
 /**
  * @param {object} piece mục trong js/course/pieces.js
  */
 export function buildScore(piece) {
-  const [beats, unit] = (piece.time ?? "4/4").split("/").map(Number);
-  const measure = (WHOLE / unit) * beats;
+  const first = meterOf(piece.time ?? "4/4", piece.key ?? "C");
+  const { beats, unit, measure, compound, beat } = first;
   const pickup = piece.pickup ? (WHOLE / 4) * piece.pickup : 0;
   const hands = {};
   let length = 0;
+  // Đổi nhịp hay đổi giọng giữa bài: { số ô: "2/4" }, ô lấy đà không tính
+  const lines = new Set([0]);
+  const barsFor = (total) => {
+    const list = [];
+    let now = first;
+    for (let start = 0, i = 0; start < total; i++) {
+      const number = i + (pickup ? 0 : 1);
+      if (piece.meters?.[number] || piece.keys?.[number]) now = meterOf(piece.meters?.[number] ?? `${now.beats}/${now.unit}`, piece.keys?.[number] ?? now.key);
+      // Ô thiếu phách (như nửa ô trước dấu lặp) ghi độ dài riêng, không viết thành đổi nhịp
+      const own = piece.lengths?.[number];
+      const end = Math.min(total, start + (own ? own * QUARTER : i === 0 && pickup ? pickup : now.measure));
+      list.push({ index: i, start, end, meter: now });
+      start = end;
+    }
+    return list;
+  };
   for (const hand of ["R", "L"]) {
     if (!piece[hand]) continue;
     const octave = piece[`octave${hand}`] ?? (hand === "R" ? 4 : 3);
     const read = (name, prefix) => {
       const voice = parseVoice(piece[name], { octave: piece[`octave${name}`] ?? octave, prefix, absolute: piece.absolute });
+      for (const { end } of barsFor(voice.length)) lines.add(end);
       for (const bar of voice.bars) {
-        if ((bar - pickup) % measure !== 0 && bar !== voice.length) throw new Error(`${piece.id}: vạch nhịp lệch ở bè ${name}, tick ${bar}`);
+        if (!lines.has(bar)) throw new Error(`${piece.id}: vạch nhịp lệch ở bè ${name}, tick ${bar}`);
       }
       return voice;
     };
@@ -190,20 +252,12 @@ export function buildScore(piece) {
     throw new Error(`${piece.id}: hai tay dài khác nhau (${hands.R.length} và ${hands.L.length})`);
   }
 
-  const measures = [];
-  for (let start = 0, i = 0; start < length; i++) {
-    const end = Math.min(length, start + (i === 0 && pickup ? pickup : measure));
-    measures.push({ index: i, start, end });
-    start = end;
-  }
-
-  // Nhịp 6/8 đếm theo nốt đen chấm, các nhịp khác theo mẫu số.
-  const compound = unit === 8 && beats > 3 && beats % 3 === 0;
-  const beat = compound ? (WHOLE / 8) * 3 : WHOLE / unit;
+  const measures = barsFor(length);
   return {
     id: piece.id, title: piece.title, key: piece.key ?? "C", fifths: KEYS[piece.key ?? "C"],
     beats, unit, measure, pickup, beat, compound, length, measures, hands,
     tempo: piece.tempo ?? 72, chords: piece.chords ?? null,
+    marks: Object.entries(piece.marks ?? {}).map(([bar, text]) => ({ measure: Number(bar) - (pickup ? 0 : 1), text })),
     pedal: piece.pedal ? pedalSpans(piece.pedal, measures.slice(pickup ? 1 : 0)) : [],
     dynamics: Object.entries(piece.dyn ?? {}).map(([bar, text]) => ({ start: measures[Math.floor(bar) - (pickup ? 0 : 1)].start + (bar % 1 ? Math.round((bar % 1) * 10) * beat : 0), text })).sort((a, b) => a.start - b.start),
     steps: buildSteps(hands),
@@ -244,7 +298,7 @@ function buildSteps(hands) {
         if (pitch.tied) continue;
         let ticks = event.ticks;
         // cộng thêm độ dài các nốt nối phía sau
-        for (let k = index; events[k].tieNext && events[k + 1]?.pitches.some((p) => p.midi === pitch.midi); k++) ticks += events[k + 1].ticks;
+        for (let k = index; events[k].pitches.find((p) => p.midi === pitch.midi)?.tieNext && events[k + 1]?.pitches.some((p) => p.midi === pitch.midi); k++) ticks += events[k + 1].ticks;
         if (!map.has(event.start)) map.set(event.start, []);
         if (map.get(event.start).some((n) => n.hand === hand && n.midi === pitch.midi)) continue; // hai bè chung một phím
         map.get(event.start).push({ midi: pitch.midi, hand, finger: pitch.finger, ticks, id: pitch.id, event: event.id, step: pitch.step, alter: pitch.alter });

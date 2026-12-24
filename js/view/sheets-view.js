@@ -1,39 +1,86 @@
-/** Bản nhạc: tệp PDF để in và danh sách mọi mục tập, tìm được theo tên. */
+/** Kho bản nhạc: mọi bài đều mở, tìm theo tên và lọc theo cấp, nước, loại, năm. Bộ lọc nằm trong địa chỉ nên gửi được cho người khác. */
 import { levelById } from "../course/course.js";
-import { PARTS, isOpen, lessonsOfPart } from "../course/path.js";
-import { pieceById } from "../course/pieces.js";
-import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
+import { SHEETS } from "../course/sheet-pages.js";
+import { COUNTRIES, ITEMS, KINDS, LEVEL_IDS, YEARS, search, variantFor } from "../library/catalog.js";
+import { pieceRecord } from "../store.js";
 import { h, icon } from "./dom.js";
 
-const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll("đ", "d");
+const SHORT = { "so-cap": "Sơ", "trung-cap": "Trung", "cao-cap": "Cao" };
+const NAMES = ["tim", "cap", "nuoc", "loai", "nam"];
 
-export function sheetsView(root) {
-  const seen = new Set();
-  const groups = PARTS.map((part) => {
-    const rows = lessonsOfPart(part).flatMap((lesson) => lesson.play.filter(([id]) => !seen.has(id) && seen.add(id)).map(([id, hands]) => {
-      const piece = pieceById(id);
-      const name = h("span", piece.title, h("small", `Bài ${lesson.number}${piece.source ? `, ${piece.source}` : ""}`));
-      const row = h("li",
-        isOpen(lesson) ? h("a.sheet-play", { href: `#/bai/${lesson.id}/${id}/${hands.at(-1)}` }, icon("play"), name) : h("div.sheet-play.locked", icon("lock"), name),
-        SHEET_PAGES[id] ? h("a.sheet-page", { href: `${SHEETS}#page=${SHEET_PAGES[id]}`, target: "_blank", rel: "noopener", "aria-label": `${piece.title}, bản in trang ${SHEET_PAGES[id]}` }, `Trang ${SHEET_PAGES[id]}`) : "");
-      row.key = plain(`${piece.title} ${piece.source ?? ""} ${lesson.title} bai ${lesson.number}`);
-      return row;
-    }));
-    return { rows, node: h("section.sheet-group", h("h2", part.level === "so-cap" ? part.title : `${levelById(part.level).title}: ${part.title[0].toLowerCase()}${part.title.slice(1)}`), h("ul.sheets", rows)) };
-  });
-  const none = h("p.none", { hidden: true, role: "status" }, "Không có bản nào khớp. Thử tên ngắn hơn.");
-  const search = h("input.search", { type: "search", placeholder: "Tìm tên bản nhạc, tác giả", "aria-label": "Tìm bản nhạc", oninput: () => {
-    const words = plain(search.value).split(/\s+/).filter(Boolean);
-    for (const { rows, node } of groups) {
-      for (const row of rows) row.hidden = !words.every((w) => row.key.includes(w));
-      node.hidden = rows.every((row) => row.hidden);
-    }
-    none.hidden = groups.some(({ node }) => !node.hidden);
+const best = (id) => Math.max(0, ...Object.values(pieceRecord(id)?.best ?? {}).map((b) => b.accuracy));
+
+function row(item, filter) {
+  const level = filter.cap ?? item.levels[0];
+  const small = [item.also, item.credit, item.film && !item.credit?.includes(item.film) && `Phim: ${item.film}`, item.lesson && !item.credit && `Bài ${item.lesson.number}`].filter(Boolean).join(" · ");
+  const pills = !filter.cap && item.levels.length > 1;
+  const played = item.type === "piece" ? best(item.id) : Math.max(...[1, 2, 3].flatMap((n) => ["", "g", "d", "gd"].map((x) => best(`kho/${item.id}/${n}${x}`))));
+  return h("li",
+    h("a.sheet-play", { href: `#/ban-nhac/${item.id}/${variantFor(item, level)}` }, icon("music"), h("span", item.title, small && h("small", small))),
+    played > 0 && h("span.sheet-best", { "aria-label": `Đã tập, đúng ${Math.round(played * 100)}%` }, `${Math.round(played * 100)}%`),
+    pills && h("span.sheet-levels", item.levels.map((id) => h("a", { href: `#/ban-nhac/${item.id}/${variantFor(item, id)}`, "aria-label": `${item.title}, ${levelById(id).title}` }, SHORT[id]))));
+}
+
+/** Nhóm theo cấp. Bài có đủ ba cấp thì xếp theo nước, chọn cấp ngay trên dòng. */
+function groups(list, filter) {
+  const all = [];
+  const add = (title, items) => items.length && all.push([title, items]);
+  const several = list.filter((item) => item.levels.length > 1);
+  for (const [id, name] of COUNTRIES) add(filter.cap ? `${levelById(filter.cap).title}: ${name}` : name, several.filter((item) => item.country === id));
+  for (const id of LEVEL_IDS) {
+    const fixed = list.filter((item) => item.levels.length === 1 && item.levels[0] === id);
+    add(`${levelById(id).title}: bản nhạc trong lộ trình`, fixed.filter((item) => item.credit));
+    add(`${levelById(id).title}: bài tập và gam`, fixed.filter((item) => !item.credit));
+  }
+  return all;
+}
+
+/** @param {{query:URLSearchParams, rewrite:(hash:string)=>void}} options */
+export function sheetsView(root, { query, rewrite }) {
+  const filter = Object.fromEntries(NAMES.map((name) => [name, query.get(name) || undefined]));
+  const list = h("div.sheet-list");
+  const count = h("p.sheet-count", { role: "status" });
+  const reset = h("button.text", { type: "button", onclick: () => {
+    for (const name of NAMES) filter[name] = undefined;
+    field.value = "";
+    for (const select of selects) select.value = "";
+    update();
+    field.focus();
+  } }, "Xóa bộ lọc");
+  const update = () => {
+    const found = search(filter);
+    const on = NAMES.some((name) => filter[name]);
+    count.textContent = on ? `${found.length} bài khớp` : `${ITEMS.length} bài, bài nào cũng mở sẵn`;
+    reset.hidden = !on;
+    list.replaceChildren(...(found.length
+      ? groups(found, filter).map(([title, items]) => h("section.sheet-group", h("h2", title, h("small", ` ${items.length}`)), h("ul.sheets", items.map((item) => row(item, filter)))))
+      : [h("p.none", "Không có bài nào khớp. Thử tên ngắn hơn, hoặc bỏ bớt một ô lọc.")]));
+    const text = new URLSearchParams(NAMES.filter((name) => filter[name]).map((name) => [name, filter[name]])).toString();
+    rewrite(`#/ban-nhac${text ? `?${text}` : ""}`);
+  };
+  const field = h("input.search", { type: "search", placeholder: "Tìm tên bài, ca sĩ, tác giả, phim", "aria-label": "Tìm bản nhạc", value: filter.tim ?? "", enterkeyhint: "search", oninput: () => {
+    filter.tim = field.value.trim() || undefined;
+    update();
   } });
+  const pick = (name, label, any, options) => {
+    if (!options.some(([id]) => id === filter[name])) filter[name] = undefined; // địa chỉ gõ sai thì bỏ qua
+    const select = h("select", { onchange: () => {
+      filter[name] = select.value || undefined;
+      update();
+    } }, h("option", { value: "" }, any), options.map(([id, text]) => h("option", { value: id, selected: filter[name] === id }, text)));
+    return select;
+  };
+  const selects = [
+    pick("cap", "Cấp", "Mọi cấp", LEVEL_IDS.map((id) => [id, levelById(id).title])), pick("nuoc", "Nước", "Mọi nước", COUNTRIES),
+    pick("loai", "Loại", "Mọi loại nhạc", KINDS), pick("nam", "Năm", "Mọi năm", YEARS),
+  ];
+  const labels = ["Cấp", "Nước", "Loại", "Năm"];
   root.replaceChildren(h("main.sheets-page",
-    h("header.page-top", h("h1", "Bản nhạc"), h("p", `${seen.size} bản trong một tệp PDF khổ A4, đủ hai tay và số ngón.`)),
-    h("div.sheet-tools", h("a.button.primary", { href: SHEETS, download: "Bản nhạc tập piano.pdf" }, icon("download"), h("span", "Tải PDF")),
-      h("a.button", { href: SHEETS, target: "_blank", rel: "noopener" }, "Mở để in"), search),
-    groups.map((g) => g.node), none));
+    h("header.page-top", h("h1", "Bản nhạc"), h("p", "Chọn bài nào cũng được, không cần qua cấp. Xem, in, hoặc tập có chấm từng nốt.")),
+    h("div.sheet-tools", field, h("div.sheet-filters", selects.map((select, i) => h("label", h("span", labels[i]), select)))),
+    h("div.sheet-status", count, reset),
+    list,
+    h("p.sheet-book", h("a", { href: SHEETS, target: "_blank", rel: "noopener" }, "Bản nhạc của cả lộ trình trong một tệp PDF"))));
+  update();
   return null;
 }

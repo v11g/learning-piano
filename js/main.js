@@ -6,6 +6,7 @@ import { hub } from "./input/hub.js";
 import { offline } from "./offline.js";
 import { updateBar } from "./view/app-section.js";
 import { branchView } from "./view/branch-view.js";
+import { h } from "./view/dom.js";
 import { drillsView } from "./view/drills-view.js";
 import { earView } from "./view/ear-view.js";
 import { leaveFullscreen } from "./view/focus.js";
@@ -18,7 +19,6 @@ import { placementView } from "./view/placement-view.js";
 import { PracticeView } from "./view/practice-view.js";
 import { settingsView } from "./view/settings-view.js";
 import { Shell } from "./view/shell.js";
-import { sheetsView } from "./view/sheets-view.js";
 import { testView } from "./view/test-view.js";
 
 const shell = new Shell(document.getElementById("app"));
@@ -28,10 +28,34 @@ let shown = null; // địa chỉ đang hiện
 let origin = null; // trang danh sách hoặc bài học đã mở màn hình tập, để nút quay lại về đúng chỗ
 const scrolls = new Map(); // chỗ đang cuộn ở mỗi trang danh sách
 
-const read = (hash) => hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+/** Phần sau dấu hỏi là bộ lọc của trang danh sách. */
+const read = (hash) => {
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
+  return Object.assign(path.split("/").map((part) => {
+    try {
+      return decodeURIComponent(part);
+    } catch {
+      return part;
+    }
+  }), { query: new URLSearchParams(query) });
+};
+/** Đổi địa chỉ theo lựa chọn trên trang mà không mở trang mới. */
+const rewrite = (hash) => {
+  if (hash === shown) return;
+  window.history.replaceState(null, "", hash);
+  shown = hash;
+};
+
+// Kho bản nhạc chỉ nạp khi cần, để lần mở đầu tiên của ứng dụng vẫn nhẹ
+let library = null;
+const loadLibrary = async () => {
+  const [catalog, list, sheet] = await Promise.all([import("./library/catalog.js"), import("./view/sheets-view.js"), import("./view/sheet-view.js")]);
+  library = { ...catalog, ...list, ...sheet };
+};
 
 /** Mỗi địa chỉ thuộc một nơi trong thanh điều hướng, và vẽ bằng một màn hình. */
-function screenOf([page, id, pieceId, hands]) {
+function screenOf(address) {
+  const [page, id, pieceId, hands] = address;
   const lesson = page === "bai" ? lessonById(id) : null;
   if (lesson && !isOpen(lesson)) return { place: "bai-hoc", exact: false, draw: () => lockedView(root, lesson.level, lesson) };
   if (lesson && pieceId && lesson.play.some(([p]) => p === pieceId)) return { place: "bai-hoc", screen: "practice", lesson, task: true, draw: () => practice(lesson, pieceId, hands) };
@@ -43,7 +67,9 @@ function screenOf([page, id, pieceId, hands]) {
   if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => earView(root, ear, Math.random, origin ?? "#/luyen") };
   if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
   if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
-  if (page === "ban-nhac") return { place: "ban-nhac", list: true, draw: () => sheetsView(root) };
+  if (page === "ban-nhac" && id && hands) return { place: "ban-nhac", screen: "practice", task: true, draw: () => withLibrary(() => sheetPractice(id, pieceId, hands)) };
+  if (page === "ban-nhac" && id) return { place: "ban-nhac", exact: false, draw: () => withLibrary(() => sheetPage(id, pieceId)) };
+  if (page === "ban-nhac") return { place: "ban-nhac", list: true, draw: () => withLibrary(() => library.sheetsView(root, { query: address.query, rewrite: remember })) };
   if (page === "cai-dat") return { place: "cai-dat", list: true, draw: () => settingsView(root, redraw) };
   if (page === "nghe") return { place: "cai-dat", exact: false, draw: () => listenView(root) };
   if (page === "chon-bai") return { place: "bai-hoc", screen: "focus", exact: false, draw: () => placementView(root) };
@@ -53,6 +79,43 @@ function screenOf([page, id, pieceId, hands]) {
     return { place: "bai-hoc", screen: "focus", exact: false, test: id, draw: () => testView(root, id) };
   }
   return { place: "trang-dau", list: true, home: true, draw: () => homeView(root) };
+}
+
+/** Vẽ ngay nếu kho đã nạp, không thì nạp rồi vẽ, trừ khi người dùng đã sang trang khác. */
+function withLibrary(draw) {
+  if (library) return draw();
+  let gone = false;
+  let inner = null;
+  root.replaceChildren(h("main.sheets-page", h("p.none", { role: "status" }, "Đang mở kho bản nhạc…")));
+  loadLibrary().then(() => {
+    if (gone) return;
+    inner = draw();
+    named();
+    if (scrolls.has(shown)) window.scrollTo(0, scrolls.get(shown));
+  }, () => gone || root.replaceChildren(h("main.sheets-page", h("p.none", "Chưa tải được kho bản nhạc. Kiểm tra mạng rồi mở lại trang này."))));
+  return () => {
+    gone = true;
+    inner?.();
+  };
+}
+let listed = "#/ban-nhac"; // danh sách với bộ lọc đang chọn, để quay về đúng chỗ
+const remember = (hash) => {
+  listed = hash;
+  rewrite(hash);
+};
+function sheetPage(id, text) {
+  const item = library.itemById(id);
+  if (!item) return library.sheetsView(root, { query: new URLSearchParams(), rewrite: remember });
+  return library.sheetView(root, { item, text, back: listed, rewrite });
+}
+function sheetPractice(id, text, hands) {
+  const item = library.itemById(id);
+  if (!item) return sheetPage(id);
+  const variant = library.read(item, text);
+  const next = item.type !== "piece" && variant.level < 3
+    ? { href: `#/ban-nhac/${id}/${library.write(item, { ...variant, level: variant.level + 1 })}/${hands}`, label: `Lên mức ${variant.level + 1}` } : { href: listed, label: "Chọn bài khác" };
+  const view = new PracticeView(root, { piece: library.pieceOf(item, variant), hands, back: origin ?? `#/ban-nhac/${id}/${text}`, next });
+  return () => view.dispose();
 }
 
 function route() {
@@ -74,11 +137,14 @@ function render(now) {
   shell.update(now); // xếp khung trước, để màn hình đo đúng bề rộng
   if (now.screen !== "practice") leaveFullscreen(); // sang bài kế thì ở nguyên toàn màn hình
   dispose = now.draw();
-  const heading = now.home ? null : root.querySelector("h1")?.textContent;
-  document.title = heading ? `${heading} | Tập piano` : "Tập piano";
+  named(now.home);
   updateBar(Boolean(now.screen));
   offline.check();
 }
+const named = (home) => {
+  const heading = home ? null : root.querySelector("h1")?.textContent;
+  document.title = heading ? `${heading} | Tập piano` : "Tập piano";
+};
 /** Vẽ lại sau khi đổi nhánh hoặc nhập tiến độ, giữ nguyên chỗ đang cuộn. */
 function redraw() {
   const { scrollY } = window;

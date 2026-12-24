@@ -54,7 +54,8 @@ export class Notation {
     this.scroller.replaceChildren();
     const both = Boolean(score.hands.R && score.hands.L);
     const shown = both ? ["R", "L"] : [score.hands.R ? "R" : "L"];
-    this.topY = lift + (score.chords ? 62 : 46) + this.#ledgerRoom(score, shown[0]);
+    this.markRoom = score.marks.length ? 20 : 0;
+    this.topY = lift + this.markRoom + (score.chords ? 62 : 46) + this.#ledgerRoom(score, shown[0]);
     // Tên nốt của hai tay cùng nằm giữa hai khuông: hợp âm càng nhiều nốt thì khuông càng xa nhau
     const stack = (hand) => Math.max(...voicesOf(score.hands[hand]).flatMap((v) => v.events.map((e) => e.pitches.length)));
     const gap = view.names && both ? 136 + 13 * Math.max(0, stack("R") + stack("L") - 4) : 112;
@@ -64,38 +65,45 @@ export class Notation {
 
     const renderer = new Renderer(this.scroller, Renderer.Backends.SVG);
     const context = renderer.getContext();
-    this.keySignature = signature(score.fifths);
     const placed = new Map(); // id sự kiện → StaveNote
-    const spec = score.key;
+    const stretch = view.stretch ?? 1;
+    let before = null; // nhịp và giọng của ô trước
 
     let x = LEFT;
     this.bars = [];
     this.shared = [];
     const numbers = []; // chỗ đặt số của chùm
     for (const measure of score.measures) {
-      const parts = shown.map((hand) => this.#measure(score, hand, measure));
+      const { meter } = measure;
       const first = measure.index === 0;
+      this.keySignature = signature(meter.fifths);
+      const parts = shown.map((hand) => this.#measure(score, hand, measure));
+      const newKey = !before || before.fifths !== meter.fifths;
+      const newTime = (!before && !score.continued) || (before && (before.beats !== meter.beats || before.unit !== meter.unit));
       const staves = shown.map((hand) => {
         const stave = new Stave(x, this.staffY[hand], 100);
-        if (first) stave.addClef(openingClef(score, hand)).addKeySignature(spec).addTimeSignature(`${score.beats}/${score.unit}`);
+        if (first) stave.addClef(openingClef(score, hand));
+        if (newKey) stave.addKeySignature(meter.key, before?.key);
+        if (newTime) stave.addTimeSignature(`${meter.beats}/${meter.unit}`);
         return stave;
       });
+      before = meter;
       const head = Math.max(...staves.map((s) => s.getNoteStartX() - x));
-      const joined = parts.map(({ lines }) => lines.map((line) => new Voice({ num_beats: score.beats, beat_value: score.unit }).setMode(Voice.Mode.SOFT).addTickables(line)));
+      const joined = parts.map(({ lines }) => lines.map((line) => new Voice({ num_beats: meter.beats, beat_value: meter.unit }).setMode(Voice.Mode.SOFT).addTickables(line)));
       const voices = joined.flat();
       const formatter = new Formatter();
       joined.forEach((group) => formatter.joinVoices(group));
       const minimum = formatter.preCalculateMinTotalWidth(voices);
-      const beats = (measure.end - measure.start) / score.beat;
-      const width = Math.max(minimum * 1.25 + 26, beats * 46 + 18);
+      const beats = (measure.end - measure.start) / meter.beat;
+      const width = Math.max(minimum * 1.25 + 26, beats * 46 + 18) * stretch;
       staves.forEach((stave) => stave.setWidth(head + width + 12));
       staves.forEach((stave) => stave.setNoteStartX(x + head));
-      if (measure === score.measures.at(-1)) staves.forEach((stave) => stave.setEndBarType(Vex.Flow.Barline.type.END));
+      if (measure === score.measures.at(-1) && !score.open) staves.forEach((stave) => stave.setEndBarType(Vex.Flow.Barline.type.END));
       formatter.format(voices, width - 10);
       staves.forEach((stave) => stave.setContext(context).draw());
       if (both) {
         const line = (type) => new StaveConnector(staves[0], staves[1]).setType(type).setContext(context).draw();
-        line(measure === score.measures.at(-1) ? "boldDoubleRight" : "singleRight");
+        line(measure === score.measures.at(-1) && !score.open ? "boldDoubleRight" : "singleRight");
         if (first) {
           line("brace");
           line("singleLeft");
@@ -111,7 +119,7 @@ export class Notation {
         part.map.forEach((note, id) => placed.set(id, note));
       });
       const end = x + head + width + 12;
-      this.bars.push({ x: first ? x + head - 8 : x, end, start: measure.start, stop: measure.end });
+      this.bars.push({ x: first ? x + head - 8 : x, end, head, width, start: measure.start, stop: measure.end });
       x = end;
     }
     this.width = x + 16;
@@ -121,9 +129,9 @@ export class Notation {
 
     this.#ties(score, shown, placed, context);
     this.#anchors(score, shown, placed);
-    this.edges = { top: Math.min(...numbers) - 10, bottom: Math.max(0, ...numbers) + 10 }; // số của chùm ba, chùm hai
+    this.edges = { top: Math.min(this.topY, ...numbers) - 10, bottom: Math.max(0, ...numbers) + 10 }; // số của chùm ba, chùm hai
     this.#labels(score, shown, placed, view);
-    const short = (score.chords ? 32 : 12) - this.edges.top;
+    const short = (score.chords ? 32 : 12) + this.markRoom - this.edges.top;
     if (short > 0 && !lift) return this.render(score, view, short); // số ngón vượt mép trên: hạ cả khuông xuống
     this.pedalY = Math.max(bottom + 14, this.edges.bottom + 14);
     this.naturalHeight = Math.max(bottom, score.pedal.length ? this.pedalY + 4 : this.edges.bottom) + 8;
@@ -210,21 +218,22 @@ export class Notation {
     });
     // Nhóm \t gồm nhiều chùm ba: tách theo từng khoảng bằng hai nốt gốc của chùm.
     const tuplets = [...groups.values()].flatMap((list) => {
-      const { tuplet: size } = list[0].event;
-      const span = Math.min(...list.map(({ event }) => event.ticks)) * size;
+      const { tuplet: size, occupied } = list[0].event;
+      const span = size > 3 ? Infinity : Math.min(...list.map(({ event }) => event.ticks)) * size; // chùm 5, 6, 7 luôn viết từng chùm một
       const sets = new Map();
       for (const { note, event } of list) {
         const k = Math.floor((event.start - list[0].event.start) / span + 1e-6);
         sets.set(k, [...(sets.get(k) ?? []), note]);
       }
       return [...sets.values()].flatMap((set) => {
-        const tuplet = new Tuplet(set, { num_notes: size, notes_occupied: 5 - size, bracketed: false, ...(stem < 0 && { location: -1 }) });
+        const tuplet = new Tuplet(set, { num_notes: size, notes_occupied: occupied, bracketed: false, ...(stem < 0 && { location: -1 }) });
         if (!set.some((n) => n instanceof GhostNote)) return [tuplet];
         if (!(set[0] instanceof GhostNote)) this.shared.push(set.filter((n) => !(n instanceof GhostNote))); // chùm ba chia cho hai tay
         return [];
       });
     });
-    const size = score.compound ? new Fraction(3, 8) : score.unit === 8 ? new Fraction(3, 8) : new Fraction(1, score.unit === 2 ? 4 : score.unit);
+    const { unit } = measure.meter;
+    const size = unit === 8 ? new Fraction(3, 8) : new Fraction(1, unit === 2 ? 4 : unit);
     const beams = Beam.generateBeams(notes, { groups: [size], maintain_stem_directions: false, ...(stem && { stem_direction: stem }) });
     return { tickables, beams, tuplets };
   }
@@ -238,13 +247,14 @@ export class Notation {
     for (const { events } of shown.flatMap((hand) => voicesOf(score.hands[hand]))) {
       events.forEach((event, i) => {
         const next = events[i + 1];
-        if (!event.tieNext || !next || next.rest) return;
+        if (!event.tieNext || next?.rest) return;
         const from = [...event.pitches].sort((a, b) => a.midi - b.midi);
-        const to = [...next.pitches].sort((a, b) => a.midi - b.midi);
+        const to = next ? [...next.pitches].sort((a, b) => a.midi - b.midi) : from; // nối sang hàng sau: vẽ nửa vòng cung
         from.forEach((p, k) => {
+          if (!p.tieNext) return;
           const j = to.findIndex((q) => q.midi === p.midi);
           if (j < 0) return;
-          new Vex.Flow.StaveTie({ first_note: placed.get(event.id), last_note: placed.get(next.id), first_indices: [k], last_indices: [j] }).setContext(context).draw();
+          new Vex.Flow.StaveTie({ first_note: placed.get(event.id), last_note: next ? placed.get(next.id) : null, first_indices: [k], last_indices: [j] }).setContext(context).draw();
         });
       });
     }
@@ -331,12 +341,13 @@ export class Notation {
     }
     if (score.chords) {
       score.chords.split("|").forEach((bar, i) => {
-        const measure = score.measures[i + (score.pickup ? 1 : 0)];
+        const measure = score.measures[i + (score.pickup && !score.continued ? 1 : 0)];
         if (!measure) return;
         const list = bar.trim().split(/\s+/);
-        list.forEach((name, k) => this.#text(this.xAt(measure.start + ((measure.end - measure.start) * k) / list.length) - 6, 18, name, "chord-name"));
+        list.forEach((name, k) => name !== "." && this.#text(this.xAt(measure.start + ((measure.end - measure.start) * k) / list.length) - 6, 18 + this.markRoom, name, "chord-name"));
       });
     }
+    for (const { measure, text } of score.marks) this.#text(this.xAt(score.measures[measure].start) - 6, 16, text, "section-name");
   }
 
   /** Sắc thái giữa hai khuông và pedal vang ở dưới cùng. */

@@ -1,0 +1,280 @@
+# Danh sách bài được tìm nhiều và tình trạng
+
+Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang hợp âm và bảng xếp hạng nhạc, đọc ngày 24/12/2026. Bài đánh dấu [x] đã có trong kho.
+
+## Việt Nam
+
+- [x] Còn gì đẹp hơn, Nguyễn Hùng
+- [x] Lỡ thương nhau, Nguyễn Hùng
+- [x] Đừng làm trái tim anh đau, Sơn Tùng M-TP
+- [x] Phép màu, MAYDAYs, Minh Tốc & Lam
+- [x] Có chàng trai viết lên cây, Phan Mạnh Quỳnh
+- [ ] Không môn đăng hộ đối, Nguyễn Vĩ
+- [x] Chúng ta của hiện tại, Sơn Tùng M-TP
+- [x] Muộn rồi mà sao còn, Sơn Tùng M-TP
+- [x] Phía sau một cô gái, Soobin Hoàng Sơn
+- [ ] Có chắc yêu là đây, Sơn Tùng M-TP
+- [x] Nàng thơ, Hoàng Dũng
+- [x] Lạc trôi, Sơn Tùng M-TP
+- [ ] Sóng gió, Jack, K-ICM
+- [x] Bạc phận, Jack, K-ICM
+- [ ] Không buông, Hngle, Ari
+- [ ] Tìm em, Hngle, Bảo Anh
+- [ ] Nắng ấm xa dần, Sơn Tùng M-TP
+- [ ] Cơn mưa ngang qua, Sơn Tùng M-TP
+- [ ] Em gái mưa, Hương Tràm
+- [ ] Chạm đáy nỗi đau, ERIK
+- [ ] Nếu là anh, The Men
+- [x] Thức giấc, Da LAB
+- [ ] Lạ lùng, Vũ.
+- [ ] Bước qua mùa cô đơn, Vũ.
+- [ ] Người dưng, Jack - J97
+- [ ] Hoa nở không màu, Hoài Lâm
+- [ ] Từ đó, Phan Mạnh Quỳnh
+- [ ] Hơn cả yêu, Đức Phúc
+- [ ] Buông đôi tay nhau ra, Sơn Tùng M-TP
+- [ ] Chúng ta không thuộc về nhau, Sơn Tùng M-TP
+- [ ] Ngày mai người ta lấy chồng, Thành Đạt
+- [ ] Giá như anh là em, Lệ Quyên
+- [ ] Kẻ say tình, Quốc Thiên
+- [ ] Diễm xưa, Trịnh Công Sơn (nhạc sĩ)
+- [ ] Bài thánh ca buồn, Nguyễn Vũ (nhạc sĩ)
+- [ ] Người ấy, Trịnh Thăng Bình
+- [ ] Khi người lớn cô đơn, Phạm Hồng Phước
+- [ ] Mưa tháng sáu, Văn Mai Hương
+- [ ] Sài Gòn đau lòng quá, Hứa Kim Tuyền, Hoàng Duyên
+- [ ] Em không sai, chúng ta sai, ERIK
+- [ ] Một đêm say, Thịnh Suy
+- [ ] Lưu niên, Jack - J97
+- [ ] Từng ngày yêu em, buitruonglinh
+
+## Trung Quốc
+
+- [x] 晴天, 周杰伦
+- [x] 大鱼, 周深
+- [x] 告白气球, 周杰伦
+- [x] 富士山下, 陈奕迅
+- [ ] 蒲公英的约定, 周杰伦 (đã xem, chưa đủ hai nguồn)
+- [ ] 如愿, 王菲 (đã xem, chưa đủ hai nguồn)
+- [ ] 小幸運, 田馥甄 (đã xem, chưa đủ hai nguồn)
+- [ ] 光年之外, G.E.M. 邓紫棋 (đã xem, chưa đủ hai nguồn)
+- [ ] 后来, 刘若英 (đã xem, chưa đủ hai nguồn)
+- [x] 不能说的秘密, 周杰伦
+- [x] 水星记, 郭顶
+- [x] 凉凉, 张碧晨, 杨宗纬
+- [ ] 萱草花, 张小斐
+- [ ] 说好的幸福呢, 周杰伦
+- [ ] 贝加尔湖畔, 李健
+- [ ] 时间煮雨, 郁可唯
+- [ ] 演员, 薛之谦
+- [ ] 海阔天空, Beyond
+- [ ] 十年, 陈奕迅
+- [ ] 红豆, 王菲
+- [ ] 那些年, 胡夏
+- [ ] 夜空中最亮的星, 逃跑计划
+- [ ] 你，好不好？, 周興哲
+- [ ] 以後別做朋友, 周興哲
+- [ ] 暮色回响, 吉星出租
+- [ ] 孤勇者, 陈奕迅
+- [ ] 跳楼机, LBI利比
+- [ ] 太陽與地球, 盧廣仲
+- [ ] 特別的人, 方大同
+- [ ] 幸福在歌唱, A-Lin
+- [ ] 葡萄成熟时, 陈奕迅
+- [ ] 我不难过, 孙燕姿
+- [ ] 大梦归, 周深
+- [ ] 甲乙丙丁（你我怎么两清）, 李佳薇
+- [ ] 像晴天像雨天, 汪苏泷
+- [ ] 任性, 五月天
+- [ ] 至少还有你, 林忆莲
+- [ ] 成都, 赵雷
+- [ ] 平凡之路, 朴树
+- [ ] 如果可以, 韋禮安
+- [ ] 年少有为, 李荣浩
+- [ ] 修煉愛情, 林俊傑
+- [ ] 刻在我心底的名字, 盧廣仲
+
+## Hàn Quốc
+
+- [ ] 꿈꾸던 어른이 되었나요?, 머무르
+- [x] 첫눈처럼 너에게 가겠다, 에일리
+- [x] 모든 날, 모든 순간, 폴킴
+- [ ] 밤편지, 아이유 (đã xem, chưa đủ hai nguồn)
+- [x] 너의 모든 순간, 성시경
+- [ ] 생각을 멈추다 보면, 최유리
+- [x] 봄날, 방탄소년단
+- [ ] 주저하는 연인들을 위해, 잔나비 (đã xem, chưa đủ hai nguồn)
+- [ ] 사랑하게 될 거야, 한로로 (đã xem, chưa đủ hai nguồn)
+- [ ] 나는 반딧불, 황가람 (đã xem, chưa đủ hai nguồn)
+- [ ] 널, 이소라
+- [ ] 비와 당신, 이무진
+- [x] Drowning, WOODZ
+- [ ] 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지, AKMU
+- [ ] 모르시나요, 조째즈
+- [ ] 사랑하게 될 줄 알았어, 전미도
+- [ ] 걱정말아요 그대, 이적
+- [ ] 아로하, 조정석
+- [x] 한 페이지가 될 수 있게, DAY6
+- [ ] 예뻤어, DAY6
+- [ ] 소나기, 이클립스 (ECLIPSE) (đã xem, chưa đủ hai nguồn)
+- [ ] 사건의 지평선, 윤하
+- [ ] Dynamite, 방탄소년단
+- [ ] Stay With Me, 찬열, 펀치 (đã xem, chưa đủ hai nguồn)
+- [ ] 너를 만나, 폴킴
+- [ ] 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야, 장범준
+- [ ] 오늘도 빛나는 너에게, 마크툽 (MAKTUB) feat. 이라온
+- [ ] 사랑인가 봐, 멜로망스
+- [ ] 사랑은 늘 도망가, 임영웅
+- [ ] 처음부터 너와 나, 볼빨간사춘기
+- [ ] 어른, Sondia (손디아)
+- [ ] 시작, 가호 (Gaho)
+- [ ] 이 사랑, 다비치
+- [ ] Beautiful, Crush
+- [ ] 고백, 델리스파이스
+- [ ] 사랑하기 때문에, 유재하
+- [ ] 내게 사랑이 뭐냐고 물어본다면, 로이킴
+- [ ] 너에게 닿기를, 10CM
+- [ ] APT., 로제 (ROSÉ), Bruno Mars
+- [ ] 너에게 난, 나에게 넌, 자전거 탄 풍경
+- [ ] Must Have Love, SG워너비, 브라운아이드걸스
+- [ ] 응급실, 이지 (izi)
+- [ ] 신호등, 이무진
+
+## Nhật Bản
+
+- [x] ドライフラワー, 優里
+- [x] 水平線, back number
+- [ ] 点描の唄 (feat. 井上苑子), Mrs. GREEN APPLE
+- [x] ライラック, Mrs. GREEN APPLE
+- [ ] JANE DOE, 米津玄師, 宇多田ヒカル
+- [x] チェリー, スピッツ
+- [x] 紅蓮華, LiSA
+- [ ] 残酷な天使のテーゼ, 高橋洋子
+- [x] 前前前世, RADWIMPS
+- [x] なんでもないや, RADWIMPS
+- [ ] クリスマスソング, back number
+- [ ] アイドル, YOASOBI
+- [x] 夜に駆ける, YOASOBI
+- [ ] IRIS OUT, 米津玄師
+- [x] 猫, DISH//
+- [x] 炎, LiSA
+- [ ] スパークル, RADWIMPS
+- [ ] 恋, 星野源
+- [ ] 白日, King Gnu
+- [ ] 怪獣の花唄, Vaundy
+- [ ] 高嶺の花子さん, back number
+- [x] 花束, back number
+- [ ] ハッピーエンド, back number
+- [ ] Soranji, Mrs. GREEN APPLE
+- [ ] ケセラセラ, Mrs. GREEN APPLE
+- [ ] lulu., Mrs. GREEN APPLE
+- [ ] 糸, 中島みゆき
+- [ ] 小さな恋のうた, MONGOL800
+- [ ] シンデレラボーイ, Saucy Dog
+- [ ] 3月9日, レミオロメン
+- [ ] さよならエレジー, 菅田将暉
+- [ ] 君はロックを聴かない, あいみょん
+- [ ] 群青, YOASOBI
+- [ ] 宿命, Official髭男dism
+- [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS
+- [ ] 帰ろう, 藤井風
+- [ ] 正解, RADWIMPS
+- [ ] One more time, One more chance, 山崎まさよし
+- [ ] 千本桜, 黒うさP feat. 初音ミク
+- [ ] secret base 〜君がくれたもの〜, ZONE
+- [ ] 丸の内サディスティック, 椎名林檎
+- [ ] 歌うたいのバラッド, 斉藤和義
+
+## Âu Mỹ
+
+- [x] Perfect, Ed Sheeran
+- [x] All of Me, John Legend
+- [x] Someone Like You, Adele
+- [x] Hallelujah, Leonard Cohen
+- [x] Can't Help Falling in Love, Elvis Presley
+- [x] Someone You Loved, Lewis Capaldi
+- [x] Let It Be, The Beatles
+- [x] Die With A Smile, Lady Gaga, Bruno Mars
+- [ ] So Easy (To Fall in Love), Olivia Dean
+- [ ] Risk It All, Bruno Mars
+- [ ] Die on This Hill, Sienna Spiro
+- [x] When I Was Your Man, Bruno Mars
+- [ ] Piano Man, Billy Joel
+- [ ] Imagine, John Lennon
+- [x] Your Song, Elton John
+- [ ] Birds of a Feather, Billie Eilish
+- [ ] The Scientist, Coldplay
+- [x] Thinking Out Loud, Ed Sheeran
+- [x] Let Her Go, Passenger
+- [ ] A Thousand Miles, Vanessa Carlton
+- [ ] Bohemian Rhapsody, Queen
+- [ ] the cure, Olivia Rodrigo
+- [ ] stupid song, Olivia Rodrigo
+- [ ] Sign of the Times, Harry Styles
+- [ ] Beautiful Things, Benson Boone
+- [ ] drivers license, Olivia Rodrigo
+- [ ] Photograph, Ed Sheeran
+- [ ] Say You Won't Let Go, James Arthur
+- [ ] Stay With Me, Sam Smith (đã xem, chưa đủ hai nguồn)
+- [ ] Easy on Me, Adele
+- [ ] If I Ain't Got You, Alicia Keys
+- [ ] Say Something, A Great Big World, Christina Aguilera
+- [ ] Another Love, Tom Odell
+- [ ] Creep, Radiohead
+- [ ] Yellow, Coldplay
+- [ ] Viva La Vida, Coldplay
+- [ ] Love Story, Taylor Swift
+- [ ] Opalite, Taylor Swift
+- [ ] Vienna, Billy Joel
+- [ ] Don't Stop Believin', Journey
+- [ ] Wonderwall, Oasis
+- [ ] Hotel California, Eagles
+- [ ] Last Christmas, Wham!
+- [ ] All I Want for Christmas Is You, Mariah Carey
+- [ ] Snowman, Sia
+
+## Nhạc phim
+
+- [x] City of Stars, Ryan Gosling, Emma Stone
+- [x] A Thousand Years, Christina Perri
+- [x] Let It Go, Idina Menzel
+- [x] A Million Dreams, Ziv Zaifman, Hugh Jackman, Michelle Williams
+- [x] Shallow, Lady Gaga, Bradley Cooper
+- [x] How Far I'll Go, Auliʻi Cravalho
+- [ ] Part of Your World, Jodi Benson
+- [x] Never Enough, Loren Allred
+- [x] Over the Rainbow, Judy Garland
+- [x] Can You Feel the Love Tonight, Elton John
+- [ ] I See the Light, Mandy Moore, Zachary Levi
+- [x] What Was I Made For?, Billie Eilish
+- [x] Always Remember Us This Way, Lady Gaga
+- [ ] 美丽的神话, 成龙, 金喜善
+- [ ] Beauty and the Beast, Céline Dion, Peabo Bryson
+- [ ] A Whole New World, Peabo Bryson, Regina Belle (đã xem, chưa đủ hai nguồn)
+- [ ] Another Day of Sun, La La Land Cast
+- [ ] Someone in the Crowd, Emma Stone, Callie Hernandez, Sonoya Mizuno, Jessica Rothe
+- [ ] I Will Always Love You, Whitney Houston
+- [ ] You've Got a Friend in Me, Randy Newman
+- [ ] Iris, Goo Goo Dolls
+- [ ] She Used to Be Mine, Sara Bareilles
+- [ ] Once Upon a December, Liz Callaway
+- [ ] Remember Me, Miguel, Natalia Lafourcade
+- [ ] For Good, Cynthia Erivo, Ariana Grande
+- [ ] Unchained Melody, The Righteous Brothers
+- [ ] (Everything I Do) I Do It for You, Bryan Adams
+- [ ] I Don't Want to Miss a Thing, Aerosmith
+- [ ] Do You Want to Build a Snowman?, Kristen Bell, Agatha Lee Monn, Katie Lopez
+- [ ] Colors of the Wind, Judy Kuhn
+- [ ] Reflection, Lea Salonga
+- [ ] Go the Distance, Michael Bolton
+- [ ] Moon River, Audrey Hepburn
+- [ ] Steal The Show, Lauv
+- [ ] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried
+- [ ] The Climb, Miley Cyrus
+- [ ] You'll Be in My Heart, Phil Collins
+- [ ] Stand by Me, Ben E. King
+- [ ] いつも何度でも, 木村弓
+- [ ] 君をのせて, 井上あずみ
+- [ ] Hopelessly Devoted to You, Olivia Newton-John
+- [ ] Edelweiss, Christopher Plummer, Julie Andrews
+- [ ] Rainbow Connection, Kermit the Frog (Jim Henson)

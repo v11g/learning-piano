@@ -139,6 +139,15 @@ Cú pháp là phần nhỏ của LilyPond `\relative`, mô tả ở đầu `js/p
 
 Sau khi thêm hoặc sửa bài, tạo lại tệp PDF để in bằng `python3 tools/make-sheets.py` (cần `pip install lilypond pymupdf fonttools brotli`).
 
+## Kho bản nhạc
+
+`#/ban-nhac` mở mọi bài, không khóa theo cấp, và chỉ được nạp khi vào trang. Bộ lọc nằm trong địa chỉ, ví dụ `#/ban-nhac?nuoc=viet&loai=nhac-moi`. Mỗi bài có trang riêng: `#/ban-nhac/lemon/3g` là bài Lemon, mức 3, giọng gốc; thêm `d` là đủ cả bài. Tập một bài trong kho không làm qua cấp nào.
+
+- `js/library/songs-*.js`: nhạc mới, chỉ có **vòng hợp âm từng đoạn**. `accompany.js` dựng phần đệm hai tay ba mức từ ba mẫu chung. Không chép giai điệu, lời, câu dạo hay bè trầm của bài hát còn bản quyền. Nguồn: [docs/nguon-hop-am.md](docs/nguon-hop-am.md).
+- `js/library/tunes.js`: giai điệu thuộc phạm vi công cộng. `tune.js` soạn hai tay ba mức. Nguồn và lý do được dùng: [docs/nguon-giai-dieu.md](docs/nguon-giai-dieu.md).
+- `js/library/catalog.js`: gộp danh mục, tìm và lọc.
+- Bài sắp thêm và tình trạng: [docs/danh-sach-cho.md](docs/danh-sach-cho.md).
+
 ## Kiểm thử
 
 ```
