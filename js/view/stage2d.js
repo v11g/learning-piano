@@ -101,6 +101,13 @@ export class Stage2D {
           g.arc(key.x * unit, h - 9, 4, 0, Math.PI * 2);
           g.fill();
         }
+        // Số ngón ngay trên phím cần bấm, vì khối nốt ngắn không đủ chỗ ghi số
+        const finger = hand && !flash ? this.#fingerAt(key.midi, tick) : null;
+        if (finger) {
+          g.fillStyle = "#fff";
+          g.font = `800 ${Math.min(24, width * 0.62)}px "Be Vietnam Pro", sans-serif`;
+          g.fillText(finger, key.x * unit, line + keyHeight * (black ? 0.48 : 0.78));
+        }
         if (flash?.text) {
           g.fillStyle = "#ff8fa8";
           g.font = '800 22px "Be Vietnam Pro", sans-serif';
@@ -108,6 +115,15 @@ export class Stage2D {
         }
       }
     }
+  }
+
+  /** Số ngón của nốt gần thời điểm này nhất trên phím đó. */
+  #fingerAt(midi, tick) {
+    let best = null;
+    for (const item of this.notes) {
+      if (item.note.midi === midi && (!best || Math.abs(item.start - tick) < Math.abs(best.start - tick))) best = item;
+    }
+    return best?.note.finger ?? null;
   }
 
   #pick(event) {
