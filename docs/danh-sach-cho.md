@@ -83,7 +83,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 葡萄成熟时, 陈奕迅
 - [x] 我不难过, 孙燕姿
 - [x] 大梦归, 周深
-- [ ] 甲乙丙丁（你我怎么两清）, 李佳薇
+- [x] 甲乙丙丁（你我怎么两清）, 李佳薇
 - [x] 像晴天像雨天, 汪苏泷
 - [ ] 任性, 五月天 (đã xem, chưa đủ hai nguồn)
 - [x] 至少还有你, 林忆莲
@@ -144,7 +144,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 
 - [x] ドライフラワー, 優里
 - [x] 水平線, back number
-- [ ] 点描の唄 (feat. 井上苑子), Mrs. GREEN APPLE
+- [x] 点描の唄 (feat. 井上苑子), Mrs. GREEN APPLE
 - [x] ライラック, Mrs. GREEN APPLE
 - [x] JANE DOE, 米津玄師, 宇多田ヒカル
 - [x] チェリー, スピッツ
@@ -158,7 +158,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] IRIS OUT, 米津玄師
 - [x] 猫, DISH//
 - [x] 炎, LiSA
-- [ ] スパークル, RADWIMPS
+- [x] スパークル, RADWIMPS
 - [x] 恋, 星野源
 - [x] 白日, King Gnu
 - [x] 怪獣の花唄, Vaundy
@@ -176,13 +176,13 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 君はロックを聴かない, あいみょん
 - [x] 群青, YOASOBI
 - [ ] 宿命, Official髭男dism (đã xem, chưa đủ hai nguồn)
-- [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS
+- [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS (đã xem, chưa đủ hai nguồn)
 - [x] 帰ろう, 藤井風
 - [x] 正解, RADWIMPS
 - [x] One more time, One more chance, 山崎まさよし
 - [x] 千本桜, 黒うさP feat. 初音ミク
 - [x] secret base 〜君がくれたもの〜, ZONE
-- [ ] 丸の内サディスティック, 椎名林檎
+- [x] 丸の内サディスティック, 椎名林檎
 - [x] 歌うたいのバラッド, 斉藤和義
 
 ## Âu Mỹ
@@ -258,7 +258,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Iris, Goo Goo Dolls
 - [x] She Used to Be Mine, Sara Bareilles
 - [x] Once Upon a December, Liz Callaway
-- [ ] Remember Me, Miguel, Natalia Lafourcade
+- [x] Remember Me, Miguel, Natalia Lafourcade
 - [ ] For Good, Cynthia Erivo, Ariana Grande (đã xem, chưa đủ hai nguồn)
 - [x] Unchained Melody, The Righteous Brothers
 - [x] (Everything I Do) I Do It for You, Bryan Adams
