@@ -11,7 +11,7 @@ export function branchCards(onpick, level = "so-cap") {
     const done = lessons.filter((l) => lessonProgress(l).complete).length;
     const chosen = chosenBranch()?.id === branch.id;
     return h(`section.branch${chosen ? ".chosen" : ""}`,
-      h("h3", branch.title), h("p", branch.about),
+      h("h3", branch.title), h("p", LEVELS.find((l) => l.id === level).branches?.[branch.id] ?? branch.about),
       h("p.branch-count", `${lessons.length} bài${done ? `, đã xong ${done}` : ""}`),
       h(`button${chosen ? "" : ".primary"}`, { type: "button", "aria-pressed": String(chosen), onclick: () => {
         settings.branch = branch.id;

@@ -69,6 +69,7 @@ export class Notation {
     let x = LEFT;
     this.bars = [];
     this.shared = [];
+    const numbers = []; // chỗ đặt số của chùm
     for (const measure of score.measures) {
       const parts = shown.map((hand) => this.#measure(score, hand, measure));
       const first = measure.index === 0;
@@ -101,7 +102,10 @@ export class Notation {
       parts.forEach((part, i) => {
         joined[i].forEach((voice) => voice.draw(context, staves[i]));
         part.beams.forEach((beam) => beam.setContext(context).draw());
-        part.tuplets.forEach((tuplet) => tuplet.setContext(context).draw());
+        part.tuplets.forEach((tuplet) => {
+          tuplet.setContext(context).draw();
+          numbers.push(tuplet.getYPosition());
+        });
         part.map.forEach((note, id) => placed.set(id, note));
       });
       const end = x + head + width + 12;
@@ -115,7 +119,7 @@ export class Notation {
 
     this.#ties(score, shown, placed, context);
     this.#anchors(score, shown, placed);
-    this.edges = { top: Infinity, bottom: 0 };
+    this.edges = { top: Math.min(...numbers) - 10, bottom: Math.max(0, ...numbers) + 10 }; // số của chùm ba, chùm hai
     this.#labels(score, shown, placed, view);
     const short = (score.chords ? 32 : 12) - this.edges.top;
     if (short > 0 && !lift) return this.render(score, view, short); // số ngón vượt mép trên: hạ cả khuông xuống
