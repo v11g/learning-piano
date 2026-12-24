@@ -181,3 +181,15 @@ test("mỗi bài có trang trong tệp PDF, trang đầu và bài học dẫn t�
   await go("#/bai/elise");
   assert.equal(app.querySelector(".sheet-link").getAttribute("href"), `${SHEETS}#page=${SHEET_PAGES.elise}`);
 });
+
+test("khuông nhạc được phóng đúng tỉ lệ, con trỏ nằm trên nốt đầu", async () => {
+  await go("#/bai/nam-not-khoa-sol/nam-not-phai/R");
+  const svg = app.querySelector(".notation-strip svg");
+  const natural = Number(svg.getAttribute("viewBox").split(/[ ,]+/)[2]);
+  const scale = parseFloat(svg.style.width) / natural;
+  const finger = Number(app.querySelector(".finger").getAttribute("x"));
+  const shift = Number(app.querySelector(".notation-strip").style.transform.match(/-?[\d.]+(?=px)/)[0]);
+  const cursor = Number(app.querySelector(".notation-cursor").style.transform.match(/-?[\d.]+(?=px)/)[0]);
+  assert.ok(scale > 1);
+  assert.ok(Math.abs(finger * scale + shift - cursor) < 6);
+});

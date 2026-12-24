@@ -316,8 +316,9 @@ export class Notation {
     if (!this.svg) return;
     const height = this.host.clientHeight || this.naturalHeight;
     this.scale = Math.min(1.9, Math.max(0.55, height / this.naturalHeight));
-    this.svg.setAttribute("width", this.width * this.scale);
-    this.svg.setAttribute("height", this.naturalHeight * this.scale);
+    // VexFlow ghi cỡ gốc vào style, và style thắng thuộc tính, nên phải đặt lại ở style.
+    this.svg.style.width = `${this.width * this.scale}px`;
+    this.svg.style.height = `${this.naturalHeight * this.scale}px`;
     this.scroller.style.top = `${Math.max(0, (height - this.naturalHeight * this.scale) / 2)}px`;
     this.follow(this.tick ?? 0);
   }

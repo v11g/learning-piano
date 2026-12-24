@@ -19,7 +19,8 @@ function route() {
   else if (page === "doc-not" && DRILLS.some((d) => d.id === id)) dispose = drill(DRILLS.find((d) => d.id === id));
   else if (page === "nghe") dispose = listenView(root);
   else dispose = homeView(root);
-  document.title = `${root.querySelector("h1")?.textContent ?? "Tập piano"}${page ? " | Tập piano" : ""}`;
+  const heading = root.querySelector("h1")?.textContent ?? "Tập piano";
+  document.title = heading === "Tập piano" ? heading : `${heading} | Tập piano`;
   window.scrollTo(0, 0);
 }
 
