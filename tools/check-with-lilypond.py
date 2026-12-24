@@ -11,7 +11,7 @@ pieces = json.loads(
         ["node", "--input-type=module", "-e", JS], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
 )
-KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor"}
+KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor", "Gm": r"g \minor"}
 bad = 0
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)

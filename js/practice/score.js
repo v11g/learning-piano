@@ -140,7 +140,7 @@ export function parseVoice(text, { octave, prefix, absolute = false }) {
   return { events, bars, length: time };
 }
 
-const KEYS = { C: 0, G: 1, D: 2, A: 3, E: 4, F: -1, Bb: -2, Eb: -3, Am: 0, Em: 1, Dm: -1 };
+const KEYS = { C: 0, G: 1, D: 2, A: 3, E: 4, F: -1, Bb: -2, Eb: -3, Am: 0, Em: 1, Dm: -1, Gm: -2 };
 
 /**
  * @param {object} piece mục trong js/course/pieces.js

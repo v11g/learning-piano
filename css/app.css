@@ -68,7 +68,6 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .home-listen { background: var(--paper); border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
 .home-body { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 36px; margin-top: 32px; }
 .octave { margin-bottom: 26px; }
-.octave h2 { margin-bottom: 10px; }
 .keys { background: var(--ebony); border-radius: 12px; padding: 5px 5px 5px 0; }
 .keys li { position: relative; }
 .keys li + li { margin-top: 3px; }
@@ -82,12 +81,32 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .keys .complete .key-state { color: #0f7a4a; }
 .keys .current a { background: #3b82f6; color: #fff; }
 .keys .current .key-number, .keys .current .key-state { color: #fff; }
+.path > h2 { margin-bottom: 14px; font-size: 24px; }
+.octave h3 { margin-bottom: 8px; }
+.path .branch-title { margin-top: 34px; }
+.octave + h2 { margin-top: 34px; }
+.keys .known a { background: #dfe1e6; }
+.find-start { display: inline-block; margin-top: 14px; color: #cfe0ff; font-size: 15px; }
+.fork { margin: 34px 0; }
+.fork > p { margin: 4px 0 14px; color: var(--muted); max-width: 60ch; }
+.path .fork h2 { font-size: 24px; }
+.branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.branch { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.branch.chosen { box-shadow: inset 0 0 0 2px var(--right); }
+.branch p { color: var(--muted); font-size: 15px; }
+.branch .branch-count { margin-top: auto; }
+.branch h3 { font-size: 20px; font-weight: 800; }
 .home-side section { margin-bottom: 30px; }
 .home-side p { margin: 4px 0 12px; color: var(--muted); font-size: 15px; }
 .drills li + li { margin-top: 6px; }
 .drills a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 10px; min-height: 48px; padding: 8px 14px; border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .drills a:hover { box-shadow: inset 0 0 0 1px var(--muted); }
 .drills small { font-weight: 400; font-size: 14px; color: var(--muted); }
+
+.steps { list-style: decimal; padding-left: 22px; margin-top: 10px; font-size: 15px; }
+.app-section .row:empty { display: none; }
+.home-side .app-version { margin: 10px 0 0; font-size: 14px; }
+.update-bar { position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(12, 13, 18, 0.28); font-weight: 600; }
 
 /* ---------- Bài học ---------- */
 .lesson-top { display: flex; gap: 8px; margin-left: -10px; }
@@ -129,6 +148,34 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .piece-hands small { font-weight: 400; color: var(--muted); }
 .piece-hands .done { border-color: var(--good); color: var(--good); }
 .lesson-next { margin-top: 28px; font-weight: 600; }
+
+.also { margin-top: 28px; }
+.also li { margin-top: 6px; }
+.degrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; margin-top: 12px; }
+.degree { flex-direction: column; gap: 0; padding: 8px; }
+.degree small { font-weight: 400; color: var(--muted); }
+.degree b { font-size: 24px; font-weight: 800; }
+
+/* ---------- Kiểm tra đầu vào, luyện nghe ---------- */
+.check, .check-manual { background: var(--paper); border-radius: 16px; padding: 24px; }
+.check > * + *, .check-manual > * + * { margin-top: 12px; }
+.check-step { color: var(--muted); font-size: 15px; }
+.check { position: relative; }
+.check .coach { padding-inline: 0; text-align: left; min-height: 48px; }
+.check-notation { position: relative; height: 210px; overflow: hidden; color: var(--ink); }
+.check-count { position: absolute; right: 28px; top: 12px; font-size: 64px; line-height: 1; font-weight: 800; color: var(--right); }
+.check .branch { background: var(--ground); }
+.flat-keyboard [data-state="hit"] rect { fill: #12a566; }
+.flat-keyboard [data-state="wrong"] rect { fill: #d8325c; }
+select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
+.answer { min-height: 60px; font-size: 20px; font-weight: 800; }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.slots li { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 12px 6px; border: 1px solid var(--line); border-radius: 10px; }
+.slots b { font-size: 24px; font-weight: 800; }
+.slots .right { border-color: var(--good); color: var(--good); }
+.slots .wrong b { color: var(--bad); text-decoration: line-through; font-size: 18px; }
+.slots small { font-size: 24px; font-weight: 800; }
 
 /* ---------- Thử tiếng đàn ---------- */
 .listen > * + * { margin-top: 24px; }

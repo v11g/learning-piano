@@ -1,6 +1,6 @@
 /** Tiến độ và tùy chọn, chỉ nằm trong trình duyệt này (localStorage). */
 const KEY = "tap-piano/v1";
-const EMPTY = { version: 1, pieces: {}, drills: {}, settings: {}, days: {} };
+const EMPTY = { version: 1, pieces: {}, drills: {}, ears: {}, settings: {}, days: {} };
 
 let state = load();
 
@@ -66,6 +66,17 @@ export function recordDrill(id, { seconds, correct, total }) {
   save();
 }
 export const drillRecord = (id) => state.drills[id] ?? null;
+
+/** Luyện nghe hợp âm: giữ tỉ lệ đúng cao nhất. */
+export function recordEar(id, share) {
+  const entry = (state.ears[id] ??= { runs: 0, best: 0 });
+  entry.runs++;
+  entry.best = Math.max(entry.best, share);
+  state.days[today()] = (state.days[today()] ?? 0) + 1;
+  save();
+}
+export const earRecord = (id) => state.ears[id] ?? null;
+export const earDone = (id) => (state.ears[id]?.best ?? 0) >= 0.8;
 
 export const exportProgress = () => JSON.stringify(state, null, 1);
 export function importProgress(text) {

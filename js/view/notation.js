@@ -20,6 +20,9 @@ function signature(fifths) {
   return alters;
 }
 
+/** Khóa ở đầu khuông: tay trái có bài mở đầu bằng khóa Sol. */
+const openingClef = (score, hand) => score.hands[hand].events[0].clef ?? (hand === "R" ? "treble" : "bass");
+
 export class Notation {
   /**
    * @param {HTMLElement} host
@@ -47,7 +50,7 @@ export class Notation {
     this.scroller.replaceChildren();
     const both = Boolean(score.hands.R && score.hands.L);
     const shown = both ? ["R", "L"] : [score.hands.R ? "R" : "L"];
-    this.topY = score.chords ? 62 : 46;
+    this.topY = (score.chords ? 62 : 46) + this.#ledgerRoom(score, shown[0]);
     const gap = view.names && both ? 136 : 112;
     const bottom = this.topY + (both ? gap : 0) + 100;
     this.naturalHeight = bottom + 8;
@@ -57,7 +60,7 @@ export class Notation {
     const context = renderer.getContext();
     this.keySignature = signature(score.fifths);
     const placed = new Map(); // id sự kiện → StaveNote
-    const spec = { C: "C", G: "G", D: "D", A: "A", E: "E", F: "F", Bb: "Bb", Eb: "Eb", Am: "Am", Em: "Em", Dm: "Dm" }[score.key];
+    const spec = { C: "C", G: "G", D: "D", A: "A", E: "E", F: "F", Bb: "Bb", Eb: "Eb", Am: "Am", Em: "Em", Dm: "Dm", Gm: "Gm" }[score.key];
 
     let x = LEFT;
     this.bars = [];
@@ -66,7 +69,7 @@ export class Notation {
       const first = measure.index === 0;
       const staves = shown.map((hand) => {
         const stave = new Stave(x, this.staffY[hand], 100);
-        if (first) stave.addClef(hand === "R" ? "treble" : "bass").addKeySignature(spec).addTimeSignature(`${score.beats}/${score.unit}`);
+        if (first) stave.addClef(openingClef(score, hand)).addKeySignature(spec).addTimeSignature(`${score.beats}/${score.unit}`);
         return stave;
       });
       const head = Math.max(...staves.map((s) => s.getNoteStartX() - x));
@@ -114,9 +117,16 @@ export class Notation {
     this.layout();
   }
 
+  /** Chỗ trống thêm phía trên khi bài có nốt cao nhiều dòng kẻ phụ. */
+  #ledgerRoom(score, hand) {
+    const top = openingClef(score, hand) === "treble" ? 38 : 26; // Fa trên cùng của khóa Sol, La trên cùng của khóa Fa
+    const highest = Math.max(...score.hands[hand].events.flatMap((e) => e.pitches.map((p) => p.octave * 7 + p.step)));
+    return Math.max(0, (highest - top - 4) * 5);
+  }
+
   #measure(score, hand, measure) {
     const { StaveNote, ClefNote, Beam, Tuplet, Accidental, Dot, Articulation, Fraction } = Vex.Flow;
-    const home = hand === "R" ? "treble" : "bass";
+    const home = openingClef(score, hand);
     const events = score.hands[hand].events.filter((e) => e.start >= measure.start && e.start < measure.end);
     const map = new Map();
     const running = new Map(); // "bậc/quãng tám" → dấu hóa đang có hiệu lực trong ô

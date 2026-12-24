@@ -1,15 +1,18 @@
-import { STAGES, lessonAfter } from "../course/course.js";
+import { EARS, STAGES, lessonById } from "../course/course.js";
+import { branchById, nextStep } from "../course/path.js";
 import { pieceById } from "../course/pieces.js";
 import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
-import { pieceDone, pieceRecord } from "../store.js";
+import { earDone, earRecord, pieceDone, pieceRecord } from "../store.js";
 import { h, icon } from "./dom.js";
-import { demoVisual, rhythmVisual } from "./visuals.js";
+import { demoVisual, keysVisual, rhythmVisual } from "./visuals.js";
 
+const VISUALS = { demo: demoVisual, rhythm: rhythmVisual, keys: keysVisual };
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
 export function lessonView(root, lesson) {
-  const visuals = lesson.look.map((v) => (v.type === "demo" ? demoVisual(v) : rhythmVisual(v)));
-  const next = lessonAfter(lesson.id);
+  const visuals = lesson.look.map((v) => VISUALS[v.type](v));
+  const next = nextStep(lesson);
+  const branch = branchById(lesson.branch);
   const items = lesson.play.map(([id, hands]) => {
     const piece = pieceById(id);
     const best = pieceRecord(id)?.best ?? {};
@@ -23,11 +26,23 @@ export function lessonView(root, lesson) {
           done ? icon("check") : null, h("span", HANDS[k]), top > 0 ? h("small", `${Math.round(top * 100)}%`) : null);
       })));
   });
+  const ears = lesson.ears.map((id) => {
+    const best = earRecord(id)?.best;
+    return h("li",
+      h("div.piece-name", h("h3", `Luyện nghe: ${EARS.find((e) => e.id === id).title}`), h("p", "Trang chơi, bạn đoán")),
+      h("div.piece-hands", h(`a.button${earDone(id) ? ".done" : ""}`, { href: `#/nghe-hop-am/${id}` },
+        icon(earDone(id) ? "check" : "ear"), h("span", "Vào nghe"), best ? h("small", `${Math.round(best * 100)}%`) : null)));
+  });
+  const also = lesson.also.map(([id, why]) => {
+    const other = lessonById(id);
+    return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), ` (nhánh ${branchById(other.branch).title}). ${why}`);
+  });
   root.replaceChildren(h("main.lesson",
     h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về lộ trình" }, icon("back")),
-      h("div", h("p", `Bài ${lesson.number}, ${STAGES[lesson.stage].title.toLowerCase()}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
+      h("div", h("p", `Bài ${lesson.number}, ${branch ? `nhánh ${branch.title}` : STAGES[lesson.stage].title.toLowerCase()}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
     visuals.length ? h("div.visuals", visuals) : null,
-    h("section.pieces", h("h2", "Tập"), h("ol", items)),
-    next && h("footer.lesson-next", h("a", { href: `#/bai/${next.id}` }, `Bài sau: ${next.title}`))));
+    h("section.pieces", h("h2", "Tập"), h("ol", items, ears)),
+    also.length ? h("section.also", h("h2", "Nên xem thêm"), h("ul", also)) : null,
+    h("footer.lesson-next", h("a", { href: next.href }, next.label))));
   return () => visuals.forEach((v) => v.dispose());
 }

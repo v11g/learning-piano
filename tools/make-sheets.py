@@ -17,15 +17,17 @@ from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PDF = ROOT / "sheets/ban-nhac-tap-piano.pdf"
 JS = """
-import { STAGES, lessonById } from './js/course/course.js';
+import { BRANCHES, STAGES, lessonById } from './js/course/course.js';
 import { pieceById } from './js/course/pieces.js';
 import { buildScore } from './js/practice/score.js';
-console.log(JSON.stringify(STAGES.map((s) => ({ title: s.title, lessons: s.lessons.map((l) => ({
+const order = [undefined, ...BRANCHES.map((b) => b.id)];
+const title = (s) => (s.branch ? `${BRANCHES.find((b) => b.id === s.branch).title}: ${s.title[0].toLowerCase()}${s.title.slice(1)}` : s.title);
+console.log(JSON.stringify(order.flatMap((b) => STAGES.filter((s) => s.branch === b)).map((s) => ({ title: title(s), lessons: s.lessons.map((l) => ({
   id: l.id, number: lessonById(l.id).number, title: l.title,
   pieces: l.play.map(([id]) => { const p = pieceById(id); const sc = buildScore(p);
     return { ...p, compound: sc.compound, bars: sc.measures.length, half: sc.unit === 2 }; }) })) }))));
 """
-KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor"}
+KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor", "Gm": r"g \minor"}
 
 # Không bài nào dài quá một trang, nên không ngắt trang giữa bài
 KEEP = r"\layout { \context { \Score \override NonMusicalPaperColumn.page-break-permission = ##f } }"
@@ -104,7 +106,9 @@ def contents(stages):
                     rows.append(r"""\fontsize #-2.5 \fill-with-pattern #1 #RIGHT . %s \page-ref #'%s "00" "?" """ % (text, piece["id"]))
         return r"\override #'(line-width . 45) \override #'(baseline-skip . 2.6) \column { %s }" % "\n".join(rows)
 
-    return r"\markup \fill-line { %s %s }" % (column(stages[:3]), column(stages[3:])) + "\n\\pageBreak"
+    size = [1.5 + sum(len(lesson["pieces"]) for lesson in stage["lessons"]) for stage in stages]
+    cut = min(range(1, len(stages)), key=lambda i: abs(sum(size[:i]) - sum(size[i:])))
+    return r"\markup \fill-line { %s %s }" % (column(stages[:cut]), column(stages[cut:])) + "\n\\pageBreak"
 
 
 def build(stages):
@@ -140,7 +144,7 @@ def build(stages):
   \context { \Voice \override TupletBracket.bracket-visibility = ##f }
 }
 \header { tagline = ##f }
-\markup \column { \vspace #1 \bold \fontsize #8 "Tập piano" \vspace #0.2 \fontsize #1 "Bản nhạc của mọi bài trong ứng dụng, đúng thứ tự, đúng số ngón." \vspace #0.4
+\markup \column { \vspace #1 \bold \fontsize #8 "Tập piano" \vspace #0.2 \fontsize #1 "Bản nhạc của mọi bài trong ứng dụng: phần nền tảng, nhánh Đệm hát, nhánh Cổ điển." \vspace #0.4
   \fontsize #-1 "Số nhỏ cạnh nốt là số ngón. Tốc độ ghi ở đầu bài là tốc độ gốc, tập chậm hơn là bình thường." \vspace #0.6 }
 """]
     out.append(contents(stages))

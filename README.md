@@ -2,6 +2,10 @@
 
 Trang tĩnh để tập piano: bấm trên đàn thật, trang nghe qua micro (hoặc nhận MIDI) rồi báo đúng sai từng nốt. Không có máy chủ, không tài khoản. Âm thanh được xử lý trong trình duyệt, không ghi lại và không gửi đi đâu.
 
+Dùng ngay: https://v11g.github.io/learning-piano/
+
+45 bài học, 83 mục tập. 16 bài đầu là nền tảng chung, sau đó chia hai nhánh: **Đệm hát** (bài 17–23, 34–38) và **Cổ điển** (bài 24–33, 39–45). Trang **Chọn bài bắt đầu** (`#/chon-bai`) cho chơi vài câu ngắn rồi đề nghị bài hợp trình độ. Số bài tính theo thứ tự trong `course.js` nên bài mới luôn thêm vào cuối, để số bài đã in ra giấy không đổi.
+
 ## Chạy trên máy
 
 ```
@@ -20,6 +24,21 @@ Lần đầu trên một máy hoặc trình duyệt mới, mở `http://localhos
 
 Mọi đường dẫn đều tương đối nên chạy được ở thư mục con. Trang có HTTPS nên micro dùng được. Tệp `.nojekyll` có sẵn để Pages phục vụ nguyên trạng. Máy chủ tĩnh nào khác cũng được, miễn có HTTPS.
 
+## Cài như ứng dụng, chạy không cần mạng
+
+`manifest.webmanifest` và `sw.js` biến trang thành ứng dụng cài được. Lần mở đầu tiên, `sw.js` tải toàn bộ tệp (khoảng 3 MB, có tiếng đàn, bộ nghe nốt, phông và PDF) vào máy; từ đó trang mở được khi mất mạng.
+
+- Chrome, Edge: nút **Cài ứng dụng** ở mục Ứng dụng trên trang đầu.
+- iPhone, iPad: mở bằng Safari, bấm Chia sẻ, chọn **Thêm vào MH chính**. Bản cài giữ tiến độ riêng với Safari, nên tải tiến độ về trước rồi mở lại trong ứng dụng.
+
+**Trước mỗi lần đẩy bản mới**, chạy:
+
+```
+node tools/make-offline.mjs
+```
+
+Lệnh này ghi lại danh sách tệp và mã băm trong `sw.js`. Người dùng cũ sẽ thấy thanh **Có bản mới** khi ở trang đầu hoặc trang bài học, không bao giờ bị tải lại giữa lúc đang tập. Quên chạy thì `npm test` báo lỗi. Máy chủ còn giữ tệp cũ thì lần cài đó bị bỏ và thử lại sau, nên không trộn hai bản. Khi chạy ở `localhost`, chế độ này tắt; thêm `?sw` vào địa chỉ để thử.
+
 ## Cấu trúc
 
 Không có bước build. Trình duyệt nạp thẳng các module trong `js/`.
@@ -29,7 +48,10 @@ index.html              trang chính
 selftest.html           tự kiểm tra trình duyệt và bộ nghe
 js/main.js              điều hướng theo phần sau dấu #
 js/course/course.js     lộ trình, lời dẫn, hình minh họa, bài luyện đọc nốt
-js/course/pieces.js     nốt nhạc của 64 mục tập
+js/course/pieces.js     nốt nhạc của 83 mục tập
+js/course/placement.js  các phần của bài kiểm tra đầu vào và cách chấm
+js/course/path.js       bài bắt đầu, nhánh đã chọn, bài nên học tiếp
+js/offline.js, sw.js    giữ tệp trong máy, báo bản mới, cài như ứng dụng
 js/audio/               micro, bộ nhận nốt, tiếng đàn mẫu
 js/input/hub.js         gom micro, MIDI, chuột, bàn phím thành một loại sự kiện
 sheets/                 mọi bản nhạc trong một tệp PDF để in
@@ -71,13 +93,13 @@ npm install
 npm test
 ```
 
-Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình duyệt giả lập. Đối chiếu nốt với LilyPond: `pip install lilypond mido`, rồi `python3 tools/check-with-lilypond.py`.
+Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình duyệt giả lập. `tests/offline.test.mjs` thử `sw.js` với mạng bị ngắt và với hai bản nối nhau; `tests/old-progress.test.mjs` mở tiến độ lưu từ bản đầu. Đối chiếu nốt với LilyPond: `pip install lilypond mido`, rồi `python3 tools/check-with-lilypond.py`.
 
 Đo bộ nghe: xem các tệp trong `tests/listening/` (`make-performances.mjs` → `render.py` → `measure.mjs`). Huấn luyện lại: `tools/training/`, chạy theo thứ tự `decode.py`, `synth.py`, `train.py`, `export.py`.
 
 ## Độ chính xác đã đo
 
-Đo trên âm thanh giả lập: 1.364 lần gõ lấy từ chính các bài trong khóa, dựng bằng một bộ tiếng piano không dùng lúc huấn luyện, có vang phòng, tạp âm, lệch dây và chỗ đánh nhầm cố ý. **Chưa đo với đàn thật trong phòng thật.** Trang đã được mở thử trong Chromium trên GitHub Pages, bản 2D; bản 3D mới được dựng thử ngoài trình duyệt.
+Đo trên âm thanh giả lập: 1.364 lần gõ lấy từ 64 mục tập đầu tiên, dựng bằng một bộ tiếng piano không dùng lúc huấn luyện, có vang phòng, tạp âm, lệch dây và chỗ đánh nhầm cố ý. **Chưa đo với đàn thật trong phòng thật.** Trang đã được mở thử trong Chromium trên GitHub Pages, bản 2D; bản 3D mới được dựng thử ngoài trình duyệt.
 
 | Điều kiện | Nốt đơn | Đủ mọi nốt của hợp âm hoặc hai tay | Đánh đúng mà bị báo sai | Bắt được nốt đánh nhầm |
 | --- | --- | --- | --- | --- |
@@ -88,14 +110,17 @@ Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình 
 
 Trong bốn điều kiện, không có nốt đánh nhầm nào được tính là nốt đúng. Kết quả hiện ra khoảng 0,15 đến 0,17 giây sau khi gõ.
 
+19 mục tập thêm sau được đo riêng (504 lần gõ, cùng bốn điều kiện): nốt đơn 91,3 đến 100%, đủ nốt của hợp âm hoặc hai tay 95,0 đến 97,5%, đánh đúng mà bị báo sai 0,6 đến 1,7%.
+
+Khi hai tay chạy song song cách nhau đúng quãng tám, thỉnh thoảng trang không tách được hai nốt và chờ bạn bấm lại.
+
 Chỗ yếu đã biết: khi bản nhạc yêu cầu hai nốt cách nhau một quãng tám mà bạn chỉ bấm một, trang vẫn cho qua khoảng 9 đến 16% số lần, vì hai nốt đó trùng bồi âm. MIDI không có điểm yếu này.
 
 ## Giới hạn
 
-- GitHub Pages cho trình duyệt giữ tệp cũ khoảng 10 phút, nên sau khi đẩy bản mới có thể phải chờ rồi tải lại trang.
-- Trang chấm cao độ và thời điểm gõ. Nó không chấm độ dài giữ phím, độ mạnh nhẹ, legato hay pedal.
+- Trang chấm cao độ và thời điểm gõ, cả trong bài kiểm tra đầu vào. Nó không chấm độ dài giữ phím, độ mạnh nhẹ, legato hay pedal.
 - Số ngón in trên khuông là do người soạn ghi. Số ngón còn lại trên phím 3D do máy suy ra, nên có chỗ chưa phải cách tốt nhất.
-- Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in.
+- Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in. Schumann, Menuet Sol thứ, Musette và Arabesque đã đối chiếu với bản khắc của Mutopia; dấu láy và phần chơi lặp lại được lược bớt.
 - Safari không có Web MIDI. Micro tai nghe Bluetooth cắt mất nhiều dải âm, nên dùng micro của máy hoặc micro cắm dây.
 
 Giấy phép của thư viện, phông và tiếng đàn: xem `LICENSES.md`.

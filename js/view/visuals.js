@@ -3,7 +3,7 @@ import { audio, now } from "../audio/engine.js";
 import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js";
 import { hub } from "../input/hub.js";
 import { buildScore, midiName } from "../practice/score.js";
-import { h, icon } from "./dom.js";
+import { choice, h, icon } from "./dom.js";
 import { isBlack, keyboardLayout, rangeFor } from "./keyboard-layout.js";
 import { Notation } from "./notation.js";
 
@@ -178,6 +178,93 @@ export function rhythmVisual({ caption, beats, rows }) {
     stopCurrent = null;
   }
   root.dispose = () => stopCurrent === stop && stop();
+  return root;
+}
+const TONICS = [["C", 0], ["D", 2], ["E", 4], ["F", 5], ["G", 7], ["A", 9], ["Bb", 10]];
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+const DEGREES = { I: 0, ii: 1, iii: 2, IV: 3, V: 4, vi: 5 };
+
+/** Tên hợp âm ở một bậc của gam trưởng, viết đúng bậc chữ cái: IV của F là Bb chứ không phải A#. */
+export function chordAt([name, pitch], degree) {
+  const at = DEGREES[degree];
+  const letter = "CDEFGAB"[("CDEFGAB".indexOf(name[0]) + at) % 7];
+  const target = pitch + MAJOR[at];
+  const alter = ((target - MAJOR["CDEFGAB".indexOf(letter)] + 18) % 12) - 6;
+  const minor = degree === degree.toLowerCase();
+  return { name: letter + (alter > 0 ? "#" : alter < 0 ? "b" : "") + (minor ? "m" : ""), semitones: target % 12, minor };
+}
+
+/**
+ * Bảng đổi giọng: chọn giọng, mỗi bậc hiện hợp âm tương ứng, bấm để nghe.
+ * `song` là khoảng [thấp nhất, cao nhất] của một bài tính từ nốt chủ, tô sẵn hai phím đó.
+ */
+export function keysVisual({ caption, degrees, song }) {
+  const keyboard = flatKeyboard(48, 84, { label: "Bàn phím" });
+  const buttons = h("div.degrees");
+  let tonic = TONICS[song ? 4 : 0];
+  let timers = [];
+  const root = h("figure.visual.keys-visual", h("figcaption", caption),
+    choice("Giọng", TONICS.map((t) => [t[0], t[0]]), tonic[0], (name) => {
+      stop();
+      tonic = TONICS.find((t) => t[0] === name);
+      draw();
+    }), buttons, keyboard.root,
+    h("div.row", song
+      ? [h("button", { type: "button", onclick: () => ends(0) }, icon("play"), h("span", "Nốt thấp nhất")), h("button", { type: "button", onclick: () => ends(1) }, icon("play"), h("span", "Nốt cao nhất"))]
+      : h("button", { type: "button", onclick: () => play(degrees) }, icon("play"), h("span", "Nghe cả vòng"))));
+
+  // Giọng Sol: Rê ngay trên Đô giữa tới Rê phía trên. Các giọng khác lấy vị trí gần đó nhất.
+  const base = () => (tonic[1] > 7 ? 48 : 60) + tonic[1];
+  const range = () => song.map((n) => base() + n);
+  const rest = () => keyboard.show(new Map(song ? range().map((m) => [m, { hand: "R" }]) : []));
+  function draw() {
+    buttons.replaceChildren(...degrees.map((d) => h("button.degree", { type: "button", onclick: () => play([d]) }, h("small", d), h("b", chordAt(tonic, d).name))));
+    rest();
+  }
+  async function begin() {
+    stopCurrent?.();
+    audio();
+    await loadPiano();
+    stopCurrent = stop;
+    return now() + 0.1;
+  }
+  const later = (at, run) => timers.push(setTimeout(run, Math.max(0, (at - now()) * 1000)));
+  async function play(list) {
+    const zero = await begin().catch(() => null);
+    if (zero === null) return;
+    const length = 1.2;
+    list.forEach((d, i) => {
+      const chord = chordAt(tonic, d);
+      const low = 60 + (chord.semitones > 7 ? chord.semitones - 12 : chord.semitones);
+      const midis = [low, low + (chord.minor ? 3 : 4), low + 7];
+      for (const midi of [low - 12, ...midis]) playNote({ midi, at: zero + i * length, duration: length * 0.95, gain: 0.55 });
+      later(zero + i * length, () => keyboard.show(new Map(midis.map((m) => [m, { hand: "R" }]))));
+    });
+    finish(zero, list.length * length);
+  }
+  async function ends(which) {
+    const zero = await begin().catch(() => null);
+    if (zero === null) return;
+    const midi = range()[which];
+    playNote({ midi, at: zero, duration: 1.8 });
+    keyboard.show(new Map([[midi, { hand: "R" }]]));
+    finish(zero, 1.8);
+  }
+  function finish(zero, seconds) {
+    hub.mute(zero, zero + seconds);
+    later(zero + seconds, stop);
+  }
+  function stop() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (stopCurrent !== stop) return;
+    stopPlaying();
+    hub.unmute();
+    stopCurrent = null;
+    rest();
+  }
+  draw();
+  root.dispose = stop;
   return root;
 }
 export { isBlack };

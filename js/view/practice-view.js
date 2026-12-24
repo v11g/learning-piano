@@ -4,6 +4,7 @@
  */
 import { audio, now } from "../audio/engine.js";
 import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js";
+import { pressFromComputer } from "../input/computer-keys.js";
 import { hub } from "../input/hub.js";
 import { TempoSession, WaitSession } from "../practice/match.js";
 import { NOTE_NAMES, QUARTER, buildScore, midiName, stepsFor } from "../practice/score.js";
@@ -16,7 +17,6 @@ import { Stage2D } from "./stage2d.js";
 
 const HAND_LABEL = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 const LISTEN_LAG = 0.22; // micro cần chừng này giây để báo xong một nốt
-const COMPUTER_KEYS = "awsedftgyhujkolp";
 const HINT_AFTER = 6; // giây, trong bài luyện đọc nốt
 
 export class PracticeView {
@@ -144,8 +144,7 @@ export class PracticeView {
         else this.#restart();
         return;
       }
-      const index = COMPUTER_KEYS.indexOf(event.key.toLowerCase());
-      if (index >= 0 && event.key.length === 1) hub.press(60 + index);
+      pressFromComputer(event);
     }, { signal });
     document.addEventListener("visibilitychange", () => document.hidden && this.running && this.#stop(), { signal });
   }

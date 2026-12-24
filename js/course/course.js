@@ -2,6 +2,10 @@
  * Lộ trình học. Mỗi bài có:
  *   look  hình minh họa có tiếng: demo (khuông nhạc + phím đàn) hoặc rhythm (độ dài nốt)
  *   play  các mục tập, theo id trong pieces.js; `hands` là cách tập đề nghị theo thứ tự
+ *   ears  các bài luyện nghe, theo id trong EARS
+ *   also  bài của nhánh kia nên xem kèm: [id, lý do]
+ * Chặng có `branch` thuộc một trong hai nhánh sau phần nền tảng. Số bài tính theo thứ tự trong tệp này,
+ * nên chặng mới thêm vào cuối để số bài đã in ra giấy không đổi.
  */
 const ly = String.raw;
 const demo = (caption, piece) => ({ type: "demo", caption, piece: { key: "C", time: "4/4", tempo: 80, ...piece } });
@@ -10,6 +14,11 @@ const rhythm = (caption, beats, rows) => ({ type: "rhythm", caption, beats, rows
 const RIGHT = ["R"];
 const LEFT = ["L"];
 const BOTH = ["R", "L", "RL"];
+
+export const BRANCHES = [
+  { id: "dem-hat", title: "Đệm hát", about: "Đệm cho người hát bằng hợp âm: các kiểu đệm, đổi giọng cho vừa tầm hát, nghe đoán hợp âm." },
+  { id: "co-dien", title: "Cổ điển", about: "Chơi tác phẩm viết cho piano: sắc thái, pedal, luyện ngón, rồi Petzold, Clementi, Schumann, Burgmüller." },
+];
 
 export const STAGES = [
   {
@@ -123,13 +132,14 @@ export const STAGES = [
     ],
   },
   {
-    title: "Hợp âm và phần đệm",
+    title: "Hợp âm và phần đệm", branch: "dem-hat",
     lessons: [
       {
         id: "vong-dem", title: "Vòng C, G, Am, F để đệm hát",
         goal: "Đổi hợp âm hai phách một lần, tay trái giữ nốt trầm.",
         look: [demo("Tay phải bấm hợp âm, tay trái bấm nốt gốc.", { absolute: true, chords: "C G | Am F", R: ly`<c' e' g'>2 <g' b' d''> | <a' c'' e''> <f' a' c''> |`, L: ly`c2-1 g,-4 | a,-3 f,-5 |` })],
         play: [["vong-dem-hat", BOTH]],
+        also: [["pedal", "Giữ tiếng liền khi đổi hợp âm."]],
       },
       {
         id: "the-dao", title: "Thể đảo của hợp âm",
@@ -154,6 +164,7 @@ export const STAGES = [
         goal: "Chơi cùng một vòng hợp âm theo ba kiểu.",
         look: [demo("Hợp âm thứ: nốt giữa thấp hơn nửa cung. C là Đô Mi Sol, Am là La Đô Mi.", { absolute: true, chords: "C | Am", R: ly`<c'-1 e'-3 g'-5>1 | <a-1 c'-3 e'-5> |` })],
         play: [["hop-am-thu", RIGHT], ["vong-c-g-am-f", BOTH], ["vong-tach", BOTH], ["vong-rai", BOTH]],
+        also: [["la-thu", "Các bài hát giọng thứ dùng gam này."]],
       },
       {
         id: "blues", title: "Blues 12 ô nhịp",
@@ -170,7 +181,7 @@ export const STAGES = [
     ],
   },
   {
-    title: "Sắc thái và pedal",
+    title: "Sắc thái và pedal", branch: "co-dien",
     lessons: [
       {
         id: "staccato", title: "Nảy và ngân",
@@ -183,6 +194,7 @@ export const STAGES = [
         goal: "Thay pedal ngay sau khi hợp âm mới vang lên.",
         look: [rhythm("Tay bấm hợp âm trước, chân nhả rồi nhấn lại liền sau đó.", 8, [["Tay", [2, 2, 2, 2]], ["Pedal", [-0.25, 1.85, -0.15, 1.85, -0.15, 1.85, -0.15, 1.75]]])],
         play: [["pedal", BOTH], ["silent-night", BOTH]],
+        also: [["the-dao", "Bài tập pedal dùng hợp âm ở thể đảo."]],
       },
       {
         id: "la-thu", title: "Giọng La thứ",
@@ -193,7 +205,7 @@ export const STAGES = [
     ],
   },
   {
-    title: "Kỹ thuật và tác phẩm",
+    title: "Kỹ thuật và tác phẩm", branch: "co-dien",
     lessons: [
       {
         id: "moc-kep", title: "Nốt móc kép",
@@ -211,6 +223,7 @@ export const STAGES = [
         goal: "Ba nốt đều nhau trong một phách.",
         look: [rhythm("Chùm ba chia một phách làm ba, có số 3 trên nhóm nốt.", 2, [["Đen", [1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]], ["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]]])],
         play: [["chum-ba", BOTH]],
+        also: [["the-dao", "Hợp âm G ở đây bắt đầu từ Si."]],
       },
       { id: "petzold", title: "Petzold: Menuet giọng Sol trưởng", goal: "Hai bè độc lập trong nhịp 3/4.", look: [], play: [["petzold", BOTH]] },
       { id: "clementi", title: "Clementi: Sonatina op. 36 số 1", goal: "Chạy gam móc đơn gọn và đều.", look: [], play: [["clementi", BOTH]] },
@@ -222,12 +235,107 @@ export const STAGES = [
       },
     ],
   },
+  {
+    title: "Đổi giọng và nghe hợp âm", branch: "dem-hat",
+    lessons: [
+      {
+        id: "doi-giong", title: "Cùng một vòng, đổi giọng",
+        goal: "Gọi hợp âm theo bậc I, V, vi, IV để chuyển cả bài sang giọng khác.",
+        look: [{ type: "keys", caption: "Bậc là vị trí của nốt gốc trong gam. Đổi giọng thì tên hợp âm đổi, bậc giữ nguyên. Số thường (vi) là hợp âm thứ.", degrees: ["I", "V", "vi", "IV"] }],
+        play: [["vong-giong-sol", BOTH], ["vong-giong-fa", BOTH]],
+      },
+      {
+        id: "giong-re", title: "Giọng Rê trưởng",
+        goal: "Nhớ Fa thăng và Đô thăng, rồi đệm vòng D, A, Bm, G.",
+        look: [demo("Hóa biểu hai dấu thăng: Fa và Đô.", { key: "D", R: ly`d4-1 e-2 fis-3 g-1 | a-2 b-3 cis-4 d-5 |` })],
+        play: [["gam-re", BOTH], ["vong-giong-re", BOTH]],
+      },
+      {
+        id: "vua-tam-hat", title: "Chọn giọng vừa tầm hát",
+        goal: "Hạ hoặc nâng cả bài để hát được nốt cao nhất mà không gắng.",
+        look: [
+          { type: "keys", caption: "Hai phím được tô là nốt thấp nhất và cao nhất của Amazing Grace. Hát thử nốt cao nhất ở từng giọng rồi chọn.", degrees: ["I", "IV", "V"], song: [-5, 7] },
+          demo("Câu đầu ở giọng Rê, thấp hơn giọng Sol một quãng bốn.", { key: "D", time: "3/4", tempo: 72, pickup: 1, R: ly`a4 | d2 fis8 d | fis2 e4 | d2 b4 | a2 |` }),
+        ],
+        play: [["dem-amazing-sol", BOTH], ["dem-amazing-re", BOTH]],
+      },
+      {
+        id: "nghe-truong-thu", title: "Nghe trưởng hay thứ",
+        goal: "Phân biệt hợp âm trưởng và thứ, rồi nhận ra C, F, G.",
+        look: [demo("Chỉ nốt giữa hạ nửa cung là trưởng thành thứ. Nghe hai hợp âm cạnh nhau.", { absolute: true, chords: "C Cm", R: ly`<c'-1 e'-3 g'-5>2 <c' es' g'> |` })],
+        play: [["truong-thu", RIGHT]], ears: ["truong-thu", "c-f-g"],
+      },
+      {
+        id: "nghe-vong", title: "Nghe cả vòng hợp âm",
+        goal: "Nghe nốt trầm trước để đoán hợp âm trong một bài hát.",
+        look: [demo("Nốt trầm thường là nốt gốc. Hát theo nốt trầm, tìm nó trên đàn, rồi thử trưởng hay thứ.", { absolute: true, chords: "C G | Am F", R: ly`<c' e' g'>2 <b d' g'> | <c' e' a'> <c' f' a'> |`, L: ly`c2-1 g,-4 | a,-3 f,-5 |` })],
+        play: [["bon-vong", BOTH]], ears: ["c-f-g-am", "vong-bon"],
+      },
+    ],
+  },
+  {
+    title: "Luyện ngón và thêm tác phẩm", branch: "co-dien",
+    lessons: [
+      {
+        id: "luyen-ngon", title: "Luyện ngón",
+        goal: "Năm ngón đều tiếng, nhất là ngón 4 và 5. Chơi chậm, cổ tay thả lỏng.",
+        look: [demo("Hai tay ngược chiều: cả hai cùng dùng ngón 5, 4, 3.", { R: ly`g'8-5 f-4 e-3 f g f e f |`, L: ly`c8-5 d-4 e-3 d c d e d |` })],
+        play: [["ngon-1", BOTH], ["ngon-2", BOTH], ["ngon-3", BOTH]],
+      },
+      {
+        id: "rai-va-nua-cung", title: "Hợp âm rải và gam nửa cung",
+        goal: "Mở rộng bàn tay tới quãng tám, rồi chạy đủ mười hai phím.",
+        look: [demo("Gam nửa cung, tay phải: ngón 3 ở mọi phím đen, ngón 2 ở Fa và Đô.", { R: ly`c8-1 cis-3 d-1 dis-3 e-1 f-2 fis-3 g-1 | gis-3 a-1 ais-3 b-1 c2-2 |` })],
+        play: [["rai-quang-tam", BOTH], ["gam-nua-cung", BOTH]],
+      },
+      {
+        id: "schumann", title: "Schumann: Melodie",
+        goal: "Giai điệu tay phải nổi rõ, móc đơn tay trái nhỏ hơn.",
+        look: [], play: [["schumann-melodie", BOTH]],
+        also: [["alberti", "Tay trái ở đây là hợp âm rải, tập mẫu này trước sẽ dễ hơn."]],
+      },
+      {
+        id: "sol-thu", title: "Petzold: Menuet giọng Sol thứ",
+        goal: "Hai dấu giáng ở hóa biểu, và Fa thăng ở chỗ về Sol.",
+        look: [demo("Sol thứ hòa âm: Si giáng, Mi giáng, nâng Fa lên Fa thăng.", { key: "Gm", R: ly`g'4-1 a-2 bes-3 c-1 | d-2 es-3 fis-4 g-5 |` })],
+        play: [["gam-sol-thu", BOTH], ["petzold-sol-thu", BOTH]],
+      },
+      {
+        id: "musette", title: "Musette giọng Rê trưởng",
+        goal: "Tay trái giữ quãng tám đều, tay phải gọn từng câu.",
+        look: [], play: [["musette", BOTH]],
+        also: [["giong-re", "Gam Rê trưởng, hai dấu thăng."]],
+      },
+      {
+        id: "chay-nam-not", title: "Chạy năm nốt rồi nhấc",
+        goal: "Bốn móc kép dẫn vào một nốt nảy, tay này rồi tay kia.",
+        look: [], play: [["chay-nam-not", BOTH]],
+      },
+      { id: "arabesque", title: "Burgmüller: Arabesque", goal: "Câu chạy nhẹ và đều trên nền hợp âm nảy.", look: [], play: [["arabesque", BOTH]] },
+    ],
+  },
 ];
 
-export const LESSONS = STAGES.flatMap((stage, i) => stage.lessons.map((lesson) => ({ ...lesson, stage: i })));
+export const LESSONS = STAGES.flatMap((stage, i) => stage.lessons.map((lesson) => ({ ears: [], also: [], ...lesson, stage: i, branch: stage.branch ?? null })));
 LESSONS.forEach((lesson, i) => (lesson.number = i + 1));
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);
-export const lessonAfter = (id) => LESSONS[LESSONS.findIndex((l) => l.id === id) + 1] ?? null;
+/** Các bài của phần nền tảng (branch = null) hoặc của một nhánh, theo thứ tự. */
+export const lessonsOf = (branch) => LESSONS.filter((l) => l.branch === branch);
+/** Bài kế tiếp trong cùng nhánh. Hết phần nền tảng thì sang bài đầu của nhánh đã chọn, chưa chọn thì null. */
+export function lessonAfter(id, branch = null) {
+  const lesson = lessonById(id);
+  const list = lessonsOf(lesson.branch);
+  return list[list.indexOf(lesson) + 1] ?? (lesson.branch === null && branch ? lessonsOf(branch)[0] : null);
+}
+
+/** Luyện nghe hợp âm: trang chơi, người học đoán. `pool` hỏi từng hợp âm, `loops` hỏi cả vòng. */
+export const EARS = [
+  { id: "truong-thu", title: "Trưởng hay thứ", rounds: 10 },
+  { id: "c-f-g", title: "C, F hay G", pool: ["C", "F", "G"], rounds: 10 },
+  { id: "c-f-g-am", title: "C, F, G hay Am", pool: ["C", "F", "G", "Am"], rounds: 10 },
+  { id: "vong-bon", title: "Vòng bốn hợp âm", pool: ["C", "F", "G", "Am"], rounds: 5, loops: ["C G Am F", "C Am F G", "Am F C G", "C F G C", "C F C G", "F G C Am", "Am G F G", "C G F C"] },
+];
+export const lessonOfEar = (id) => LESSONS.find((l) => l.ears.includes(id));
 
 /** Bài luyện đọc nốt: mỗi lượt là một dãy ngẫu nhiên. */
 export const DRILLS = [
@@ -239,9 +347,14 @@ export const DRILLS = [
   { id: "hop-am-2", title: "Thêm Am, Dm, Em", clef: "R", chords: { C: [60, 64, 67], F: [65, 69, 72], G: [67, 71, 74], Am: [69, 72, 76], Dm: [62, 65, 69], Em: [64, 67, 71] } },
 ];
 
+/** Số MIDI → tên nốt theo cú pháp tuyệt đối của score.js. `flats`: phím đen viết là giáng. */
+export function spell(midi, flats = false) {
+  const name = (flats ? "c des d es e f ges g as a bes b" : "c cis d dis e f fis g gis a ais b").split(" ")[midi % 12];
+  return name + (midi >= 48 ? "'".repeat(Math.floor(midi / 12) - 4) : ",".repeat(4 - Math.floor(midi / 12)));
+}
+
 /** Dựng một bài từ bài luyện: 12 nốt hoặc 8 hợp âm, không lặp lại liền nhau. */
 export function drillPiece(drill, random = Math.random) {
-  const spell = (midi) => "c d ef g a b"[midi % 12] + (midi >= 48 ? "'".repeat(Math.floor(midi / 12) - 4) : ",".repeat(4 - Math.floor(midi / 12)));
   const names = drill.chords ? Object.keys(drill.chords) : drill.pool;
   const picks = [];
   while (picks.length < (drill.chords ? 8 : 12)) {
@@ -249,7 +362,7 @@ export function drillPiece(drill, random = Math.random) {
     if (next !== picks.at(-1)) picks.push(next);
   }
   const text = drill.chords
-    ? picks.map((name, i) => `<${drill.chords[name].map(spell).join(" ")}>2${i % 2 ? " |" : ""}`).join(" ")
+    ? picks.map((name, i) => `<${drill.chords[name].map((m) => spell(m)).join(" ")}>2${i % 2 ? " |" : ""}`).join(" ")
     : picks.map((midi, i) => `${spell(midi)}4${i % 4 === 3 ? " |" : ""}`).join(" ");
   return {
     id: `drill-${drill.id}`, title: drill.title, key: "C", time: "4/4", tempo: 60, absolute: true, [drill.clef]: text,

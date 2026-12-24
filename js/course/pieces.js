@@ -490,6 +490,190 @@ export const PIECES = [
     L: ly`
       c2-1 g,2-4 | a,2-3 f,2-5 | c2-1 g,2-4 | f,2-5 c2-1 | a,2-3 g,2-4 | f,2-5 c2-1 | c2-1 g,2-4 | f,2-5 c2-1 |`,
   },
+  // ---------- Nhánh Đệm hát: đổi giọng, nghe hợp âm ----------
+  {
+    id: "vong-giong-sol", title: "Vòng I V vi IV ở giọng Sol", key: "G", time: "4/4", tempo: 66, absolute: true, chords: "G D | Em C | G D | C G",
+    R: ly`
+      <b-1 d'-2 g'-5>4 q <a-1 d'-3 fis'-5>4 q | <b-1 e'-3 g'-5>4 q <c'-1 e'-3 g'-5>4 q |
+      <b-1 d'-2 g'-5>4 q <a-1 d'-3 fis'-5>4 q | <c'-1 e'-3 g'-5>4 q <b-1 d'-2 g'-5>4 q |`,
+    L: ly`
+      g,2-5 d2-1 | e2-1 c2-3 | g,2-5 d2-1 | c2-2 g,2-5 |`,
+  },
+  {
+    id: "vong-giong-fa", title: "Vòng I V vi IV ở giọng Fa", key: "F", time: "4/4", tempo: 66, absolute: true, chords: "F C | Dm Bb | F C | Bb F",
+    R: ly`
+      <c'-1 f'-3 a'-5>4 q <c'-1 e'-3 g'-5>4 q | <d'-1 f'-3 a'-5>4 q <d'-1 f'-2 bes'-5>4 q |
+      <c'-1 f'-3 a'-5>4 q <c'-1 e'-3 g'-5>4 q | <d'-1 f'-2 bes'-5>4 q <c'-1 f'-3 a'-5>4 q |`,
+    L: ly`
+      f,2-5 c2-1 | d2-1 bes,2-3 | f,2-5 c2-1 | bes,2-2 f,2-5 |`,
+  },
+  {
+    id: "gam-re", title: "Gam Rê trưởng, hai tay", key: "D", time: "4/4", tempo: 60,
+    R: ly`
+      d4-1 e-2 fis-3 g-1 | a-2 b-3 cis-4 d-5 | d cis b a | g-1 fis-3 e d |`,
+    L: ly`
+      d4-5 e-4 fis-3 g-2 | a-1 b-3 cis-2 d-1 | d cis b-3 a-1 | g fis e d |`,
+  },
+  {
+    id: "vong-giong-re", title: "Vòng I V vi IV ở giọng Rê", key: "D", time: "4/4", tempo: 66, absolute: true, chords: "D A | Bm G | D A | G D",
+    R: ly`
+      <a-1 d'-3 fis'-5>4 q <a-1 cis'-3 e'-5>4 q | <b-1 d'-3 fis'-5>4 q <b-1 d'-2 g'-5>4 q |
+      <a-1 d'-3 fis'-5>4 q <a-1 cis'-3 e'-5>4 q | <b-1 d'-2 g'-5>4 q <a-1 d'-3 fis'-5>4 q |`,
+    L: ly`
+      d2-1 a,2-4 | b,2-3 g,2-5 | d2-1 a,2-4 | g,2-5 d2-1 |`,
+  },
+  {
+    id: "dem-amazing-sol", title: "Amazing Grace, phần đệm ở giọng Sol", source: "Giai điệu New Britain, 1829", key: "G", time: "3/4", tempo: 72, absolute: true,
+    chords: "G | G | C | G | G | Em | D | D | G | G | C | G | G | D | G | G",
+    R: ly`
+      r4 <b-1 d'-2 g'-5> q | r <b d' g'> q | r <c'-1 e'-3 g'-5> q | r <b-1 d'-2 g'-5> q |
+      r <b d' g'> q | r <b-1 e'-3 g'-5> q | r <a-1 d'-3 fis'-5> q | r <a d' fis'> q |
+      r <b-1 d'-2 g'-5> q | r <b d' g'> q | r <c'-1 e'-3 g'-5> q | r <b-1 d'-2 g'-5> q |
+      r <b d' g'> q | r <a-1 d'-3 fis'-5> q | r <b-1 d'-2 g'-5> q | <b d' g'>2. |`,
+    L: ly`
+      g,2.-5 | g, | c-2 | g,-5 | g, | e-1 | d-1 | d | g,-5 | g, | c-2 | g,-5 | g, | d-1 | g,-5 | g, |`,
+  },
+  {
+    id: "dem-amazing-re", title: "Amazing Grace, phần đệm ở giọng Rê", source: "Giai điệu New Britain, 1829", key: "D", time: "3/4", tempo: 72, absolute: true,
+    chords: "D | D | G | D | D | Bm | A | A | D | D | G | D | D | A | D | D",
+    R: ly`
+      r4 <a-1 d'-3 fis'-5> q | r <a d' fis'> q | r <b-1 d'-2 g'-5> q | r <a-1 d'-3 fis'-5> q |
+      r <a d' fis'> q | r <b-1 d'-3 fis'-5> q | r <a-1 cis'-3 e'-5> q | r <a cis' e'> q |
+      r <a-1 d'-3 fis'-5> q | r <a d' fis'> q | r <b-1 d'-2 g'-5> q | r <a-1 d'-3 fis'-5> q |
+      r <a d' fis'> q | r <a-1 cis'-3 e'-5> q | r <a-1 d'-3 fis'-5> q | <a d' fis'>2. |`,
+    L: ly`
+      d2.-1 | d | g,-5 | d-1 | d | b,-3 | a,-4 | a, | d-1 | d | g,-5 | d-1 | d | a,-4 | d-1 | d |`,
+  },
+  {
+    id: "truong-thu", title: "Trưởng rồi thứ, đổi một nốt giữa", key: "C", time: "4/4", tempo: 60, absolute: true, chords: "C Cm | F Fm | G Gm | C",
+    R: ly`
+      <c'-1 e'-3 g'-5>2 <c' es' g'> | <f'-1 a'-3 c''-5>2 <f' as' c''> | <g'-1 b'-3 d''-5>2 <g' bes' d''> | <c' e' g'>1 |`,
+  },
+  {
+    id: "bon-vong", title: "Bốn vòng hợp âm hay gặp", key: "C", time: "4/4", tempo: 66, absolute: true,
+    chords: "C G | Am F | C Am | F G | Am F | C G | C F | G C",
+    R: ly`
+      <c'-1 e'-3 g'-5>2 <b-1 d'-2 g'-5> | <c'-1 e'-2 a'-5> <c'-1 f'-3 a'-5> | <c'-1 e'-3 g'-5> <c'-1 e'-2 a'-5> | <c'-1 f'-3 a'-5> <b-1 d'-2 g'-5> |
+      <c'-1 e'-2 a'-5> <c'-1 f'-3 a'-5> | <c'-1 e'-3 g'-5> <b-1 d'-2 g'-5> | <c'-1 e'-3 g'-5> <c'-1 f'-3 a'-5> | <b-1 d'-2 g'-5> <c'-1 e'-3 g'-5> |`,
+    L: ly`
+      c2-1 g,-4 | a,-3 f,-5 | c-1 a,-3 | f,-5 g,-4 | a,-3 f,-5 | c-1 g,-4 | c-1 f,-5 | g,-4 c-1 |`,
+  },
+  // ---------- Nhánh Cổ điển: luyện ngón và thêm tác phẩm ----------
+  {
+    id: "ngon-1", title: "Luyện ngón 1: năm ngón đều", key: "C", time: "4/4", tempo: 72,
+    R: ly`
+      c8-1 d-2 e-3 f-4 g-5 f e d | d-1 e f g a-5 g f e | e-1 f g a b-5 a g f | f-1 g a b c-5 b a g |
+      g-1 a b c d-5 c b a | f-1 g a b c-5 b a g | d-1 e f g a-5 g f e | c1-1 |`,
+    L: ly`
+      c8-5 d-4 e-3 f-2 g-1 f e d | d-5 e f g a-1 g f e | e-5 f g a b-1 a g f | f-5 g a b c-1 b a g |
+      g-5 a b c d-1 c b a | f-5 g a b c-1 b a g | d-5 e f g a-1 g f e | c1-5 |`,
+  },
+  {
+    id: "ngon-2", title: "Luyện ngón 2: ngón 3, 4, 5", key: "C", time: "4/4", tempo: 66,
+    R: ly`
+      g'8-5 f-4 e-3 f g f e f | a-5 g-4 f-3 g a g f g | b-5 a-4 g-3 a b a g a | c-5 b-4 a-3 b c2-5 |`,
+    L: ly`
+      c8-5 d-4 e-3 d c d e d | d-5 e-4 f-3 e d e f e | e-5 f-4 g-3 f e f g f | f-5 g-4 a-3 g c,2-5 |`,
+  },
+  {
+    id: "ngon-3", title: "Luyện ngón 3: quãng ba rời", key: "C", time: "4/4", tempo: 66,
+    R: ly`
+      c8-1 e-3 d-2 f-4 e-3 g-5 f-4 d-2 | d-1 f-3 e-2 g-4 f-3 a-5 g-4 e-2 | e-1 g-3 f-2 a-4 g-3 b-5 a-4 f-2 | c'1-5 |`,
+    L: ly`
+      c8-5 e-3 d-4 f-2 e-3 g-1 f-2 d-4 | d-5 f-3 e-4 g-2 f-3 a-1 g-2 e-4 | e-5 g-3 f-4 a-2 g-3 b-1 a-2 f-4 | c'1-1 |`,
+  },
+  {
+    id: "rai-quang-tam", title: "Hợp âm rải một quãng tám", key: "C", time: "4/4", tempo: 60, chords: "C | F | G | C",
+    R: ly`
+      c8-1 e-2 g-3 c-5 g e c4 | f8-1 a-2 c-3 f-5 c a f4 | g8-1 b-2 d-3 g-5 d b g4 | c,8-1 e-2 g-3 c-5 g e c4 |`,
+    L: ly`
+      c8-5 e-4 g-2 c-1 g e c4 | f8-5 a-4 c-2 f-1 c a f4 | g8-5 b-4 d-2 g-1 d b g4 | c,8-5 e-4 g-2 c-1 g e c4 |`,
+  },
+  {
+    id: "gam-nua-cung", title: "Gam nửa cung, một quãng tám", key: "C", time: "4/4", tempo: 56,
+    R: ly`
+      c8-1 cis-3 d-1 dis-3 e-1 f-2 fis-3 g-1 | gis-3 a-1 ais-3 b-1 c2-2 | c8-2 b-1 bes-3 a-1 as-3 g-1 ges-3 f-2 | e-1 es-3 d-1 des-3 c2-1 |`,
+    L: ly`
+      c8-1 cis-3 d-1 dis-3 e-2 f-1 fis-3 g-1 | gis-3 a-1 ais-3 b-2 c2-1 | c8-1 b-2 bes-3 a-1 as-3 g-1 ges-3 f-1 | e-2 es-3 d-1 des-3 c2-1 |`,
+  },
+  {
+    // Đối chiếu với bản LilyPond của Mutopia (id 647, theo bản in Peters); không chơi lặp lại
+    id: "schumann-melodie", title: "Melodie", source: "Robert Schumann, op. 68 số 1", key: "C", time: "4/4", tempo: 88, octaveR: 5, octaveL: 4,
+    R: ly`
+      e4-5 d c b | a8-1 c-3 b-2 d-4 c4-3 g-1 | g'-5 f e c | b-1 <fis-2 a-3> g-1 r |
+      d'-3 c b r | f'-3 e d r | a'-5 g f e | d8-1 f-3 e-2 g-5 <a,-1 f'-5>~ <c-2 f>~ <b-1 f'> d-3 | <c-2 e-4>4 d c b |
+      a8-1 c-3 b-2 d-4 c4-3 g-1 | a'-5 g-4 <b,-1 f'-4> <c-2 e-5> | d8-3 f-5 b,-1 d-3 c4-2 r |
+      d-3 c b r | f'-3 e d r | a'-5 g f e | d8-1 f-3 e-2 g-5 <a,-1 f'-5>~ <c-2 f>~ <b-1 f'> d-3 | <c-2 e-4>4 d c b |
+      a8-1 c-3 b-2 d-4 c4-3 g-1 | a'-5 g-4 <b,-1 f'-4> <c-2 e-5> | d8-3 f-5 b,-1 d-3 c4-2 r |`,
+    L: ly`
+      \clef treble c8-5 g'-1 f-2 g e-3 g c,-5 e-3 | f-2 d g-1 f e f e d | e-3 g-1 d g c, g' e g | d g c, d b-5 d g,4 |
+      f'8-2 g-1 e g d g fis g | d-4 g c,-5 g' b,-5 g' fis g | f-2 g e g d g c, g' | b,-5 g' c,-4 cis-3 d4 g | c,8-5 g'-1 f g e g c, e |
+      f-2 d g f e f e c-5 | f-4 c'-1 e,-4 c' d,-5 g-2 c, g' | f a g f e g c, e |
+      f-2 g e g d g fis g | d-4 g c,-5 g' b,-5 g' fis g | f-2 g e g d g c, g' | b,-5 g' c,-4 cis-3 d4 g | c,8-5 g'-1 f g e g c, e |
+      f-2 d g f e f e c-5 | f-4 c'-1 e,-4 c' d,-5 g-2 c, g' | f a g f e g c,4-5 |`,
+  },
+  {
+    id: "gam-sol-thu", title: "Gam Sol thứ hòa âm", key: "Gm", time: "4/4", tempo: 60,
+    R: ly`
+      g'4-1 a-2 bes-3 c-1 | d-2 es-3 fis-4 g-5 | g fis es d | c-1 bes-3 a g |`,
+    L: ly`
+      g'4-5 a-4 bes-3 c-2 | d-1 es-3 fis-2 g-1 | g fis es-3 d-1 | c bes a g |`,
+  },
+  {
+    // Đối chiếu với bản khắc của Mutopia (id 76, theo Bach-Gesellschaft); bỏ dấu láy và dấu lặp
+    id: "petzold-sol-thu", title: "Menuet giọng Sol thứ", source: "Christian Petzold, BWV Anh. 115", key: "Gm", time: "3/4", tempo: 92, octaveR: 5,
+    R: ly`
+      bes'4-5 a g | a-4 d,-1 d | g-5 g,8-1 a-2 bes-3 c-4 | d2.-5 | es4-4 f8-5 es d c-2 | d4-4 es8-5 d c bes-2 |
+      c4-3 d8-4 c bes-2 c-3 | a2.-1 | bes'4-5 a g | a-4 d,-1 d | g-5 g,8-1 a-2 bes-3 c-4 | d2.-5 |
+      f4-4 g8-5 f es d-2 | es4-4 f8-5 es d c-2 | d4-3 g-5 c,-2 | <d,-1 f-2 bes-5>2. | d'4-3 bes8-1 c-2 d-3 e-4 | f4-5 g-1 a-2 |
+      bes-3 g8-1 a-2 bes-3 g-1 | a4-3 g8-2 a-3 f4-1 | f,8-1 g-2 a-3 bes-1 c-2 d-3 | es4-4 d c | f-5 bes,-2 a-1 | bes2.-2 |
+      g4-1 d'8-4 c-3 d4-4 | g,-1 es'8-5 d es4 | g,8-1 d'-5 fis,-1 c'-4 g-1 bes-3 | a2-2 r4 | d,8-1 e-2 fis-3 g-1 a-2 bes-3 |
+      c4-5 bes a | bes8-3 c16-4 d-5 g,4-2 fis-1 | <bes,-1 d-2 g-5>2. |`,
+    L: ly`
+      g'2.-1 | f-2 | es-4 | d4-5 d'8-1 c-2 bes-3 a-4 | <g-5 bes-3>2 a4-4 | bes2-2 g4-4 | a-2 fis-4 g-3 | d-5 d'8-1 c-2 bes-3 a-4 |
+      g2.-1 | f-2 | es-4 | d4-5 d'8-1 c-2 b-3 a-4 | <b-3 d-1>2 g4-5 | c-1 a-3 f-5 | bes-1 es,-4 <f-3 a-1> | bes-1 bes,2-5 |
+      bes'2.-1 | a4-1 g f | g-1 e-3 c-5 | f2-2 r4 | a4-1 g f | g-1 f es | d-4 es f-2 | bes,-5 d'-1 c-2 |
+      <b-3 d-1>2. | c-2 | bes4-1 a g | d'-1 a8-1 g-2 fis-3 e-4 | d2-5 r4 | es4-1 d c | bes-4 c d-2 | g-1 g,2-5 |`,
+  },
+  {
+    // Đối chiếu với bản LilyPond của Mutopia (id 79, theo Bach-Gesellschaft); viết liền phần quay lại đầu
+    id: "musette", title: "Musette", source: "Sổ nhạc Anna Magdalena Bach, BWV Anh. 126", key: "D", time: "2/4", tempo: 76, octaveR: 5, octaveL: 2,
+    R: ly`
+      a'4-5 g16-4 fis e d | a'4-5 g16 fis e d | fis,16-1 g a8-3 g fis | e-2 a-5 fis-3 d-1 | a''4-5 g16-4 fis e d | a'4-5 g16 fis e d |
+      fis,16-1 g a8-3 g fis | e-2 a-5 d,4-1 | cis'16-1 d e8-3 cis16 d e8 | a-5 e-2 e4 | a8-5 e a e | d16-4 cis b a b8-3 e,-1 |
+      e'-5 dis-4 e,-1 d'-4~ | d cis-3 a'-5 gis | e-4 dis e,-1 d'-4~ | d cis-3 a'-5 gis | e16-4 dis cis dis e dis cis dis | e8-5 gis,-1 a-2 d-5 |
+      cis16-3 d e8-5 a,-2 d,-1 | cis16-1 d e8-3 a,4-1 | a''4-5 g16-4 fis e d | a'4-5 g16 fis e d | fis,16-1 g a8-3 g fis | e-2 a-5 fis-3 d-1 |
+      a''4-5 g16-4 fis e d | a'4-5 g16 fis e d | fis,16-1 g a8-3 g fis | e-2 a-5 d,4-1 |`,
+    L: ly`
+      d8-5 d'-1 d, d' | d, d' d, d' | fis16-3 g a8-1 g fis | e-4 a-1 fis-3 d-5 | d,-5 d'-1 d, d' | d, d' d, d' |
+      fis16-3 g a8-1 g fis | e-4 a-1 d,4-5 | a8-5 a'-1 a, a' | a, a' a, a' | a, a' a, a' | a, a' e,-5 e'-1 |
+      e, e' e, e' | e, e' e, e' | e, e' e, e' | e, e' e, e' | e, e' e, e' | e,-5 d'-1 cis-2 d-1 |
+      e4-1 a,8-5 d-2 | cis16-3 d e8-1 a,4-5 | d,8-5 d'-1 d, d' | d, d' d, d' | fis16-3 g a8-1 g fis | e-4 a-1 fis-3 d-5 |
+      d,-5 d'-1 d, d' | d, d' d, d' | fis16-3 g a8-1 g fis | e-4 a-1 d,4-5 |`,
+  },
+  {
+    id: "chay-nam-not", title: "Chạy năm nốt rồi nhấc", key: "Am", time: "2/4", tempo: 60, octaveL: 4,
+    R: ly`
+      a'16-1 b c b a8-1-. r | a16-1 b c d e8-5-. r | R2 | R2 | d16-1 e f g a8-5-. r | a,16-1 b c d e8-5-. r | e,16-5 d c b a8-1-. r | <c e a>2 |`,
+    L: ly`
+      <a c e>4-. q-. | q-. q-. | a16-5 b c d e8-1-. r | gis,16-3 a b a gis8-3-. r | <a d f>4-. q-. | <a c e>4-. q-. | e16-1 d c b a8-5-. r | <a e'>2 |`,
+  },
+  {
+    // Đối chiếu với bản khắc của Mutopia (id 203, theo bản in Litolff); đi thẳng khung 2, không chơi lặp lại
+    id: "arabesque", title: "Arabesque", source: "Friedrich Burgmüller, op. 100 số 2", key: "Am", time: "2/4", tempo: 76, octaveL: 4,
+    R: ly`
+      R2 | R2 | a'16-1 b c b a8-1-. r | a16-1 b c d e8-5-. r | d16-1 e f g a8-5-. r | a16-1 b c d e8-5-. r | r8 e,-3-. e-3 f-4 |
+      d-2-. r d4-2~ | d8 g-5 d-2 e-3 | c4-1 c'8-5-. r | e,4.-5 b8-2 | c4.-3 a8-1 | e'4.-5 b8-2 | c4.-3 a8-1 |
+      a'4.-5 e8-2 | f4.-3 e8-2 | d8-4 c-3 b-2 a-1 | gis4-1 e'-5 | a,16-1 b c b a8-1-. r | a16-1 b c d e8-5-. r |
+      d16-1 e f g a8-5-. r | a16-1 b c d e8-5-. r | r8 b,-2-. b-2 c-3 | a4-1 e'-5~ | e8 b-2-. b-2 c-3 |
+      a16-1 b c b a8-1-. r | d16-1 e f g a8-5-. r | a16-1 b c b a8-1-. r | d16-1 e f g a8-5-. r | e,,16-5 d c b a8-1-. r | <c'-1 a'-5>2 |`,
+    L: ly`
+      <a-5 c-3 e-1>4-. q-. | q-. q-. | <a c e>4 q | q q | <a-5 d-2 f-1>4 q | <a-5 c-3 e-1>4 q | <g-5 c-3 e-1>4 q |
+      <g-5 b-3 f'-1>4 q | q q | <c-3 e-1>4. r8 | gis16-3 a b a gis8-3-. r | a16-5 b c d e8-1-. r | gis,16-3 a b a gis8-3-. r | a16-5 b c d e8-1-. r |
+      cis16-3 d e d cis8-3-. r | \clef treble d16-5 e f g a8-1-. g-2 | f8-1 e-2 d-3 dis-4 | e-1 d-2 c-3 b-4 | \clef bass <a-5 c-3 e-1>4 q | q q |
+      <a-5 d-2 f-1>4 q | <a-5 c-3 e-1>4 q | <a-5 d-2 e-1>4 q | <a-5 c-3 e-1>4 q | <a-5 d-2 e-1>4 q |
+      <a-5 c-3 e-1>4 q | <a-5 d-2 f-1>4 q | <a-5 c-3 e-1>4 q | <a-5 d-2 f-1>4 q | e16-1 d c b a8-5-. r | <a'-5 e'-1>2 |`,
+  },
 ];
 
 export const pieceById = (id) => PIECES.find((p) => p.id === id);

@@ -38,7 +38,7 @@ test("mọi bài học mở được", async () => {
     await go(`#/bai/${lesson.id}`);
     assert.equal(app.querySelector("h1").textContent, lesson.title);
     assert.equal(app.querySelectorAll(".visual").length, lesson.look.length);
-    for (const link of app.querySelectorAll(".piece-hands a")) assert.match(link.getAttribute("href"), /^#\/bai\/.+\/.+\/(R|L|RL)$/);
+    for (const link of app.querySelectorAll(".piece-hands a")) assert.match(link.getAttribute("href"), /^#\/(bai\/.+\/.+\/(R|L|RL)|nghe-hop-am\/.+)$/);
   }
 });
 
@@ -211,4 +211,181 @@ test("theo nhịp mà không nghe thấy gì thì nhắc bật micro, không tí
   assert.equal(app.querySelector(".result-card h2").textContent, "Chưa nghe thấy nốt nào");
   assert.equal(app.querySelectorAll(".trouble").length, 0);
   assert.equal(pieceRecord("ba-hop-am")?.best?.["L/tempo"], undefined);
+});
+
+// ---------- kiểm tra đầu vào, nhánh, luyện nghe ----------
+
+const { PLACEMENT, placementPiece, keepsTime, readsWell } = await import("../js/course/placement.js");
+const { currentLesson, skipped, startAt } = await import("../js/course/path.js");
+const { lessonById, lessonAfter, lessonsOf, BRANCHES, EARS } = await import("../js/course/course.js");
+
+test("mọi đề kiểm tra đầu vào đều dựng được, trong tầm phím và đủ nốt", () => {
+  for (const part of PLACEMENT) {
+    assert.ok(lessonById(part.lesson), part.id);
+    for (let i = 0; i < 40; i++) {
+      const score = buildScore(placementPiece(part));
+      assert.ok(score.steps.length >= 3, part.id);
+      for (const midi of score.steps.flatMap(midisOf)) assert.ok(midi >= 41 && midi <= 79, `${part.id}: ${midi}`);
+      if (part.id === "phim-den") assert.ok(score.steps.some((s) => s.notes[0].alter !== 0));
+    }
+  }
+  const order = PLACEMENT.map((p) => lessonById(p.lesson).number);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
+
+test("chấm nhịp bỏ qua độ trễ đều, bắt được chỗ không đều", () => {
+  const beat = 60 / 72;
+  assert.ok(keepsTime([0.12, 0.13, 0.11, 0.12, 0.12], 0, beat));
+  assert.ok(!keepsTime([0, 0.25, -0.2, 0.22, 0], 0, beat));
+  assert.ok(!keepsTime([0, null, null, 0, 0], 0, beat));
+  assert.ok(readsWell({ clean: 3, total: 4, seconds: 9 }));
+  assert.ok(!readsWell({ clean: 2, total: 4, seconds: 9 }));
+  assert.ok(!readsWell({ clean: 4, total: 4, seconds: 40 }));
+});
+
+test("kiểm tra đầu vào: chơi đúng hết thì qua mọi phần và được chọn nhánh", async () => {
+  const random = Math.random;
+  Math.random = () => 0; // đề tất định, để biết trước phải chơi gì
+  settings.start = undefined;
+  settings.branch = undefined;
+  await go("#/chon-bai");
+  for (const part of PLACEMENT) {
+    assert.equal(app.querySelector(".check h2").textContent, part.title);
+    const score = buildScore(placementPiece(part));
+    if (part.kind === "read") {
+      for (const step of score.steps) {
+        clock.time += 0.9;
+        heard(midisOf(step));
+      }
+    } else {
+      button("Bắt đầu").click();
+      const beat = 60 / score.tempo;
+      const zero = clock.time + 0.25 + 4 * beat;
+      const queue = score.steps.map((s) => zero + (s.start / score.beat) * beat + 0.06);
+      run(12 * beat + 1.5, (t) => {
+        while (queue.length && queue[0] <= t) heard([67], queue.shift());
+      });
+    }
+    assert.match(coach(), /Ổn rồi/, part.id);
+    button("Tiếp").click();
+  }
+  Math.random = random;
+  assert.equal(app.querySelectorAll(".check .branch").length, 2);
+  button("Chọn Cổ điển").click();
+  assert.equal(settings.branch, "co-dien");
+  assert.equal(settings.start, "staccato");
+  await go("#/");
+  assert.equal(app.querySelectorAll(".path > h2")[1].textContent, "Nhánh Cổ điển");
+  assert.match(app.querySelector(".continue").textContent, /Bài \d+/);
+});
+
+test("kiểm tra đầu vào: đọc nốt đúng thì sang phần sau, chưa học thì bắt đầu ở đó", async () => {
+  const random = Math.random;
+  Math.random = () => 0; // đề là Đô Rê Đô Rê
+  await go("#/chon-bai");
+  for (const midi of [60, 62, 60, 62]) {
+    clock.time += 0.8;
+    heard([midi]);
+  }
+  Math.random = random;
+  assert.match(coach(), /Ổn rồi/);
+  button("Tiếp").click();
+  assert.equal(app.querySelector(".check h2").textContent, PLACEMENT[1].title);
+  button("Chưa học phần này").click();
+  assert.match(app.querySelector(".check h2").textContent, /Bắt đầu từ bài 2/);
+  button("Vào bài 2").click();
+  assert.equal(settings.start, "do-dai-not");
+});
+
+test("kiểm tra đầu vào: nghe nhầm thì được thử lại, không bị kết luận", async () => {
+  const random = Math.random;
+  Math.random = () => 0;
+  await go("#/chon-bai");
+  for (const midi of [60, 62, 60, 62]) {
+    clock.time += 0.8;
+    heard([65]);
+    clock.time += 0.8;
+    heard([midi]);
+  }
+  Math.random = random;
+  assert.match(coach(), /0\/4 chỗ đúng ngay lần đầu\. Micro cũng có thể nghe nhầm/);
+  assert.ok(button("Thử lại") && button("Phần này tôi biết rồi") && button("Học từ bài 1"));
+});
+
+test("tự chọn bài bắt đầu: trang đầu gợi ý từ đó, bài trước vẫn mở", async () => {
+  settings.branch = undefined;
+  await go("#/chon-bai");
+  const select = app.querySelector("select");
+  assert.equal(select.options.length, LESSONS.length);
+  select.value = "doi-giong";
+  button("Bắt đầu từ bài này").click();
+  assert.equal(settings.branch, "dem-hat");
+  assert.ok(skipped(lessonById("gam-do")) && skipped(lessonById("vong-dem")) && !skipped(lessonById("staccato")));
+  startAt(lessonById("nam-not-khoa-sol"));
+});
+
+test("hai nhánh: số bài cũ không đổi, hết nền tảng thì theo nhánh đã chọn", async () => {
+  assert.equal(lessonById("elise").number, 32);
+  assert.equal(lessonById("doc-lan-dau").number, 33);
+  for (const branch of BRANCHES) {
+    let lesson = lessonAfter("giong-fa", branch.id);
+    const seen = [];
+    for (; lesson; lesson = lessonAfter(lesson.id, branch.id)) seen.push(lesson.id);
+    assert.deepEqual(seen, lessonsOf(branch.id).map((l) => l.id));
+  }
+  settings.branch = undefined;
+  await go("#/bai/giong-fa");
+  assert.equal(app.querySelector(".lesson-next a").getAttribute("href"), "#/huong-di");
+  await go("#/huong-di");
+  button("Chọn Đệm hát").click();
+  assert.equal(settings.branch, "dem-hat");
+  await go("#/bai/giong-fa");
+  assert.equal(app.querySelector(".lesson-next a").getAttribute("href"), "#/bai/vong-dem");
+  await go("#/bai/vong-dem");
+  assert.match(app.querySelector(".also").textContent, /Bài 25: Pedal vang \(nhánh Cổ điển\)/);
+  assert.ok(currentLesson());
+});
+
+test("bảng đổi giọng gọi đúng tên hợp âm", async () => {
+  const { chordAt } = await import("../js/view/visuals.js");
+  const names = (key, pitch) => ["I", "V", "vi", "IV"].map((d) => chordAt([key, pitch], d).name).join(" ");
+  assert.equal(names("C", 0), "C G Am F");
+  assert.equal(names("G", 7), "G D Em C");
+  assert.equal(names("F", 5), "F C Dm Bb");
+  assert.equal(names("D", 2), "D A Bm G");
+  assert.equal(names("E", 4), "E B C#m A");
+  assert.equal(names("Bb", 10), "Bb F Gm Eb");
+  await go("#/bai/doi-giong");
+  [...app.querySelectorAll(".keys-visual .choice button")].find((b) => b.textContent === "G").click();
+  assert.equal([...app.querySelectorAll(".degree b")].map((b) => b.textContent).join(" "), "G D Em C");
+});
+
+test("luyện nghe: đủ câu, chấm đúng, lưu kết quả, bấm lại trên đàn cũng được", async () => {
+  const { earRecord } = await import("../js/store.js");
+  const { earView } = await import("../js/view/ear-view.js");
+  const SOUND = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69], F: [41, 60, 65, 69] };
+  for (const ear of EARS) {
+    const host = window.document.createElement("div");
+    // random = 0: luôn hỏi lựa chọn đầu; vòng thì xoay giữa hai vòng đầu
+    const dispose = earView(host, ear, () => 0);
+    const find = (text) => [...host.querySelectorAll("button")].find((b) => b.textContent === text);
+    find("Bắt đầu").click();
+    for (let round = 0; round < ear.rounds; round++) {
+      await settle();
+      await settle();
+      clock.time += 8;
+      if (ear.loops) for (const name of ear.loops[round % 2].split(" ")) find(name).click();
+      else if (ear.pool && round === 1) heard(SOUND.C);
+      else if (ear.pool && round === 2) {
+        heard(SOUND.G); // chưa đúng, nhưng không bị trừ điểm vì có thể nghe nhầm
+        assert.match(host.querySelector(".coach").textContent, /nghe ra G/);
+        clock.time += 2;
+        heard(SOUND.C);
+      } else find(ear.pool ? (round === 3 ? "F" : "C") : round === 3 ? "Thứ" : "Trưởng").click();
+      (find("Câu sau") ?? find("Xem kết quả")).click();
+    }
+    assert.match(host.querySelector(".check h2").textContent, ear.loops ? /20\/20/ : /9\/10/, ear.id);
+    assert.ok(earRecord(ear.id).best >= 0.9);
+    dispose();
+  }
 });
