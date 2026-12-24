@@ -306,7 +306,8 @@ export class Notation {
           const y = above ? Math.max(staffBottom + 17, low + 14) : Math.min(staffTop - 8, top - 6);
           const names = [...fresh].sort((a, b) => a.midi - b.midi).map((p) => NOTE_NAMES[p.step] + (p.alter > 0 ? "♯" : p.alter < 0 ? "♭" : ""));
           if (names.length === 1) this.#text(x, y, names[0], "note-name");
-          else names.reverse().forEach((n, i) => this.#text(x, above ? y + i * 13 : y - (names.length - 1 - i) * 13, n, "note-name"));
+          if (above) this.edges.bottom = Math.max(this.edges.bottom, y + (names.length - 1) * 13);
+          if (names.length > 1) names.reverse().forEach((n, i) => this.#text(x, above ? y + i * 13 : y - (names.length - 1 - i) * 13, n, "note-name"));
         }
       }
     }

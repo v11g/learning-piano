@@ -17,7 +17,7 @@ const doneOf = (lessons) => ({ done: lessons.filter((l) => lessonProgress(l).com
 /** Mỗi cấp có ba phần: phần chung và hai nhánh. `branch` là null ở phần chung. */
 export const PARTS = LEVELS.flatMap((level) => [
   { id: level.id === "so-cap" ? "nen-tang" : level.id, title: level.common, branch: null, level: level.id },
-  ...BRANCHES.map((b) => ({ id: level.id === "so-cap" ? b.id : `${level.id}-${b.id}`, title: b.title, about: b.about, branch: b.id, level: level.id })),
+  ...BRANCHES.map((b) => ({ id: level.id === "so-cap" ? b.id : `${level.id}-${b.id}`, title: b.title, about: level.branches?.[b.id] ?? b.about, branch: b.id, level: level.id })),
 ]);
 export const partsOf = (level) => PARTS.filter((p) => p.level === level);
 export const partOf = (lesson) => PARTS.find((p) => p.branch === lesson.branch && p.level === lesson.level);

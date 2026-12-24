@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "90474b3";
+const VERSION = "51cbc23";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -47,10 +47,10 @@ const FILES = {
   "js/audio/recording.js": "9a1a6919ddffe485",
   "js/course/course-parts.js": "5b74acdbc8124d59",
   "js/course/course-trung-cap.js": "b52ac2ff31fe4190",
-  "js/course/course.js": "1d6083ab22bf5c75",
+  "js/course/course.js": "b217712641f5173b",
   "js/course/gam.js": "6cbcde095c650fd8",
   "js/course/level-tests.js": "654a0d875d1cc8d4",
-  "js/course/path.js": "3b0e60bc704b74e3",
+  "js/course/path.js": "d4d764461024943c",
   "js/course/pieces-trung-cap.js": "a8774d076b95d36f",
   "js/course/pieces.js": "f40293d430119d8c",
   "js/course/placement.js": "61025f96f2caee8b",
@@ -78,7 +78,7 @@ const FILES = {
   "js/view/lesson-view.js": "d098084100c68cde",
   "js/view/level-view.js": "de0c5477b31960b3",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",
-  "js/view/notation.js": "b5ce230f36d21689",
+  "js/view/notation.js": "ba8d99c8fd911141",
   "js/view/path-view.js": "00ae2bb5b6b97faf",
   "js/view/placement-view.js": "2cb2f438ed54e0f2",
   "js/view/practice-view.js": "1a9adf387af162a3",

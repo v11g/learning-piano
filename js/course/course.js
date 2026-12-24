@@ -13,7 +13,12 @@ import { TRUNG_CAP_STAGES } from "./course-trung-cap.js";
 /** Ba cấp, học lần lượt. Cấp sau mở khi đạt bài kiểm tra của cấp trước, xem levels.js. */
 export const LEVELS = [
   { id: "so-cap", title: "Sơ cấp", common: "Nền tảng", about: "Đọc nốt, ghép hai tay, gam và hợp âm đầu tiên." },
-  { id: "trung-cap", title: "Trung cấp", common: "Phần chung", about: "Nhiều giọng hơn, pedal nối, hợp âm bảy, hai bè trong một tay, rồi Bach, Burgmüller, Satie, Schumann, Chopin." },
+  { id: "trung-cap", title: "Trung cấp", common: "Phần chung", about: "Nhiều giọng hơn, pedal nối, hợp âm bảy, hai bè trong một tay, rồi Bach, Burgmüller, Satie, Schumann, Chopin.",
+    branches: {
+      "dem-hat": "Vòng ii V I, vỏ hợp âm, rải và đệm dồn nhịp, bass đi, đàn giai điệu cùng hợp âm, sang giọng giữa bài.",
+      "co-dien": "Burgmüller, Satie, Schumann và hai prelude của Chopin, thêm quãng ba đôi và quãng tám.",
+    },
+  },
 ];
 
 export const BRANCHES = [
