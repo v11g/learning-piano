@@ -456,7 +456,10 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 .finger.hand-R { fill: var(--right); }
 .finger.hand-L { fill: var(--left); }
 .note-name { font-size: 10.5px; font-weight: 600; fill: var(--muted); }
-.notation-strip .chord-name, .other-hand { opacity: 0.28; }
+.notation-strip .chord-name, .sheet-line .chord-name { font-size: 15px; font-weight: 800; fill: currentColor; text-anchor: start; }
+.notation-strip .section-name, .sheet-line .section-name { font-size: 14px; font-weight: 600; fill: var(--left); text-anchor: start; }
+.sheet-line svg .bar-zone { fill: none; stroke: none; pointer-events: none; }
+.other-hand { opacity: 0.28; }
 .notation-strip svg .is-now path { fill: var(--right); stroke: var(--right); }
 .notation-strip svg .is-hit path { fill: var(--good); stroke: var(--good); }
 .notation-strip svg .is-missed path { fill: var(--bad); stroke: var(--bad); }
