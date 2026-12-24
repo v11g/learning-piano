@@ -9,7 +9,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Đừng làm trái tim anh đau, Sơn Tùng M-TP
 - [x] Phép màu, MAYDAYs, Minh Tốc & Lam
 - [x] Có chàng trai viết lên cây, Phan Mạnh Quỳnh
-- [ ] Không môn đăng hộ đối, Nguyễn Vĩ
+- [x] Không môn đăng hộ đối, Nguyễn Vĩ
 - [x] Chúng ta của hiện tại, Sơn Tùng M-TP
 - [x] Muộn rồi mà sao còn, Sơn Tùng M-TP
 - [x] Phía sau một cô gái, Soobin Hoàng Sơn
@@ -19,32 +19,32 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Sóng gió, Jack, K-ICM
 - [x] Bạc phận, Jack, K-ICM
 - [x] Không buông, Hngle, Ari
-- [ ] Tìm em, Hngle, Bảo Anh
+- [x] Tìm em, Hngle, Bảo Anh
 - [x] Nắng ấm xa dần, Sơn Tùng M-TP
 - [x] Cơn mưa ngang qua, Sơn Tùng M-TP
 - [x] Em gái mưa, Hương Tràm
 - [x] Chạm đáy nỗi đau, ERIK
-- [ ] Nếu là anh, The Men
+- [x] Nếu là anh, The Men
 - [x] Thức giấc, Da LAB
 - [x] Lạ lùng, Vũ.
 - [x] Bước qua mùa cô đơn, Vũ.
-- [ ] Người dưng, Jack - J97
+- [x] Người dưng, Jack - J97
 - [x] Hoa nở không màu, Hoài Lâm
 - [x] Từ đó, Phan Mạnh Quỳnh
 - [x] Hơn cả yêu, Đức Phúc
 - [x] Buông đôi tay nhau ra, Sơn Tùng M-TP
 - [x] Chúng ta không thuộc về nhau, Sơn Tùng M-TP
-- [ ] Ngày mai người ta lấy chồng, Thành Đạt
-- [ ] Giá như anh là em, Lệ Quyên
+- [x] Ngày mai người ta lấy chồng, Thành Đạt
+- [x] Giá như anh là em, Lệ Quyên
 - [ ] Kẻ say tình, Quốc Thiên
-- [ ] Diễm xưa, Trịnh Công Sơn (nhạc sĩ)
-- [ ] Bài thánh ca buồn, Nguyễn Vũ (nhạc sĩ)
-- [ ] Người ấy, Trịnh Thăng Bình
+- [ ] Diễm xưa, Trịnh Công Sơn (nhạc sĩ) (đã xem, chưa đủ hai nguồn)
+- [x] Bài thánh ca buồn, Nguyễn Vũ (nhạc sĩ)
+- [x] Người ấy, Trịnh Thăng Bình
 - [x] Khi người lớn cô đơn, Phạm Hồng Phước
 - [x] Mưa tháng sáu, Văn Mai Hương
-- [ ] Sài Gòn đau lòng quá, Hứa Kim Tuyền, Hoàng Duyên
+- [x] Sài Gòn đau lòng quá, Hứa Kim Tuyền, Hoàng Duyên
 - [x] Em không sai, chúng ta sai, ERIK
-- [ ] Một đêm say, Thịnh Suy
+- [x] Một đêm say, Thịnh Suy
 - [x] Lưu niên, Jack - J97
 - [x] Từng ngày yêu em, buitruonglinh
 
@@ -62,10 +62,10 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 不能说的秘密, 周杰伦
 - [x] 水星记, 郭顶
 - [x] 凉凉, 张碧晨, 杨宗纬
-- [ ] 萱草花, 张小斐
-- [ ] 说好的幸福呢, 周杰伦
-- [ ] 贝加尔湖畔, 李健
-- [ ] 时间煮雨, 郁可唯
+- [x] 萱草花, 张小斐
+- [x] 说好的幸福呢, 周杰伦
+- [x] 贝加尔湖畔, 李健
+- [x] 时间煮雨, 郁可唯
 - [x] 演员, 薛之谦
 - [x] 海阔天空, Beyond
 - [x] 十年, 陈奕迅
@@ -75,21 +75,21 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 你，好不好？, 周興哲
 - [x] 以後別做朋友, 周興哲
 - [ ] 暮色回响, 吉星出租
-- [ ] 孤勇者, 陈奕迅
-- [ ] 跳楼机, LBI利比
-- [ ] 太陽與地球, 盧廣仲
-- [ ] 特別的人, 方大同
-- [ ] 幸福在歌唱, A-Lin
-- [ ] 葡萄成熟时, 陈奕迅
-- [ ] 我不难过, 孙燕姿
-- [ ] 大梦归, 周深
+- [x] 孤勇者, 陈奕迅
+- [x] 跳楼机, LBI利比
+- [x] 太陽與地球, 盧廣仲
+- [x] 特別的人, 方大同
+- [x] 幸福在歌唱, A-Lin
+- [x] 葡萄成熟时, 陈奕迅
+- [x] 我不难过, 孙燕姿
+- [x] 大梦归, 周深
 - [ ] 甲乙丙丁（你我怎么两清）, 李佳薇
-- [ ] 像晴天像雨天, 汪苏泷
-- [ ] 任性, 五月天
+- [x] 像晴天像雨天, 汪苏泷
+- [ ] 任性, 五月天 (đã xem, chưa đủ hai nguồn)
 - [x] 至少还有你, 林忆莲
 - [x] 成都, 赵雷
 - [x] 平凡之路, 朴树
-- [ ] 如果可以, 韋禮安
+- [x] 如果可以, 韋禮安
 - [x] 年少有为, 李荣浩
 - [x] 修煉愛情, 林俊傑
 - [x] 刻在我心底的名字, 盧廣仲
@@ -111,7 +111,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Drowning, WOODZ
 - [x] 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지, AKMU
 - [ ] 모르시나요, 조째즈
-- [ ] 사랑하게 될 줄 알았어, 전미도
+- [x] 사랑하게 될 줄 알았어, 전미도
 - [x] 걱정말아요 그대, 이적
 - [x] 아로하, 조정석
 - [x] 한 페이지가 될 수 있게, DAY6
@@ -121,20 +121,20 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Dynamite, 방탄소년단
 - [x] Stay With Me, 찬열, 펀치
 - [x] 너를 만나, 폴킴
-- [ ] 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야, 장범준
-- [ ] 오늘도 빛나는 너에게, 마크툽 (MAKTUB) feat. 이라온
-- [ ] 사랑인가 봐, 멜로망스
+- [x] 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야, 장범준
+- [x] 오늘도 빛나는 너에게, 마크툽 (MAKTUB) feat. 이라온
+- [x] 사랑인가 봐, 멜로망스
 - [x] 사랑은 늘 도망가, 임영웅
-- [ ] 처음부터 너와 나, 볼빨간사춘기
-- [ ] 어른, Sondia (손디아)
-- [ ] 시작, 가호 (Gaho)
-- [ ] 이 사랑, 다비치
+- [x] 처음부터 너와 나, 볼빨간사춘기
+- [x] 어른, Sondia (손디아)
+- [x] 시작, 가호 (Gaho)
+- [x] 이 사랑, 다비치
 - [x] Beautiful, Crush
-- [ ] 고백, 델리스파이스
-- [ ] 사랑하기 때문에, 유재하
-- [ ] 내게 사랑이 뭐냐고 물어본다면, 로이킴
-- [ ] 너에게 닿기를, 10CM
-- [ ] APT., 로제 (ROSÉ), Bruno Mars
+- [x] 고백, 델리스파이스
+- [x] 사랑하기 때문에, 유재하
+- [x] 내게 사랑이 뭐냐고 물어본다면, 로이킴
+- [x] 너에게 닿기를, 10CM
+- [x] APT., 로제 (ROSÉ), Bruno Mars
 - [x] 너에게 난, 나에게 넌, 자전거 탄 풍경
 - [ ] Must Have Love, SG워너비, 브라운아이드걸스 (đã xem, chưa đủ hai nguồn)
 - [x] 응급실, 이지 (izi)
@@ -146,7 +146,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 水平線, back number
 - [ ] 点描の唄 (feat. 井上苑子), Mrs. GREEN APPLE
 - [x] ライラック, Mrs. GREEN APPLE
-- [ ] JANE DOE, 米津玄師, 宇多田ヒカル
+- [x] JANE DOE, 米津玄師, 宇多田ヒカル
 - [x] チェリー, スピッツ
 - [x] 紅蓮華, LiSA
 - [x] 残酷な天使のテーゼ, 高橋洋子
@@ -155,7 +155,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] クリスマスソング, back number
 - [x] アイドル, YOASOBI
 - [x] 夜に駆ける, YOASOBI
-- [ ] IRIS OUT, 米津玄師
+- [x] IRIS OUT, 米津玄師
 - [x] 猫, DISH//
 - [x] 炎, LiSA
 - [ ] スパークル, RADWIMPS
@@ -164,26 +164,26 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 怪獣の花唄, Vaundy
 - [x] 高嶺の花子さん, back number
 - [x] 花束, back number
-- [ ] ハッピーエンド, back number
-- [ ] Soranji, Mrs. GREEN APPLE
-- [ ] ケセラセラ, Mrs. GREEN APPLE
+- [x] ハッピーエンド, back number
+- [x] Soranji, Mrs. GREEN APPLE
+- [x] ケセラセラ, Mrs. GREEN APPLE
 - [ ] lulu., Mrs. GREEN APPLE
 - [x] 糸, 中島みゆき
 - [x] 小さな恋のうた, MONGOL800
-- [ ] シンデレラボーイ, Saucy Dog
+- [x] シンデレラボーイ, Saucy Dog
 - [x] 3月9日, レミオロメン
-- [ ] さよならエレジー, 菅田将暉
+- [x] さよならエレジー, 菅田将暉
 - [x] 君はロックを聴かない, あいみょん
 - [x] 群青, YOASOBI
 - [x] 宿命, Official髭男dism
 - [ ] グランドエスケープ (feat. 三浦透子), RADWIMPS
-- [ ] 帰ろう, 藤井風
-- [ ] 正解, RADWIMPS
+- [x] 帰ろう, 藤井風
+- [x] 正解, RADWIMPS
 - [x] One more time, One more chance, 山崎まさよし
-- [ ] 千本桜, 黒うさP feat. 初音ミク
+- [x] 千本桜, 黒うさP feat. 初音ミク
 - [x] secret base 〜君がくれたもの〜, ZONE
 - [ ] 丸の内サディスティック, 椎名林檎
-- [ ] 歌うたいのバラッド, 斉藤和義
+- [x] 歌うたいのバラッド, 斉藤和義
 
 ## Âu Mỹ
 
@@ -195,11 +195,11 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Someone You Loved, Lewis Capaldi
 - [x] Let It Be, The Beatles
 - [x] Die With A Smile, Lady Gaga, Bruno Mars
-- [ ] So Easy (To Fall in Love), Olivia Dean
-- [ ] Risk It All, Bruno Mars
-- [ ] Die on This Hill, Sienna Spiro
+- [x] So Easy (To Fall in Love), Olivia Dean
+- [ ] Risk It All, Bruno Mars (đã xem, chưa đủ hai nguồn)
+- [ ] Die on This Hill, Sienna Spiro (đã xem, chưa đủ hai nguồn)
 - [x] When I Was Your Man, Bruno Mars
-- [ ] Piano Man, Billy Joel
+- [x] Piano Man, Billy Joel
 - [x] Imagine, John Lennon
 - [x] Your Song, Elton John
 - [x] Birds of a Feather, Billie Eilish
@@ -210,28 +210,28 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] Bohemian Rhapsody, Queen
 - [ ] the cure, Olivia Rodrigo
 - [ ] stupid song, Olivia Rodrigo
-- [ ] Sign of the Times, Harry Styles
-- [ ] Beautiful Things, Benson Boone
-- [ ] drivers license, Olivia Rodrigo
+- [x] Sign of the Times, Harry Styles
+- [x] Beautiful Things, Benson Boone
+- [x] drivers license, Olivia Rodrigo
 - [x] Photograph, Ed Sheeran
 - [x] Say You Won't Let Go, James Arthur
 - [x] Stay With Me, Sam Smith
-- [ ] Easy on Me, Adele
+- [x] Easy on Me, Adele
 - [x] If I Ain't Got You, Alicia Keys
-- [ ] Say Something, A Great Big World, Christina Aguilera
+- [x] Say Something, A Great Big World, Christina Aguilera
 - [x] Another Love, Tom Odell
 - [x] Creep, Radiohead
 - [x] Yellow, Coldplay
 - [x] Viva La Vida, Coldplay
 - [x] Love Story, Taylor Swift
-- [ ] Opalite, Taylor Swift
-- [ ] Vienna, Billy Joel
-- [ ] Don't Stop Believin', Journey
+- [x] Opalite, Taylor Swift
+- [x] Vienna, Billy Joel
+- [x] Don't Stop Believin', Journey
 - [x] Wonderwall, Oasis
-- [ ] Hotel California, Eagles
+- [x] Hotel California, Eagles
 - [x] Last Christmas, Wham!
-- [ ] All I Want for Christmas Is You, Mariah Carey
-- [ ] Snowman, Sia
+- [x] All I Want for Christmas Is You, Mariah Carey
+- [x] Snowman, Sia
 
 ## Nhạc phim
 
@@ -241,40 +241,40 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] A Million Dreams, Ziv Zaifman, Hugh Jackman, Michelle Williams
 - [x] Shallow, Lady Gaga, Bradley Cooper
 - [x] How Far I'll Go, Auliʻi Cravalho
-- [ ] Part of Your World, Jodi Benson
+- [ ] Part of Your World, Jodi Benson (đã xem, chưa đủ hai nguồn)
 - [x] Never Enough, Loren Allred
 - [x] Over the Rainbow, Judy Garland
 - [x] Can You Feel the Love Tonight, Elton John
 - [x] I See the Light, Mandy Moore, Zachary Levi
 - [x] What Was I Made For?, Billie Eilish
 - [x] Always Remember Us This Way, Lady Gaga
-- [ ] 美丽的神话, 成龙, 金喜善
+- [x] 美丽的神话, 成龙, 金喜善
 - [x] Beauty and the Beast, Céline Dion, Peabo Bryson
 - [x] A Whole New World, Peabo Bryson, Regina Belle
-- [ ] Another Day of Sun, La La Land Cast
+- [ ] Another Day of Sun, La La Land Cast (đã xem, chưa đủ hai nguồn)
 - [ ] Someone in the Crowd, Emma Stone, Callie Hernandez, Sonoya Mizuno, Jessica Rothe
 - [x] I Will Always Love You, Whitney Houston
 - [x] You've Got a Friend in Me, Randy Newman
 - [x] Iris, Goo Goo Dolls
-- [ ] She Used to Be Mine, Sara Bareilles
-- [ ] Once Upon a December, Liz Callaway
+- [ ] She Used to Be Mine, Sara Bareilles (đã xem, chưa đủ hai nguồn)
+- [x] Once Upon a December, Liz Callaway
 - [ ] Remember Me, Miguel, Natalia Lafourcade
-- [ ] For Good, Cynthia Erivo, Ariana Grande
+- [ ] For Good, Cynthia Erivo, Ariana Grande (đã xem, chưa đủ hai nguồn)
 - [x] Unchained Melody, The Righteous Brothers
 - [x] (Everything I Do) I Do It for You, Bryan Adams
 - [x] I Don't Want to Miss a Thing, Aerosmith
-- [ ] Do You Want to Build a Snowman?, Kristen Bell, Agatha Lee Monn, Katie Lopez
-- [ ] Colors of the Wind, Judy Kuhn
-- [ ] Reflection, Lea Salonga
-- [ ] Go the Distance, Michael Bolton
+- [ ] Do You Want to Build a Snowman?, Kristen Bell, Agatha Lee Monn, Katie Lopez (đã xem, chưa đủ hai nguồn)
+- [ ] Colors of the Wind, Judy Kuhn (đã xem, chưa đủ hai nguồn)
+- [x] Reflection, Lea Salonga
+- [ ] Go the Distance, Michael Bolton (đã xem, chưa đủ hai nguồn)
 - [x] Moon River, Audrey Hepburn
 - [ ] Steal The Show, Lauv
-- [ ] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried
-- [ ] The Climb, Miley Cyrus
+- [ ] Slipping Through My Fingers, Meryl Streep, Amanda Seyfried (đã xem, chưa đủ hai nguồn)
+- [ ] The Climb, Miley Cyrus (đã xem, chưa đủ hai nguồn)
 - [x] You'll Be in My Heart, Phil Collins
 - [x] Stand by Me, Ben E. King
 - [ ] いつも何度でも, 木村弓
 - [ ] 君をのせて, 井上あずみ
-- [ ] Hopelessly Devoted to You, Olivia Newton-John
-- [ ] Edelweiss, Christopher Plummer, Julie Andrews
-- [ ] Rainbow Connection, Kermit the Frog (Jim Henson)
+- [ ] Hopelessly Devoted to You, Olivia Newton-John (đã xem, chưa đủ hai nguồn)
+- [ ] Edelweiss, Christopher Plummer, Julie Andrews (đã xem, chưa đủ hai nguồn)
+- [x] Rainbow Connection, Kermit the Frog (Jim Henson)

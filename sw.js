@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "67837ba";
+const VERSION = "0c61baa";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -59,19 +59,19 @@ const FILES = {
   "js/course/sheet-pages.js": "7f27efd6b5a70a3b",
   "js/input/computer-keys.js": "27795b3b61be48c5",
   "js/input/hub.js": "2fb7832b0d50c0ca",
-  "js/library/accompany.js": "1be4f4b46da39565",
-  "js/library/catalog.js": "45f6ff4cc23e3d77",
+  "js/library/accompany.js": "17f5afb7530544d8",
+  "js/library/catalog.js": "823f90b14a2b30ce",
   "js/library/chords.js": "32c3f84775722616",
   "js/library/open/midi.js": "6f9413ff007cd708",
   "js/library/open/musicxml.js": "9637d9265b784f75",
   "js/library/open/write.js": "794272f639cc3286",
   "js/library/open/zip.js": "556191b4ea6a345f",
   "js/library/own.js": "4d9f73aec14e84c0",
-  "js/library/songs-au-my.js": "aed4bc417a6d12f9",
-  "js/library/songs-han.js": "8d855e345e83b3d4",
-  "js/library/songs-hoa.js": "24c417e53248e537",
-  "js/library/songs-nhat.js": "4c039b3ba2090032",
-  "js/library/songs-viet.js": "3036ac54bf3d92cd",
+  "js/library/songs-au-my.js": "90054ff407038160",
+  "js/library/songs-han.js": "3398c3c09c81b55e",
+  "js/library/songs-hoa.js": "d9bd37dcd8bab8a3",
+  "js/library/songs-nhat.js": "7b409750fdbd7577",
+  "js/library/songs-viet.js": "b0b650b01fc52f2b",
   "js/library/tune.js": "b44080af712faab9",
   "js/library/tunes.js": "d127d7da3dee6e73",
   "js/main.js": "34604b71076e5fe9",

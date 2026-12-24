@@ -19,12 +19,13 @@ export const LEVEL_IDS = LEVELS.map((l) => l.id);
 const FOLK = /Dân ca|Đồng dao|Giai điệu|Pierpont|Foster|Bayly|Mason|Gruber|Liliʻuokalani/;
 
 export { plain };
+const NOEL = /christmas|snowman|bai-thanh-ca-buon/; // nhạc mới hợp mùa Giáng sinh
 const yearOf = (year) => (!year ? null : year >= 2020 ? "2020" : year >= 2010 ? "2010" : year >= 2000 ? "2000" : year >= 1990 ? "1990" : "truoc");
 const keyOf = (item) => plain([item.title, item.also, item.credit, item.film, item.writers].filter(Boolean).join(" "));
 
 const songs = [["viet", VIET], ["hoa", HOA], ["han", HAN], ["nhat", NHAT], ["au-my", AU_MY]].flatMap(([country, list]) => list.map((song) => ({
   type: "song", id: song.id, title: song.title, also: song.also, credit: song.artist, writers: song.writers, film: song.film, year: song.year, decade: song.decade,
-  country, kinds: ["nhac-moi", ...(song.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: song,
+  country, kinds: ["nhac-moi", ...(song.film ? ["nhac-phim"] : []), ...(NOEL.test(song.id) ? ["giang-sinh"] : [])], levels: LEVEL_IDS, data: song,
 })));
 const tunes = TUNES.map((tune) => ({
   type: "tune", id: tune.id, title: tune.title, also: tune.also, credit: tune.source, film: tune.film,

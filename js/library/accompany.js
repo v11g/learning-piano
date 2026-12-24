@@ -48,6 +48,7 @@ const COMPOUND = {
 };
 
 const REST = { 2: "R2", 3: "R2.", 4: "R1" };
+const REST_3 = { 2: "R2.", 4: "R1." }; // nhịp chia ba
 
 /** Chia số phách của ô cho các hợp âm: đều nhau, hoặc theo số ghi sau dấu hai chấm ("F:1 G:1 C:2"). */
 export function shares(bar, beats) {
@@ -106,7 +107,7 @@ export function accompany(song, { level, original = false, whole = false }) {
       const meter = only ? (compound ? `${only * 3}/8` : `${only}/4`) : usual;
       if (meter !== now) meters[R.length + 1] = now = meter;
       if (bar === "NC") {
-        for (const hand of [R, L]) hand.push(REST[size]);
+        for (const hand of [R, L]) hand.push((compound ? REST_3 : REST)[size]);
         chords.push("NC");
         pedal.push(`-${compound ? DOTTED[size] : LENGTHS[size]}`);
         continue;
