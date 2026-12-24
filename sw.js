@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "4e5e418";
+const VERSION = "6d66580";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -52,7 +52,7 @@ const FILES = {
   "js/course/gam.js": "6cbcde095c650fd8",
   "js/course/level-tests.js": "2e091df6221fff8a",
   "js/course/path.js": "d4d764461024943c",
-  "js/course/pieces-cao-cap.js": "621f3157345845cb",
+  "js/course/pieces-cao-cap.js": "bfc693736791c0d5",
   "js/course/pieces-trung-cap.js": "a8774d076b95d36f",
   "js/course/pieces.js": "584770ced490aff5",
   "js/course/placement.js": "61025f96f2caee8b",
@@ -110,7 +110,7 @@ const FILES = {
   "js/view/visuals.js": "5eaa0ff89b15e2d0",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",
-  "sheets/ban-nhac-tap-piano.pdf": "2f08601991652820",
+  "sheets/ban-nhac-tap-piano.pdf": "49f5d84af41d185e",
   "vendor/fonts/OFL.txt": "0bd4db1cda123af9",
   "vendor/fonts/be-vietnam-pro-latin-400-normal.woff2": "03d1b589cff172e1",
   "vendor/fonts/be-vietnam-pro-latin-600-normal.woff2": "9503dec2a7c532c8",
