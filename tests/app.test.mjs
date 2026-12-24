@@ -30,10 +30,107 @@ const noStrayWords = () => assert.doesNotMatch(app.textContent, /\b(null|undefin
 const coach = () => app.querySelector(".coach").textContent;
 const midisOf = (step) => [...new Set(step.notes.map((n) => n.midi))];
 
-test("trang đầu liệt kê đủ bài", async () => {
+test("lộ trình ba phần và thanh bên đều liệt kê đủ bài", async () => {
   await go("#/");
-  assert.equal(app.querySelectorAll(".keys li").length, LESSONS.length);
-  assert.equal(app.querySelectorAll(".keys .current").length, 1);
+  let count = 0, current = 0;
+  for (const part of ["nen-tang", "dem-hat", "co-dien"]) {
+    await go(`#/lo-trinh/${part}`);
+    count += app.querySelectorAll(".keys li").length;
+    current += app.querySelectorAll(".keys .current").length;
+  }
+  assert.equal(count, LESSONS.length);
+  assert.equal(current, 1);
+  assert.equal(app.querySelectorAll(".side-keys li").length, LESSONS.length);
+});
+
+test("điều hướng: máy tính, máy tính bảng, điện thoại dọc và ngang, màn hình tập", async () => {
+  const { navStyle } = await import("../js/view/shell.js");
+  const style = (width, height, more = {}) => navStyle({ width, height, screen: "", folded: false, ...more });
+  assert.equal(style(1440, 900), "full");
+  assert.equal(style(1440, 900, { folded: true }), "rail");
+  assert.equal(style(1024, 768), "rail");
+  assert.equal(style(768, 1024), "rail");
+  assert.equal(style(844, 390), "rail");
+  assert.equal(style(667, 375), "rail");
+  assert.equal(style(390, 844), "tabs");
+  for (const [w, height] of [[1440, 900], [1024, 768], [844, 390], [390, 844]]) assert.equal(style(w, height, { screen: "practice" }), "none");
+  assert.equal(style(390, 844, { screen: "focus" }), "none");
+  assert.equal(style(1440, 900, { screen: "focus" }), "full");
+});
+
+test("điều hướng chỉ đúng nơi đang đứng, nút quay lại về chỗ đã mở", async () => {
+  const place = () => app.querySelector(".place[aria-current]")?.textContent;
+  const back = () => app.querySelector(".page .icon-button").getAttribute("href");
+  for (const [hash, name] of [["#/", "Trang đầu"], ["#/lo-trinh", "Bài học"], ["#/luyen", "Luyện tập"], ["#/ban-nhac", "Bản nhạc"], ["#/cai-dat", "Cài đặt"], ["#/nghe", "Cài đặt"], ["#/huong-di", "Bài học"], ["#/chon-bai", "Bài học"], ["#/bai/elise", "Bài học"], ["#/khong-co", "Trang đầu"]]) {
+    await go(hash);
+    assert.equal(place(), name, hash);
+    assert.equal(app.querySelectorAll("h1").length, 1, hash);
+  }
+  await go("#/bai/elise");
+  assert.equal(back(), "#/lo-trinh/co-dien");
+  assert.equal(app.querySelector(".side-keys [aria-current]").getAttribute("href"), "#/bai/elise");
+  await go("#/bai/elise/elise/R");
+  assert.equal(back(), "#/bai/elise");
+  await go("#/bai/elise/elise/L"); // sang tay kia vẫn nhớ chỗ mở ban đầu
+  assert.equal(back(), "#/bai/elise");
+  await go("#/ban-nhac");
+  await go("#/bai/elise/elise/R");
+  assert.equal(back(), "#/ban-nhac");
+  await go("#/luyen");
+  await go("#/doc-not/sol-1");
+  assert.equal(back(), "#/luyen");
+  await go("#/");
+  await go("#/nghe-hop-am/c-f-g");
+  assert.equal(back(), "#/");
+});
+
+test("trang bản nhạc: đủ mọi mục, tìm không cần gõ dấu", async () => {
+  await go("#/ban-nhac");
+  const rows = [...app.querySelectorAll(".sheets li")];
+  assert.equal(rows.length, new Set(LESSONS.flatMap((l) => l.play.map(([id]) => id))).size);
+  const search = app.querySelector(".search");
+  const find = (text) => {
+    search.value = text;
+    search.dispatchEvent(new window.Event("input"));
+    return rows.filter((r) => !r.hidden).length;
+  };
+  assert.ok(find("beethoven") >= 1 && find("beethoven") < 10);
+  assert.ok(find("giong fa") >= 1);
+  assert.equal(find("zzz"), 0);
+  assert.equal(app.querySelector(".none").hidden, false);
+  assert.equal(find(""), rows.length);
+});
+
+test("mời cài: hiện trên điện thoại tới khi cài hoặc bấm Để sau", async () => {
+  const { offline } = await import("../js/offline.js");
+  const card = () => app.querySelector(".install-card");
+  await go("#/");
+  assert.equal(card().hidden, true); // máy tính
+  Object.defineProperty(offline, "android", { value: true, configurable: true });
+  await go("#/");
+  assert.equal(card().hidden, false);
+  window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+  window.HTMLDialogElement.prototype.close ??= function () { this.dispatchEvent(new window.Event("close")); };
+  button("Cài ứng dụng").click(); // chưa có hộp cài của trình duyệt: chỉ cách làm
+  const dialog = window.document.querySelector("dialog");
+  assert.match(dialog.textContent, /ba chấm/);
+  [...dialog.querySelectorAll("button")].at(-1).click();
+  assert.equal(window.document.querySelector("dialog"), null);
+  let asked = 0;
+  offline.prompt = { prompt: async () => asked++, userChoice: Promise.resolve({ outcome: "dismissed" }) };
+  [...card().querySelectorAll("button")][0].click();
+  assert.equal(asked, 1);
+  await settle();
+  button("Để sau").click();
+  assert.equal(card().hidden, true);
+  await go("#/cai-dat");
+  assert.ok(button("Xem cách cài"));
+  settings.installLater = undefined;
+  settings.installed = true;
+  await go("#/");
+  assert.equal(card().hidden, true);
+  settings.installed = undefined;
+  delete offline.android;
 });
 
 test("mọi bài học mở được", async () => {
@@ -175,11 +272,11 @@ test("mỗi mục trong pieces.js đều được dùng trong khóa học", () =
   assert.deepEqual(PIECES.filter((p) => !used.has(p.id)).map((p) => p.id), []);
 });
 
-test("mỗi bài có trang trong tệp PDF, trang đầu và bài học dẫn tới đó", async () => {
+test("mỗi bài có trang trong tệp PDF, trang Bản nhạc và bài học dẫn tới đó", async () => {
   const { SHEETS, SHEET_PAGES } = await import("../js/course/sheet-pages.js");
   assert.ok(existsSync(new URL(`../${SHEETS}`, import.meta.url)));
   assert.deepEqual(Object.keys(SHEET_PAGES).sort(), PIECES.map((p) => p.id).sort());
-  await go("#/");
+  await go("#/ban-nhac");
   assert.ok(document.querySelector(`a[download][href="${SHEETS}"]`));
   await go("#/bai/elise");
   assert.equal(app.querySelector(".sheet-link").getAttribute("href"), `${SHEETS}#page=${SHEET_PAGES.elise}`);
@@ -278,9 +375,11 @@ test("kiểm tra đầu vào: chơi đúng hết thì qua mọi phần và đư�
   button("Chọn Cổ điển").click();
   assert.equal(settings.branch, "co-dien");
   assert.equal(settings.start, "staccato");
+  await go("#/lo-trinh/co-dien");
+  assert.ok(button("Đang theo nhánh này"));
+  assert.match(app.querySelector(".side-tree").textContent, /Cổ điểnđang theo/);
   await go("#/");
-  assert.equal(app.querySelectorAll(".path > h2")[1].textContent, "Nhánh Cổ điển");
-  assert.match(app.querySelector(".continue").textContent, /Bài \d+/);
+  assert.match(app.querySelector(".hero").textContent, /Bài \d+/);
 });
 
 test("kiểm tra đầu vào: đọc nốt đúng thì sang phần sau, chưa học thì bắt đầu ở đó", async () => {

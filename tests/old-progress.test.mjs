@@ -15,10 +15,13 @@ const app = window.document.getElementById("app");
 test("trang đầu giữ các bài đã xong và gợi ý bài kế", async () => {
   await settle();
   run(0.1);
-  const complete = [...app.querySelectorAll(".keys .complete .key-title")].map((n) => n.textContent);
+  const complete = [...app.querySelectorAll(".side-keys .complete a > span:not(.sr)")].map((n) => n.textContent);
   assert.deepEqual(complete, ["Năm nốt đầu ở khóa Sol", "Beethoven: Für Elise, phần mở đầu"]);
-  assert.match(app.querySelector(".continue").textContent, /Tập tiếp.*Bài 2/);
-  assert.equal(app.querySelectorAll(".keys .known").length, 0);
+  assert.equal(app.querySelector(".continue").textContent, "Tập tiếp");
+  assert.match(app.querySelector(".hero").textContent, /Bài 2, nền tảng/);
+  assert.equal(app.querySelectorAll(".side-keys .known").length, 0);
+  window.location.hash = "#/luyen";
+  window.dispatchEvent(new window.Event("hashchange"));
   assert.match(app.querySelector(".drills").textContent, /Nhanh nhất 31 giây/);
 });
 

@@ -58,7 +58,7 @@ export function listenView(root) {
   hub.addEventListener("heard", onHeard);
   draw();
   root.replaceChildren(h("main.listen",
-    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về lộ trình" }, icon("back")), h("div", h("h1", "Thử tiếng đàn"), h("p.goal", "Âm thanh được xử lý ngay trong trình duyệt, không ghi lại và không gửi đi đâu."))),
+    h("header.lesson-top", h("a.icon-button", { href: "#/cai-dat", "aria-label": "Về cài đặt" }, icon("back")), h("div", h("h1", "Thử tiếng đàn"), h("p.goal", "Âm thanh được xử lý ngay trong trình duyệt, không ghi lại và không gửi đi đâu."))),
     input,
     h("section.heard", heardText, octaveText, keyboard.root),
     h("section", h("h2", "Bốn phép thử"), list, verdict)));

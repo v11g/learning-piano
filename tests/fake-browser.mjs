@@ -41,7 +41,7 @@ export function fakeBrowser({ width = 1200, height = 760 } = {}) {
     cancelAnimationFrame: (id) => clock.frames.delete(id),
     performance: { now: () => clock.time * 1000 },
     fetch: async () => ({ arrayBuffer: async () => new ArrayBuffer(8) }),
-    AbortController: window.AbortController, EventTarget: window.EventTarget, CustomEvent: window.CustomEvent,
+    AbortController: window.AbortController, EventTarget: window.EventTarget, CustomEvent: window.CustomEvent, Event: window.Event,
   };
   for (const [name, value] of Object.entries(globals)) Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
   Object.defineProperty(globalThis, "navigator", { value: window.navigator, configurable: true });

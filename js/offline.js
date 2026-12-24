@@ -1,4 +1,6 @@
 /** Chạy khi không có mạng, báo bản mới và cài như ứng dụng. Phần giữ tệp nằm ở sw.js. */
+import { settings } from "./store.js";
+
 const CHECK_EVERY = 30 * 60 * 1000;
 
 class Offline extends EventTarget {
@@ -12,6 +14,9 @@ class Offline extends EventTarget {
   get installed() {
     return navigator.standalone === true || window.matchMedia?.("(display-mode: standalone)").matches === true;
   }
+  get android() {
+    return /Android/.test(navigator.userAgent);
+  }
   get apple() {
     return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
@@ -22,11 +27,13 @@ class Offline extends EventTarget {
   async start() {
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
-      this.prompt = event;
+      this.prompt = event; // trình duyệt chỉ mời khi máy chưa cài
+      if (settings.installed) settings.installed = false;
       this.#changed();
     });
     window.addEventListener("appinstalled", () => {
       this.prompt = null;
+      settings.installed = true;
       this.#changed();
     });
     const workers = navigator.serviceWorker;

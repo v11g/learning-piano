@@ -1,6 +1,7 @@
-/** Mục "Ứng dụng" ở trang đầu và thanh báo bản mới. */
+/** Mục "Ứng dụng" ở trang Cài đặt và thanh báo bản mới. */
 import { offline } from "../offline.js";
-import { h } from "./dom.js";
+import { h, icon } from "./dom.js";
+import { installNow } from "./install.js";
 
 const bar = h("aside.update-bar", { hidden: true, role: "status" },
   h("span", "Có bản mới."),
@@ -22,18 +23,16 @@ export function updateBar(busy) {
 }
 
 export function appSection() {
-  const root = h("section.app-section");
+  const root = h("section.card.app-section");
   const draw = () => {
-    const { installed, prompt, apple, saved, waiting } = offline;
-    root.hidden = !prompt && !saved && !(apple && !installed);
+    const { installed, saved, waiting } = offline;
     root.replaceChildren(
       h("h2", "Ứng dụng"),
-      h("p", saved ? "Đã lưu vào máy, mở được khi không có mạng." : "Cài để mở từ màn hình chính và dùng khi không có mạng."),
+      h("p", installed ? "Đang chạy như ứng dụng đã cài." : "Cài để có biểu tượng trên màn hình chính, mở toàn màn hình và dùng khi mất mạng."),
       h("div.row",
         waiting && h("button.primary", { type: "button", onclick: () => offline.update() }, "Cập nhật bản mới"),
-        prompt && h("button", { type: "button", onclick: () => offline.install() }, "Cài ứng dụng")),
-      apple && !installed ? h("ol.steps", h("li", "Mở trang này bằng Safari, bấm nút Chia sẻ."), h("li", "Chọn Thêm vào MH chính."), h("li", "Bản cài giữ tiến độ riêng: tải tiến độ về ở mục bên dưới, rồi mở lại trong ứng dụng.")) : "",
-      saved ? h("p.app-version", `Bản ${saved.version}, ${saved.files} tệp`) : "");
+        !installed && h("button", { type: "button", onclick: () => installNow() }, icon("install"), h("span", offline.prompt ? "Cài ứng dụng" : "Xem cách cài"))),
+      h("p.app-version", saved ? `Đã lưu vào máy, mở được khi không có mạng. Bản ${saved.version}, ${saved.files} tệp.` : "Chưa lưu vào máy, cần mạng để mở."));
   };
   offline.addEventListener("change", draw);
   draw();

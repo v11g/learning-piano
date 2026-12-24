@@ -14,7 +14,7 @@ const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69
 const NAMES = { major: "Trưởng", minor: "Thứ" };
 const SPREAD = 1.2; // giây, để gom các nốt của một hợp âm gõ rải
 
-export function earView(root, ear, random = Math.random) {
+export function earView(root, ear, random = Math.random, back = "#/luyen") {
   const controller = new AbortController();
   const { signal } = controller;
   const input = ear.pool ? inputBar() : null;
@@ -136,13 +136,13 @@ export function earView(root, ear, random = Math.random) {
   }
   const earRestart = () => {
     dispose();
-    restart = earView(root, ear, random);
+    restart = earView(root, ear, random, back);
   };
   let restart = null;
 
   const best = earRecord(ear.id)?.best;
   root.replaceChildren(h("main.listen",
-    h("header.lesson-top", h("a.icon-button", { href: `#/bai/${lesson.id}`, "aria-label": "Quay lại bài học" }, icon("back")),
+    h("header.lesson-top", h("a.icon-button", { href: back, "aria-label": "Quay lại" }, icon("back")),
       h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
     card, input && h("section.check-manual", h("h2", "Trả lời bằng đàn"), input)));
   progress.textContent = `${ear.rounds} câu`;

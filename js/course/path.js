@@ -12,6 +12,10 @@ export function lessonProgress(lesson) {
   return { done, total, started, complete: done === total };
 }
 
+/** Ba phần của lộ trình. `branch` là null ở phần nền tảng chung. */
+export const PARTS = [{ id: "nen-tang", title: "Nền tảng", branch: null }, ...BRANCHES.map((b) => ({ ...b, branch: b.id }))];
+export const partOf = (lesson) => PARTS.find((p) => p.branch === lesson.branch);
+
 export const branchById = (id) => BRANCHES.find((b) => b.id === id) ?? null;
 export const chosenBranch = () => branchById(settings.branch);
 export const startLesson = () => lessonById(settings.start) ?? null;

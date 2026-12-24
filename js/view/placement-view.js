@@ -216,7 +216,7 @@ export function placementView(root) {
   const select = h("select", { id: "start-lesson" }, STAGES.map((stage, s) => h("optgroup", { label: stage.title },
     LESSONS.filter((l) => l.stage === s).map((l) => h("option", { value: l.id, selected: l.id === (startLesson()?.id ?? LESSONS[0].id) }, `Bài ${l.number}: ${l.title}`)))));
   root.replaceChildren(h("main.listen",
-    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về lộ trình" }, icon("back")),
+    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về trang đầu" }, icon("back")),
       h("div", h("h1", "Chọn bài bắt đầu"), h("p.goal", "Chơi vài câu ngắn. Trang dừng ở phần đầu tiên bạn chưa quen và bắt đầu từ đó."))),
     input, card,
     h("section.check-manual", h("h2", "Hoặc tự chọn"), h("div.row", h("label.sr", { for: "start-lesson" }, "Bài bắt đầu"), select,

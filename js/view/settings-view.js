@@ -1,0 +1,47 @@
+/** Cài đặt: tiếng đàn vào, bàn phím, ứng dụng, tiến độ. */
+import { exportProgress, importProgress, settings } from "../store.js";
+import { appSection } from "./app-section.js";
+import { choice, h } from "./dom.js";
+import { inputBar } from "./input-bar.js";
+
+let opened = false; // vừa mở một tệp tiến độ, để báo trên màn hình vẽ lại
+
+export function settingsView(root, redraw) {
+  const input = inputBar();
+  const app = appSection();
+  const status = h("p.input-note", { hidden: true, role: "status" });
+  const say = (text) => {
+    status.hidden = false;
+    status.textContent = text;
+  };
+  const file = h("input", { id: "progress-file", type: "file", accept: "application/json,.json", hidden: true, onchange: async () => {
+    try {
+      importProgress(await file.files[0].text());
+      opened = true;
+      redraw();
+    } catch (error) {
+      say(error instanceof SyntaxError ? "Tệp này không phải tiến độ của ứng dụng." : error.message);
+    }
+    file.value = "";
+  } });
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([exportProgress()], { type: "application/json" }));
+    h("a", { href: url, download: "tien-do-piano.json" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  root.replaceChildren(h("main.settings-page",
+    h("header.page-top", h("h1", "Cài đặt")),
+    h("div.cards",
+      app,
+      h("section.card", h("h2", "Tiếng đàn vào"), input, h("a", { href: "#/nghe" }, "Thử xem trang nghe đúng không")),
+      h("section.card", h("h2", "Bàn phím trên màn hình"), h("p", "Chọn 2D nếu máy chạy 3D bị giật."),
+        choice("Bàn phím trên màn hình", [["3d", "3D"], ["2d", "2D"]], settings.view ?? "3d", (view) => (settings.view = view))),
+      h("section.card", h("h2", "Tiến độ"), h("p", "Lưu trong máy này. Tải về nếu muốn chuyển sang máy khác, hoặc từ Safari sang ứng dụng đã cài."),
+        h("div.row", h("button", { type: "button", onclick: save }, "Tải tiến độ về"), h("button", { type: "button", onclick: () => file.click() }, "Mở tiến độ đã tải"), file), status))));
+  if (opened) say("Đã mở tiến độ.");
+  opened = false;
+  return () => {
+    input.dispose();
+    app.dispose();
+  };
+}

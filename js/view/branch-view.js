@@ -22,7 +22,7 @@ export function branchCards(onpick) {
 
 export function branchView(root) {
   root.replaceChildren(h("main.listen.branch-page",
-    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về lộ trình" }, icon("back")),
+    h("header.lesson-top", h("a.icon-button", { href: "#/lo-trinh", "aria-label": "Về danh sách bài" }, icon("back")),
       h("div", h("h1", "Chọn hướng đi"), h("p.goal", "Mười sáu bài đầu dùng chung cho cả hai. Đổi nhánh lúc nào cũng được, tiến độ giữ nguyên."))),
     branchCards((branch) => {
       const next = lessonsOf(branch.id).find((l) => !lessonProgress(l).complete) ?? lessonsOf(branch.id)[0];

@@ -1,5 +1,5 @@
 import { EARS, STAGES, lessonById } from "../course/course.js";
-import { branchById, nextStep } from "../course/path.js";
+import { branchById, nextStep, partOf } from "../course/path.js";
 import { pieceById } from "../course/pieces.js";
 import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
 import { earDone, earRecord, pieceDone, pieceRecord } from "../store.js";
@@ -38,7 +38,7 @@ export function lessonView(root, lesson) {
     return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), ` (nhánh ${branchById(other.branch).title}). ${why}`);
   });
   root.replaceChildren(h("main.lesson",
-    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về lộ trình" }, icon("back")),
+    h("header.lesson-top", h("a.icon-button", { href: `#/lo-trinh/${partOf(lesson).id}`, "aria-label": "Về danh sách bài" }, icon("back")),
       h("div", h("p", `Bài ${lesson.number}, ${branch ? `nhánh ${branch.title}` : STAGES[lesson.stage].title.toLowerCase()}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
     visuals.length ? h("div.visuals", visuals) : null,
     h("section.pieces", h("h2", "Tập"), h("ol", items, ears)),

@@ -81,6 +81,12 @@ export class PracticeView {
       : null;
     const modes = this.drill ? null : choice("Chế độ", [["wait", "Chờ nốt đúng"], ["tempo", "Theo nhịp"]], this.mode, (k) => { this.mode = k; this.#prepare(); });
 
+    // Màn hình rộng: các lựa chọn nằm thẳng trên thanh dưới. Điện thoại: gom vào một bảng để nhường chỗ cho khuông nhạc và phím.
+    this.optionPanel = h("div.control-options", { id: "practice-options" }, hands, modes,
+      h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel), this.clickButton, nameButton);
+    this.summary = h("span.summary");
+    this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
+
     this.root.replaceChildren(h("main.practice",
       h("header.practice-top",
         h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
@@ -89,9 +95,8 @@ export class PracticeView {
       h("section.sheet", this.notationHost, this.coach),
       h("section.stage", this.canvas, this.count, this.result),
       h("footer.controls",
-        hands, modes,
-        h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel),
-        h("div.control-buttons", this.playButton, this.drill ? null : this.demoButton, this.drill ? null : this.loopButton, this.drill ? null : this.clickButton, this.drill ? null : nameButton))));
+        this.drill ? null : this.optionPanel, this.drill ? null : this.optionsToggle,
+        h("div.control-buttons", this.playButton, this.drill ? null : this.demoButton, this.drill ? null : this.loopButton))));
     this.root.querySelector(".practice").classList.toggle("is-drill", Boolean(this.drill));
     this.#setSpeed(this.speed);
     this.#openStage();
@@ -102,6 +107,14 @@ export class PracticeView {
     this.observer = new ResizeObserver(resize);
     this.observer.observe(this.notationHost);
     this.observer.observe(this.canvas);
+  }
+
+  #openOptions(open) {
+    this.optionPanel.classList.toggle("open", open);
+    this.optionsToggle.setAttribute("aria-expanded", String(open));
+  }
+  #summarize() {
+    this.summary.replaceChildren(h("b", HAND_LABEL[this.hands]), h("small", this.mode === "tempo" ? `Theo nhịp, ${Math.round(this.speed * 100)}%` : "Chờ nốt đúng"));
   }
 
   async #openStage() {
@@ -136,7 +149,13 @@ export class PracticeView {
     hub.addEventListener("keydown", ({ detail }) => this.held.add(detail), { signal });
     hub.addEventListener("keyup", ({ detail }) => this.held.delete(detail), { signal });
     hub.addEventListener("change", () => this.#coachNext(), { signal });
+    document.addEventListener("pointerdown", ({ target }) => this.optionPanel.contains(target) || this.optionsToggle.contains(target) || this.#openOptions(false), { signal });
     window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && this.optionPanel.classList.contains("open")) {
+        this.#openOptions(false);
+        this.optionsToggle.focus();
+        return;
+      }
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === " " && !event.target.closest("button, input")) {
         event.preventDefault();
@@ -486,12 +505,14 @@ export class PracticeView {
     this.speed = value;
     settings.speed = value;
     this.speedLabel.textContent = `${Math.round(value * 100)}%`;
+    this.#summarize();
     if (this.running) this.#stop();
   }
 
   #buttons() {
     const label = this.running === "tempo" ? "Dừng" : this.mode === "tempo" ? "Bắt đầu" : "Từ đầu";
     this.playButton.replaceChildren(icon(this.running === "tempo" ? "stop" : "play"), h("span", label));
+    this.#summarize();
     this.demoButton.lastChild.textContent = this.running === "demo" ? "Dừng nghe" : "Nghe mẫu";
     this.loopButton.setAttribute("aria-pressed", String(Boolean(this.loop)));
     this.loopButton.toggleAttribute("data-long", Boolean(this.loop)); // khung hẹp chỉ hiện chữ khi đang lặp

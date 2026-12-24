@@ -5,39 +5,73 @@ import { pieceById } from "./course/pieces.js";
 import { offline } from "./offline.js";
 import { updateBar } from "./view/app-section.js";
 import { branchView } from "./view/branch-view.js";
+import { drillsView } from "./view/drills-view.js";
 import { earView } from "./view/ear-view.js";
 import { homeView } from "./view/home-view.js";
 import { lessonView } from "./view/lesson-view.js";
 import { listenView } from "./view/listen-view.js";
+import { pathView } from "./view/path-view.js";
 import { placementView } from "./view/placement-view.js";
 import { PracticeView } from "./view/practice-view.js";
+import { settingsView } from "./view/settings-view.js";
+import { Shell } from "./view/shell.js";
+import { sheetsView } from "./view/sheets-view.js";
 
-const root = document.getElementById("app");
+const shell = new Shell(document.getElementById("app"));
+const root = shell.page;
 let dispose = null;
+let shown = null; // địa chỉ đang hiện
+let origin = null; // trang danh sách hoặc bài học đã mở màn hình tập, để nút quay lại về đúng chỗ
+const scrolls = new Map(); // chỗ đang cuộn ở mỗi trang danh sách
+
+const read = (hash) => hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+
+/** Mỗi địa chỉ thuộc một nơi trong thanh điều hướng, và vẽ bằng một màn hình. */
+function screenOf([page, id, pieceId, hands]) {
+  const lesson = page === "bai" ? lessonById(id) : null;
+  if (lesson && pieceId && lesson.play.some(([p]) => p === pieceId)) return { place: "bai-hoc", screen: "practice", lesson, task: true, draw: () => practice(lesson, pieceId, hands) };
+  if (lesson) return { place: "bai-hoc", exact: false, lesson, draw: () => lessonView(root, lesson) };
+  const drillOf = page === "doc-not" && DRILLS.find((d) => d.id === id);
+  if (drillOf) return { place: "luyen", screen: "practice", task: true, draw: () => drill(drillOf) };
+  const ear = page === "nghe-hop-am" && EARS.find((e) => e.id === id);
+  if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => earView(root, ear, Math.random, origin ?? "#/luyen") };
+  if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
+  if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
+  if (page === "ban-nhac") return { place: "ban-nhac", list: true, draw: () => sheetsView(root) };
+  if (page === "cai-dat") return { place: "cai-dat", list: true, draw: () => settingsView(root, redraw) };
+  if (page === "nghe") return { place: "cai-dat", exact: false, draw: () => listenView(root) };
+  if (page === "chon-bai") return { place: "bai-hoc", screen: "focus", exact: false, draw: () => placementView(root) };
+  if (page === "huong-di") return { place: "bai-hoc", exact: false, draw: () => branchView(root) };
+  return { place: "trang-dau", list: true, home: true, draw: () => homeView(root) };
+}
 
 function route() {
-  dispose?.();
-  dispose = null;
-  const [page, id, pieceId, hands] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  const lesson = page === "bai" ? lessonById(id) : null;
-  if (lesson && pieceId && lesson.play.some(([p]) => p === pieceId)) dispose = practice(lesson, pieceId, hands);
-  else if (lesson) dispose = lessonView(root, lesson);
-  else if (page === "doc-not" && DRILLS.some((d) => d.id === id)) dispose = drill(DRILLS.find((d) => d.id === id));
-  else if (page === "nghe-hop-am" && EARS.some((e) => e.id === id)) dispose = earView(root, EARS.find((e) => e.id === id));
-  else if (page === "nghe") dispose = listenView(root);
-  else if (page === "chon-bai") dispose = placementView(root);
-  else if (page === "huong-di") dispose = branchView(root);
-  else dispose = homeView(root, redrawHome);
-  const heading = root.querySelector("h1")?.textContent ?? "Tập piano";
-  document.title = heading === "Tập piano" ? heading : `${heading} | Tập piano`;
-  updateBar(Boolean(root.querySelector(".practice, .check")));
-  offline.check();
-  window.scrollTo(0, 0);
+  const hash = location.hash || "#/";
+  const before = shown && screenOf(read(shown));
+  if (before?.list) scrolls.set(shown, window.scrollY);
+  const now = screenOf(read(hash));
+  if (!now.task) origin = null;
+  else if (before && !before.task) origin = before.screen ? null : shown;
+  const deeper = before && !before.list; // vừa từ trong ra: về đúng chỗ đang cuộn
+  shown = hash;
+  render(now);
+  window.scrollTo(0, now.list && deeper ? scrolls.get(hash) ?? 0 : 0);
+  if (now.place === "bai-hoc" && now.list && !(deeper && scrolls.has(hash))) root.querySelector(".keys .current")?.scrollIntoView?.({ block: "nearest" });
+  if (before) shell.focusPage();
 }
-/** Vẽ lại trang đầu sau khi đổi nhánh hoặc nhập tiến độ, giữ nguyên chỗ đang cuộn. */
-function redrawHome() {
+function render(now) {
+  dispose?.();
+  shell.update(now); // xếp khung trước, để màn hình đo đúng bề rộng
+  dispose = now.draw();
+  const heading = now.home ? null : root.querySelector("h1")?.textContent;
+  document.title = heading ? `${heading} | Tập piano` : "Tập piano";
+  updateBar(Boolean(now.screen));
+  offline.check();
+}
+/** Vẽ lại sau khi đổi nhánh hoặc nhập tiến độ, giữ nguyên chỗ đang cuộn. */
+function redraw() {
   const { scrollY } = window;
-  route();
+  render(screenOf(read(shown)));
   window.scrollTo(0, scrollY);
 }
 
@@ -49,15 +83,16 @@ function practice(lesson, pieceId, hands) {
   const next = at >= 0 && after
     ? { href: `#/bai/${lesson.id}/${after[0]}/${after[1]}`, label: after[0] === pieceId ? (after[1] === "RL" ? "Ghép hai tay" : "Sang tay trái") : `Tiếp: ${pieceById(after[0]).title}` }
     : lesson.ears.length ? { href: `#/nghe-hop-am/${lesson.ears[0]}`, label: "Sang phần luyện nghe" } : nextStep(lesson);
-  const view = new PracticeView(root, { piece: pieceById(pieceId), hands, names: lesson.names || undefined, back: `#/bai/${lesson.id}`, next });
+  const view = new PracticeView(root, { piece: pieceById(pieceId), hands, names: lesson.names || undefined, back: origin ?? `#/bai/${lesson.id}`, next });
   return () => view.dispose();
 }
 
 function drill(definition) {
   let view;
+  const back = origin ?? "#/luyen";
   const start = () => {
     view?.dispose();
-    view = new PracticeView(root, { piece: drillPiece(definition), drill: definition, back: "#/", next: { href: "#/", label: "Về lộ trình" }, again: start });
+    view = new PracticeView(root, { piece: drillPiece(definition), drill: definition, back, next: { href: "#/luyen", label: "Bài luyện khác" }, again: start });
   };
   start();
   return () => view.dispose();
