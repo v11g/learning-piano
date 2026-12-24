@@ -55,7 +55,9 @@ export class Notation {
     const both = Boolean(score.hands.R && score.hands.L);
     const shown = both ? ["R", "L"] : [score.hands.R ? "R" : "L"];
     this.topY = lift + (score.chords ? 62 : 46) + this.#ledgerRoom(score, shown[0]);
-    const gap = view.names && both ? 136 : 112;
+    // Tên nốt của hai tay cùng nằm giữa hai khuông: hợp âm càng nhiều nốt thì khuông càng xa nhau
+    const stack = (hand) => Math.max(...voicesOf(score.hands[hand]).flatMap((v) => v.events.map((e) => e.pitches.length)));
+    const gap = view.names && both ? 136 + 13 * Math.max(0, stack("R") + stack("L") - 4) : 112;
     const bottom = this.topY + (both ? gap : 0) + 100;
     this.naturalHeight = bottom + 8;
     this.staffY = Object.fromEntries(shown.map((h, i) => [h, this.topY + i * gap - 40]));
@@ -300,8 +302,11 @@ export class Notation {
         }
         const x = note.getAbsoluteX() + 6;
         const fresh = event.pitches.filter((p) => !p.tied);
+        const two = parts.length > 1; // hai bè: tên nốt nằm cùng phía với số ngón của bè đó, lùi ra ngoài
+        let clear = 0;
         if (view.fingers !== "none") {
           const list = [...fresh].sort((a, b) => b.midi - a.midi).filter((p) => p.finger && (view.fingers === "all" || !p.guessed));
+          if (two) clear = list.length * 12;
           list.forEach((p, i) => {
             const y = above !== second ? Math.min(staffTop - 7, top - 6) - (list.length - 1 - i) * 11 : Math.max(staffBottom + 15, low + 13) + i * 11;
             this.#text(x, y, p.finger, `finger hand-${hand}`);
@@ -310,11 +315,13 @@ export class Notation {
           });
         }
         if (view.names && fresh.length) {
-          const y = above ? Math.max(staffBottom + 17, low + 14) : Math.min(staffTop - 8, top - 6);
-          const names = [...fresh].sort((a, b) => a.midi - b.midi).map((p) => NOTE_NAMES[p.step] + (p.alter > 0 ? "♯" : p.alter < 0 ? "♭" : ""));
-          if (names.length === 1) this.#text(x, y, names[0], "note-name");
-          if (above) this.edges.bottom = Math.max(this.edges.bottom, y + (names.length - 1) * 13);
-          if (names.length > 1) names.reverse().forEach((n, i) => this.#text(x, above ? y + i * 13 : y - (names.length - 1 - i) * 13, n, "note-name"));
+          const under = two ? above === second : above;
+          const y = under ? Math.max(staffBottom + 17, low + 14) + clear : Math.min(staffTop - 8, top - 6) - clear;
+          const names = [...fresh].sort((a, b) => b.midi - a.midi).map((p) => NOTE_NAMES[p.step] + (p.alter > 0 ? "♯" : p.alter < 0 ? "♭" : ""));
+          const last = (names.length - 1) * 13;
+          names.forEach((n, i) => this.#text(x, under ? y + i * 13 : y - last + i * 13, n, "note-name"));
+          if (under) this.edges.bottom = Math.max(this.edges.bottom, y + last);
+          else this.edges.top = Math.min(this.edges.top, y - last);
         }
       }
     }
