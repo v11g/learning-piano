@@ -4,7 +4,14 @@ Trang tĩnh để tập piano: bấm trên đàn thật, trang nghe qua micro (h
 
 Dùng ngay: https://v11g.github.io/learning-piano/
 
-45 bài học, 83 mục tập. 16 bài đầu là nền tảng chung, sau đó chia hai nhánh: **Đệm hát** (bài 17–23, 34–38) và **Cổ điển** (bài 24–33, 39–45). Trang **Chọn bài bắt đầu** (`#/chon-bai`) cho chơi vài câu ngắn rồi đề nghị bài hợp trình độ. Số bài tính theo thứ tự trong `course.js` nên bài mới luôn thêm vào cuối, để số bài đã in ra giấy không đổi.
+71 bài học, 131 mục tập, chia theo cấp. Mỗi cấp có phần chung rồi hai nhánh, **Đệm hát** và **Cổ điển**:
+
+- **Sơ cấp**: bài 1–16 chung, Đệm hát 17–23 và 34–38, Cổ điển 24–33 và 39–45.
+- **Trung cấp**: bài 46–56 chung, Đệm hát 57–64, Cổ điển 65–71.
+
+Cấp sau mở khi đạt bài kiểm tra cuối cấp trước (`#/kiem-tra/so-cap`). Bài kiểm tra hỏi những gì có trong phần chung và làm được lúc nào cũng được, nên người đã biết chơi không phải học lại từng bài. Mỗi phần tính riêng, đạt phần nào giữ phần đó, thử lại không giới hạn. Bài còn khóa vẫn hiện trong lộ trình kèm những việc còn lại. Khóa chỉ là để dẫn đường: tiến độ nằm trong trình duyệt của người học.
+
+ Trang **Chọn bài bắt đầu** (`#/chon-bai`) cho chơi vài câu ngắn rồi đề nghị bài hợp trình độ. Số bài tính theo thứ tự trong `course.js` nên bài mới luôn thêm vào cuối, để số bài đã in ra giấy không đổi.
 
 ## Chạy trên máy
 
@@ -77,9 +84,11 @@ index.html              trang chính
 selftest.html           tự kiểm tra trình duyệt và bộ nghe
 js/main.js              điều hướng theo phần sau dấu #
 js/course/course.js     lộ trình, lời dẫn, hình minh họa, bài luyện đọc nốt
-js/course/pieces.js     nốt nhạc của 83 mục tập
+js/course/pieces.js     nốt nhạc của Sơ cấp; pieces-trung-cap.js của Trung cấp
+js/course/course-trung-cap.js  lộ trình Trung cấp
+js/course/level-tests.js  bài kiểm tra cuối mỗi cấp
 js/course/placement.js  các phần của bài kiểm tra đầu vào và cách chấm
-js/course/path.js       bài bắt đầu, nhánh đã chọn, bài nên học tiếp
+js/course/path.js       cấp nào đang mở, bài bắt đầu, nhánh đã chọn, bài nên học tiếp
 js/offline.js, sw.js    giữ tệp trong máy, báo bản mới, cài như ứng dụng
 js/audio/               micro, bộ nhận nốt, tiếng đàn mẫu
 js/input/hub.js         gom micro, MIDI, chuột, bàn phím thành một loại sự kiện
@@ -142,6 +151,8 @@ Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình 
 
 ## Độ chính xác đã đo
 
+Hai prelude của Chopin (bài 70, 71) có hợp âm lặp liên tục, micro không tách được từng lần gõ lại (bài 71 sót 72% số lần). Với bài có `listen: "main"`, trang chấm giai điệu, nốt trầm và chỗ đổi hợp âm khi nghe bằng micro (sót 7%), còn nối MIDI thì chấm từng nốt.
+
 Đo trên **âm thanh dựng từ tiếng đàn thật thu sẵn**, chưa phải người thật chơi trước micro thật. Mỗi lượt là trọn một mục tập, chơi như người mới: tay không đều, giữ phím chồng lên nhau, có lúc khựng. Tiếng đi qua loa của đàn, phòng, micro laptop hoặc điện thoại, tạp âm 14 đến 45 dB, bộ khử ồn, tự chỉnh âm lượng, tai nghe Bluetooth. Chín cây đàn dùng để đo **không có trong dữ liệu huấn luyện**.
 
 | 270 lượt, bài 1–16 | Trước: đánh đúng cả bài và được trọn điểm | Nay | Bắt được nốt nhầm thật |
@@ -152,8 +163,9 @@ Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình 
 | Đàn phím nhỏ | 84% | 100% | 98% |
 | Cả bốn nhóm, máy bị hụt tiếng liên tục | 50% | 99,5% | 94% |
 | Bài 17–45, nhiều hợp âm và hai tay | 76% | 99% | 94% |
+| Bài 46–71 (Trung cấp), có cả pedal | chưa có | 100% | 95% |
 
-Khoảng 2% số lần gõ (6% ở các bài 17–45) trang chưa nghe ra và chờ bấm lại; chỗ đó không bị trừ điểm.
+Khoảng 2% số lần gõ (6% ở các bài 17–45, 7% ở Trung cấp) trang chưa nghe ra và chờ bấm lại; chỗ đó không bị trừ điểm.
 
 Theo nhịp, người chơi đúng mọi nốt nhưng lệch nhịp và đôi khi khựng: trước đây 84% số nốt được nhận, nay 98%.
 
@@ -174,7 +186,7 @@ Chỗ yếu đã biết: khi bản nhạc yêu cầu hai nốt cách nhau một 
 
 - Trang chấm cao độ và thời điểm gõ, cả trong bài kiểm tra đầu vào. Nó không chấm độ dài giữ phím, độ mạnh nhẹ, legato hay pedal.
 - Số ngón in trên khuông là do người soạn ghi. Số ngón còn lại trên phím 3D do máy suy ra, nên có chỗ chưa phải cách tốt nhất.
-- Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in. Schumann, Menuet Sol thứ, Musette và Arabesque đã đối chiếu với bản khắc của Mutopia; dấu láy và phần chơi lặp lại được lược bớt.
+- Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in. Các tác phẩm Trung cấp đã được so từng nốt bằng máy với một bản khắc khác: Burgmüller, Tchaikovsky, Satie, Schumann, Chopin với bản của Mutopia, Bach với bản CC0 của Noctave; giai điệu Foster và dân ca với kho mẫu của music21. Schumann, Menuet Sol thứ, Musette và Arabesque đã đối chiếu với bản khắc của Mutopia; dấu láy và phần chơi lặp lại được lược bớt.
 - Micro tai nghe Bluetooth cắt mất nhiều dải âm, nên dùng micro của máy hoặc micro cắm dây.
 
 Giấy phép của thư viện, phông và tiếng đàn: xem `LICENSES.md`.

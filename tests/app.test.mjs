@@ -12,7 +12,11 @@ const { LESSONS, DRILLS } = await import("../js/course/course.js");
 const { PIECES, pieceById } = await import("../js/course/pieces.js");
 const { buildScore, stepsFor } = await import("../js/practice/score.js");
 const { fromKeys } = await import("../js/practice/match.js");
-const { pieceRecord, settings } = await import("../js/store.js");
+const { pieceRecord, recordTest, settings } = await import("../js/store.js");
+const { LEVEL_TESTS } = await import("../js/course/level-tests.js");
+const { PARTS, isOpen } = await import("../js/course/path.js");
+/** Coi như đã qua mọi bài kiểm tra cuối cấp, để mở hết các bài. Chuyện khóa và mở có kiểm thử riêng ở levels.test.mjs. */
+const openAll = () => Object.entries(LEVEL_TESTS).forEach(([level, parts]) => parts.forEach((part) => recordTest(level, part.id)));
 await import("../js/main.js");
 
 const go = async (hash) => {
@@ -30,17 +34,18 @@ const noStrayWords = () => assert.doesNotMatch(app.textContent, /\b(null|undefin
 const coach = () => app.querySelector(".coach").textContent;
 const midisOf = (step) => [...new Set(step.notes.map((n) => n.midi))];
 
-test("lộ trình ba phần và thanh bên đều liệt kê đủ bài", async () => {
+test("lộ trình mọi cấp và thanh bên đều liệt kê đủ bài", async () => {
   await go("#/");
   let count = 0, current = 0;
-  for (const part of ["nen-tang", "dem-hat", "co-dien"]) {
-    await go(`#/lo-trinh/${part}`);
+  for (const part of PARTS) {
+    await go(`#/lo-trinh/${part.id}`);
     count += app.querySelectorAll(".keys li").length;
     current += app.querySelectorAll(".keys .current").length;
   }
   assert.equal(count, LESSONS.length);
   assert.equal(current, 1);
-  assert.equal(app.querySelectorAll(".side-keys li").length, LESSONS.length);
+  assert.equal(app.querySelectorAll(".side-keys li").length, LESSONS.filter(isOpen).length);
+  assert.equal(app.querySelectorAll(".side-level").length, Object.keys(LEVEL_TESTS).length);
 });
 
 test("điều hướng: máy tính, máy tính bảng, điện thoại dọc và ngang, màn hình tập", async () => {
@@ -134,6 +139,7 @@ test("mời cài: hiện trên điện thoại tới khi cài hoặc bấm Để
 });
 
 test("mọi bài học mở được", async () => {
+  openAll();
   for (const lesson of LESSONS) {
     await go(`#/bai/${lesson.id}`);
     assert.equal(app.querySelector("h1").textContent, lesson.title);
@@ -379,7 +385,7 @@ test("kiểm tra đầu vào: chơi đúng hết thì qua mọi phần và đư�
   assert.ok(button("Đang theo nhánh này"));
   assert.match(app.querySelector(".side-tree").textContent, /Cổ điểnđang theo/);
   await go("#/");
-  assert.match(app.querySelector(".hero").textContent, /Bài \d+/);
+  assert.match(app.querySelector(".hero").textContent, /Bài \d+|Kiểm tra cuối/);
 });
 
 test("kiểm tra đầu vào: đọc nốt đúng thì sang phần sau, chưa học thì bắt đầu ở đó", async () => {
@@ -486,11 +492,12 @@ test("luyện nghe: đủ câu, chấm đúng, lưu kết quả, bấm lại tr�
         assert.match(host.querySelector(".coach").textContent, /nghe ra G/);
         clock.time += 2;
         heard(SOUND.C);
-      } else find(ear.pool ? (round === 3 ? "F" : "C") : round === 3 ? "Thứ" : "Trưởng").click();
+      } else if (ear.kinds) find(round === 3 ? "Át bảy" : "Trưởng bảy").click();
+      else find(ear.pool ? (round === 3 ? "F" : "C") : round === 3 ? "Thứ" : "Trưởng").click();
       assert.doesNotMatch(host.textContent, /null|undefined|false/);
       (find("Câu sau") ?? find("Xem kết quả")).click();
     }
-    assert.match(host.querySelector(".check h2").textContent, ear.loops ? /20\/20/ : /9\/10/, ear.id);
+    assert.match(host.querySelector(".check h2").textContent, ear.loops ? /20\/20/ : new RegExp(`${ear.rounds - 1}/${ear.rounds}`), ear.id);
     assert.ok(earRecord(ear.id).best >= 0.9);
     dispose();
   }

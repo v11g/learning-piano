@@ -1,6 +1,6 @@
 /** Điều hướng theo phần sau dấu # nên chạy được ở mọi thư mục con, không cần cấu hình máy chủ. */
-import { DRILLS, EARS, drillPiece, lessonById } from "./course/course.js";
-import { nextStep } from "./course/path.js";
+import { DRILLS, EARS, drillPiece, lessonById, lessonOfEar, levelById } from "./course/course.js";
+import { isOpen, nextStep, unlocked } from "./course/path.js";
 import { pieceById } from "./course/pieces.js";
 import { hub } from "./input/hub.js";
 import { offline } from "./offline.js";
@@ -11,6 +11,7 @@ import { earView } from "./view/ear-view.js";
 import { leaveFullscreen } from "./view/focus.js";
 import { homeView } from "./view/home-view.js";
 import { lessonView } from "./view/lesson-view.js";
+import { lockedView } from "./view/level-view.js";
 import { listenView } from "./view/listen-view.js";
 import { pathView } from "./view/path-view.js";
 import { placementView } from "./view/placement-view.js";
@@ -18,6 +19,7 @@ import { PracticeView } from "./view/practice-view.js";
 import { settingsView } from "./view/settings-view.js";
 import { Shell } from "./view/shell.js";
 import { sheetsView } from "./view/sheets-view.js";
+import { testView } from "./view/test-view.js";
 
 const shell = new Shell(document.getElementById("app"));
 const root = shell.page;
@@ -31,11 +33,13 @@ const read = (hash) => hash.replace(/^#\/?/, "").split("/").map(decodeURICompone
 /** Mỗi địa chỉ thuộc một nơi trong thanh điều hướng, và vẽ bằng một màn hình. */
 function screenOf([page, id, pieceId, hands]) {
   const lesson = page === "bai" ? lessonById(id) : null;
+  if (lesson && !isOpen(lesson)) return { place: "bai-hoc", exact: false, draw: () => lockedView(root, lesson.level, lesson) };
   if (lesson && pieceId && lesson.play.some(([p]) => p === pieceId)) return { place: "bai-hoc", screen: "practice", lesson, task: true, draw: () => practice(lesson, pieceId, hands) };
   if (lesson) return { place: "bai-hoc", exact: false, lesson, draw: () => lessonView(root, lesson) };
   const drillOf = page === "doc-not" && DRILLS.find((d) => d.id === id);
   if (drillOf) return { place: "luyen", screen: "practice", task: true, draw: () => drill(drillOf) };
   const ear = page === "nghe-hop-am" && EARS.find((e) => e.id === id);
+  if (ear && !isOpen(lessonOfEar(ear.id))) return { place: "luyen", exact: false, draw: () => lockedView(root, lessonOfEar(ear.id).level, lessonOfEar(ear.id)) };
   if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => earView(root, ear, Math.random, origin ?? "#/luyen") };
   if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
   if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
@@ -43,7 +47,11 @@ function screenOf([page, id, pieceId, hands]) {
   if (page === "cai-dat") return { place: "cai-dat", list: true, draw: () => settingsView(root, redraw) };
   if (page === "nghe") return { place: "cai-dat", exact: false, draw: () => listenView(root) };
   if (page === "chon-bai") return { place: "bai-hoc", screen: "focus", exact: false, draw: () => placementView(root) };
-  if (page === "huong-di") return { place: "bai-hoc", exact: false, draw: () => branchView(root) };
+  if (page === "huong-di") return { place: "bai-hoc", exact: false, draw: () => branchView(root, id) };
+  if (page === "kiem-tra" && levelById(id)) {
+    if (!unlocked(id)) return { place: "bai-hoc", exact: false, draw: () => lockedView(root, id) };
+    return { place: "bai-hoc", screen: "focus", exact: false, test: id, draw: () => testView(root, id) };
+  }
   return { place: "trang-dau", list: true, home: true, draw: () => homeView(root) };
 }
 

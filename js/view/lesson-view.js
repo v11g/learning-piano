@@ -1,4 +1,4 @@
-import { EARS, STAGES, lessonById } from "../course/course.js";
+import { EARS, STAGES, lessonById, levelById } from "../course/course.js";
 import { branchById, nextStep, partOf } from "../course/path.js";
 import { pieceById } from "../course/pieces.js";
 import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
@@ -18,6 +18,7 @@ export function lessonView(root, lesson) {
     const best = pieceRecord(id)?.best ?? {};
     return h("li",
       h("div.piece-name", h("h3", piece.title), piece.source && h("p", piece.source),
+        piece.listen === "main" && h("p.listen-note", "Bài dày hợp âm. Dùng micro thì trang chấm giai điệu, nốt trầm và chỗ đổi hợp âm. Nối đàn điện qua dây USB thì chấm từng nốt."),
         SHEET_PAGES[id] && h("a.sheet-link", { href: `${SHEETS}#page=${SHEET_PAGES[id]}`, target: "_blank", rel: "noopener" }, `Bản in, trang ${SHEET_PAGES[id]}`)),
       h("div.piece-hands", hands.map((k) => {
         const top = Math.max(best[`${k}/wait`]?.accuracy ?? 0, best[`${k}/tempo`]?.accuracy ?? 0);
@@ -35,11 +36,12 @@ export function lessonView(root, lesson) {
   });
   const also = lesson.also.map(([id, why]) => {
     const other = lessonById(id);
-    return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), ` (nhánh ${branchById(other.branch).title}). ${why}`);
+    const where = other.branch !== null && other.branch !== lesson.branch ? ` (nhánh ${branchById(other.branch).title})` : "";
+    return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), `${where}. ${why}`);
   });
   root.replaceChildren(h("main.lesson",
     h("header.lesson-top", h("a.icon-button", { href: `#/lo-trinh/${partOf(lesson).id}`, "aria-label": "Về danh sách bài" }, icon("back")),
-      h("div", h("p", `Bài ${lesson.number}, ${branch ? `nhánh ${branch.title}` : STAGES[lesson.stage].title.toLowerCase()}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
+      h("div", h("p", `Bài ${lesson.number}, ${branch ? `nhánh ${branch.title}` : STAGES[lesson.stage].title.toLowerCase()}${lesson.level === "so-cap" ? "" : `, ${levelById(lesson.level).title}`}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
     visuals.length ? h("div.visuals", visuals) : null,
     h("section.pieces", h("h2", "Tập"), h("ol", items, ears)),
     also.length ? h("section.also", h("h2", "Nên xem thêm"), h("ul", also)) : null,

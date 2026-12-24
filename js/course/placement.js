@@ -9,14 +9,14 @@ import { spell } from "./course.js";
 const ly = String.raw;
 
 /** `count` nốt từ `pool`, hai nốt liền nhau khác nhau. `must`: nốt bắt buộc phải có. */
-function pick(pool, count, random, must = null) {
+export function pick(pool, count, random, must = null) {
   const list = [];
   while (list.length < count) list.push(one(random, pool.filter((m) => m !== list.at(-1))));
   if (must !== null && !list.includes(must)) list[Math.floor(random() * count)] = must;
   return list;
 }
 const line = (midis, flats = false) => midis.map((m) => `${spell(m, flats)}4`).join(" ") + " |";
-const one = (random, list) => list[Math.floor(random() * list.length)];
+export const one = (random, list) => list[Math.floor(random() * list.length)];
 
 export const PLACEMENT = [
   {
@@ -68,8 +68,8 @@ export function placementPiece(step, random = Math.random) {
 const MISSES = 1; // số chỗ được phép vấp trong một phần đọc nốt
 const SLOW = 5; // giây cho mỗi lần bấm
 
-/** @returns {boolean} đọc đủ trôi để qua phần này */
-export const readsWell = ({ clean, total, seconds }) => clean >= total - MISSES && seconds / total <= SLOW;
+/** @returns {boolean} đọc đủ trôi để qua phần này. Đoạn dài được vấp nhiều chỗ hơn, vì micro cũng có thể nghe nhầm. */
+export const readsWell = ({ clean, total, seconds }, slow = SLOW) => clean >= total - Math.max(MISSES, Math.floor(total * 0.15)) && seconds / total <= slow;
 
 /**
  * Chấm nhịp theo độ lệch so với chính người chơi: lệch đều một phía là độ trễ của micro, không phải lỗi nhịp.

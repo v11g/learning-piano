@@ -145,6 +145,8 @@ def perform(steps, sec, rng, style, wrongp):
                 hold = full + rng.uniform(0, 0.12)
             if rng.random() < style["hang"]:
                 hold = full + rng.uniform(0.1, 0.9)
+            if style.get("pedal") and s.get("ring"):  # pedal giữ mọi nốt tới lúc đổi
+                hold = max(hold, (s["ring"] - s["start"]) * sec * rng.uniform(0.9, 1.05))
             notes.append(
                 [
                     t + (rng.uniform(0, roll) if n is not s["notes"][0] else 0),
@@ -177,12 +179,16 @@ def render(a):
         s = dict(id="-")
     else:
         s = cand[rng.integers(len(cand))]
-        steps = s["steps"][:40]
+        steps = s["steps"]
+        if len(steps) > 40:  # bài dài: lấy một đoạn 40 lần gõ ở chỗ bất kỳ
+            at = rng.integers(len(steps) - 39)
+            steps = steps[at : at + 40]
         sec = 60 / (s["tempo"] * rng.uniform(0.55, 1.05)) / s["beat"]
     style = dict(
         uneven=rng.random() ** 2 * 2,
         legato=rng.choice([0.1, 0.5, 0.9]),
         hang=rng.choice([0, 0.08, 0.3], p=[0.5, 0.3, 0.2]),
+        pedal=rng.random() < 0.75,
     )
     notes, truth, end = perform(steps, sec, rng, style, wrongp)
     L = int((end + 1.5) * SR)
@@ -278,6 +284,7 @@ def render(a):
         hang=float(style["hang"]),
         thump=float(20 * np.log10(thl)),
         steps=[[n["midi"] for n in q["notes"]] for q in steps],
+        main=[q.get("main") for q in steps] if "main" in steps[0] else None,
         truth=[
             dict(t=float(q["t"]), step=q["step"], midis=[int(m) for m in q["midis"]], wrong=q["wrong"])
             for q in truth

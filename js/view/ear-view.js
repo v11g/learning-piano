@@ -10,8 +10,10 @@ import { inputBar } from "./input-bar.js";
 import { flatKeyboard } from "./visuals.js";
 
 /** Nốt trầm rồi ba nốt tay phải, các thế gần nhau. */
-const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69], F: [41, 60, 65, 69] };
-const NAMES = { major: "Trưởng", minor: "Thứ" };
+const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69], F: [41, 60, 65, 69], Dm7: [50, 60, 65, 69], G7: [43, 59, 65, 67], Cmaj7: [48, 59, 64, 67], Am7: [45, 60, 64, 67] };
+const NAMES = { major: "Trưởng", minor: "Thứ", maj7: "Trưởng bảy", 7: "Át bảy", m7: "Thứ bảy", m7b5: "Nửa giảm" };
+/** Các nốt của một màu hợp âm, tính từ nốt gốc. */
+const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], maj7: [0, 4, 7, 11], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10] };
 const SPREAD = 1.2; // giây, để gom các nốt của một hợp âm gõ rải
 
 export function earView(root, ear, random = Math.random, back = "#/luyen") {
@@ -26,7 +28,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
   const answers = h("div.answers");
   const actions = h("div.row");
   const card = h("section.check", progress, slots, coach, answers, actions, keyboard.root);
-  const options = ear.pool ?? ["major", "minor"];
+  const options = ear.pool ?? ear.kinds ?? ["major", "minor"];
   let round = 0, right = 0, asked = 0, question, given, locked = true, timer = 0, recent = [];
 
   const pick = (list) => list[Math.floor(random() * list.length)];
@@ -34,7 +36,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
     coach.textContent = text;
     coach.dataset.tone = tone;
   };
-  const chordOf = (name, root) => VOICINGS[name] ?? [root - 12, root, root + (name === "minor" ? 3 : 4), root + 7];
+  const chordOf = (name, root) => VOICINGS[name] ?? [root - 12, ...KINDS[name].map((n) => root + n)];
 
   function ask() {
     clearTimeout(timer);
@@ -87,7 +89,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
     if (!given.length && question === names) {
       locked = false;
       draw();
-      say(ear.loops ? "Nghe nốt trầm, rồi chọn bốn hợp âm theo thứ tự." : reference ? "Trang chơi C làm mốc, rồi tới hợp âm cần đoán." : "Trưởng hay thứ?");
+      say(ear.loops ? "Nghe nốt trầm, rồi chọn bốn hợp âm theo thứ tự." : reference ? "Trang chơi C làm mốc, rồi tới hợp âm cần đoán." : ear.kinds ? "Hợp âm này màu gì?" : "Trưởng hay thứ?");
     }
   }
 
@@ -108,7 +110,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
     const midis = chordOf(question.at(-1), question.root);
     if (!ear.loops) keyboard.show(new Map(midis.map((m, i) => [m, { hand: i ? "R" : "L" }])));
     actions.append(
-      !ear.pool && ok < 1 ? h("button", { type: "button", onclick: () => play({ names: ["major", "minor"] }) }, "So trưởng với thứ") : "",
+      !ear.pool && ok < 1 ? h("button", { type: "button", onclick: () => play({ names: ear.kinds ? [question[0], given[0]] : ["major", "minor"] }) }, ear.kinds ? "So hai màu" : "So trưởng với thứ") : "",
       h("button.primary", { type: "button", onclick: round < ear.rounds ? ask : finish }, round < ear.rounds ? "Câu sau" : "Xem kết quả"));
     if (ok === question.length && round < ear.rounds) timer = setTimeout(ask, 1600);
   }
@@ -143,7 +145,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen") {
   const best = earRecord(ear.id)?.best;
   root.replaceChildren(h("main.listen",
     h("header.lesson-top", h("a.icon-button", { href: back, "aria-label": "Quay lại" }, icon("back")),
-      h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
+      h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : ear.kinds ? "Trang chơi một hợp âm bảy, bạn chọn màu của nó." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
     card, input && h("section.check-manual", h("h2", "Trả lời bằng đàn"), input)));
   progress.textContent = `${ear.rounds} câu`;
   say("Bấm để nghe câu đầu.");

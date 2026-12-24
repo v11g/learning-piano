@@ -20,6 +20,6 @@ Các bộ tiếng dùng để huấn luyện hoặc thử, **không** đi kèm t
 - MuseScore General (MIT), SONiVOX EAS (Apache-2.0) và piano đứng của VSCO 2 Community Edition (CC0). Chỉ dùng để đo, không dùng để huấn luyện
 - MusyngKite, nguồn gleitz/midi-js-soundfonts, CC BY-SA 3.0. Chỉ dùng để đo, không dùng để huấn luyện
 
-Nốt nhạc: bài tập tự soạn, vòng hợp âm, và các giai điệu thuộc phạm vi công cộng. Tên tác giả ghi ở từng bài trong `js/course/pieces.js`.
+Nốt nhạc: bài tập tự soạn, vòng hợp âm, và các giai điệu thuộc phạm vi công cộng. Tên tác giả ghi ở từng bài trong `js/course/pieces*.js`. Các bản khắc của [Mutopia Project](https://www.mutopiaproject.org) và bản CC0 của Noctave được dùng để đối chiếu nốt.
 
 Giữ tệp này khi đưa trang lên mạng, vì các giấy phép CC BY yêu cầu ghi nguồn.

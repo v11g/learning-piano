@@ -1,6 +1,7 @@
-/** Đường đi của người học: bài bắt đầu, nhánh đã chọn, bài đang học và bước kế tiếp. */
-import { earDone, earRecord, pieceDone, pieceRecord, settings } from "../store.js";
-import { BRANCHES, LESSONS, lessonAfter, lessonById, lessonsOf } from "./course.js";
+/** Đường đi của người học: cấp nào đang mở, bài bắt đầu, nhánh đã chọn, bài đang học và bước kế tiếp. */
+import { earDone, earRecord, pieceDone, pieceRecord, settings, testRecord } from "../store.js";
+import { BRANCHES, LESSONS, LEVELS, lessonAfter, lessonById, lessonsOf, levelById } from "./course.js";
+import { LEVEL_TESTS } from "./level-tests.js";
 import { pieceById } from "./pieces.js";
 
 const handsOf = (piece) => (piece.R && piece.L ? "RL" : piece.R ? "R" : "L");
@@ -11,43 +12,96 @@ export function lessonProgress(lesson) {
   const started = done > 0 || lesson.play.some(([id]) => pieceRecord(id)) || lesson.ears.some(earRecord);
   return { done, total, started, complete: done === total };
 }
+const doneOf = (lessons) => ({ done: lessons.filter((l) => lessonProgress(l).complete).length, total: lessons.length });
 
-/** Ba phần của lộ trình. `branch` là null ở phần nền tảng chung. */
-export const PARTS = [{ id: "nen-tang", title: "Nền tảng", branch: null }, ...BRANCHES.map((b) => ({ ...b, branch: b.id }))];
-export const partOf = (lesson) => PARTS.find((p) => p.branch === lesson.branch);
+/** Mỗi cấp có ba phần: phần chung và hai nhánh. `branch` là null ở phần chung. */
+export const PARTS = LEVELS.flatMap((level) => [
+  { id: level.id === "so-cap" ? "nen-tang" : level.id, title: level.common, branch: null, level: level.id },
+  ...BRANCHES.map((b) => ({ id: level.id === "so-cap" ? b.id : `${level.id}-${b.id}`, title: b.title, about: b.about, branch: b.id, level: level.id })),
+]);
+export const partsOf = (level) => PARTS.filter((p) => p.level === level);
+export const partOf = (lesson) => PARTS.find((p) => p.branch === lesson.branch && p.level === lesson.level);
+export const lessonsOfPart = (part) => lessonsOf(part.branch, part.level);
 
 export const branchById = (id) => BRANCHES.find((b) => b.id === id) ?? null;
 export const chosenBranch = () => branchById(settings.branch);
 export const startLesson = () => lessonById(settings.start) ?? null;
+
+// ---------- Cấp ----------
+
+export const levelBefore = (id) => LEVELS[LEVELS.findIndex((l) => l.id === id) - 1] ?? null;
+export const levelAfter = (id) => LEVELS[LEVELS.findIndex((l) => l.id === id) + 1] ?? null;
+export function testProgress(level) {
+  const record = testRecord(level);
+  return { done: LEVEL_TESTS[level].filter((p) => record[p.id]).length, total: LEVEL_TESTS[level].length };
+}
+/** Qua một cấp là đạt mọi phần của bài kiểm tra cuối cấp. Người đã biết chơi có thể làm thẳng bài này. */
+export function passed(level) {
+  const { done, total } = testProgress(level);
+  return done === total || (levelAfter(level) !== null && passed(levelAfter(level).id));
+}
+export const unlocked = (level) => levelBefore(level) === null || passed(levelBefore(level).id);
+export const isOpen = (lesson) => unlocked(lesson.level);
+
+/** Những việc còn lại để qua một cấp: phần chung, một trong hai nhánh, rồi bài kiểm tra. */
+export function requirements(level) {
+  const branches = BRANCHES.map((b) => ({ branch: b, ...doneOf(lessonsOf(b.id, level)) }));
+  const chosen = chosenBranch();
+  const branch = branches.find((b) => b.branch === chosen) ?? branches.reduce((a, b) => (b.done > a.done ? b : a));
+  return { common: doneOf(lessonsOf(null, level)), branch: { ...branch, chosen: branch.branch === chosen }, test: testProgress(level) };
+}
+
+// ---------- Bài đang học ----------
 
 /** Bắt đầu từ một bài: các bài trước đó vẫn mở, chỉ là không được gợi ý nữa. */
 export function startAt(lesson) {
   settings.start = lesson.id;
   if (lesson.branch) settings.branch = lesson.branch;
 }
-/** Bài thuộc phần đã được bỏ qua khi chọn bài bắt đầu? */
+/** Bài thuộc phần đã được bỏ qua khi chọn bài bắt đầu, hoặc thuộc cấp đã qua? */
 export function skipped(lesson) {
+  if (passed(lesson.level) && (!lesson.branch || lesson.branch === chosenBranch()?.id)) return true;
   const start = startLesson();
-  if (!start) return false;
+  if (!start || start.level !== lesson.level) return false;
   return lesson.branch === start.branch ? lesson.number < start.number : lesson.branch === null;
 }
 
-/** Bài nên học bây giờ: ưu tiên bài đang dở, rồi bài chưa xong đầu tiên trên đường đã chọn. */
-export function currentLesson() {
+const firstOpen = (list) => {
+  const open = list.map((lesson) => ({ lesson, ...lessonProgress(lesson) })).filter((s) => !s.complete);
+  return (open.find((s) => s.started) ?? open[0])?.lesson ?? null;
+};
+
+/**
+ * Việc nên làm bây giờ. Trong cấp đang học: bài đang dở, rồi bài chưa xong đầu tiên của phần chung và nhánh đã chọn, rồi bài kiểm tra cuối cấp.
+ * @returns {{lesson:object|null, test:string|null}}
+ */
+export function nextUp() {
   const branch = chosenBranch()?.id;
-  const others = BRANCHES.filter((b) => b.id !== branch).flatMap((b) => lessonsOf(b.id));
-  const chosen = [...lessonsOf(null), ...(branch ? lessonsOf(branch) : [])];
-  const groups = [chosen.filter((l) => !skipped(l)), others, chosen];
-  for (const list of groups) {
-    const open = list.map((lesson) => ({ lesson, ...lessonProgress(lesson) })).filter((s) => !s.complete);
-    if (open.length) return (open.find((s) => s.started) ?? open[0]).lesson;
+  for (const { id } of LEVELS) {
+    if (passed(id)) continue;
+    const chosen = [...lessonsOf(null, id), ...(branch ? lessonsOf(branch, id) : BRANCHES.flatMap((b) => lessonsOf(b.id, id)))];
+    const lesson = firstOpen(chosen.filter((l) => !skipped(l)));
+    return lesson ? { lesson, test: null } : { lesson: null, test: id };
   }
-  return LESSONS[0];
+  // Đã qua mọi cấp: còn bài nào chưa học thì gợi ý, cấp cao trước
+  const left = [...LEVELS].reverse().flatMap(({ id }) => LESSONS.filter((l) => l.level === id));
+  return { lesson: firstOpen(left) ?? LESSONS[0], test: null };
+}
+export const currentLesson = () => nextUp().lesson;
+/** Cấp đang học, để biết mở phần nào của lộ trình. */
+export function currentLevel() {
+  const { lesson, test } = nextUp();
+  return lesson?.level ?? test;
 }
 
 /** Liên kết "bài sau" ở cuối một bài học. */
 export function nextStep(lesson) {
   const next = lessonAfter(lesson.id, chosenBranch()?.id);
   if (next) return { href: `#/bai/${next.id}`, label: `Bài sau: ${next.title}` };
-  return { href: "#/huong-di", label: lesson.branch ? "Hết nhánh này, xem nhánh kia" : "Chọn hướng đi tiếp" };
+  const level = levelById(lesson.level);
+  if (!lesson.branch) return { href: level.id === "so-cap" ? "#/huong-di" : `#/huong-di/${level.id}`, label: "Chọn hướng đi tiếp" };
+  if (!passed(level.id)) return { href: `#/kiem-tra/${level.id}`, label: `Hết nhánh này, làm bài kiểm tra cuối ${level.title}` };
+  const above = levelAfter(level.id);
+  if (above) return { href: `#/bai/${lessonsOf(null, above.id)[0].id}`, label: `Sang ${above.title}` };
+  return { href: `#/lo-trinh/${partOf(lesson).id}`, label: "Hết nhánh này, xem lại lộ trình" };
 }

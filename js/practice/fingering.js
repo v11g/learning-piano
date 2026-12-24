@@ -52,6 +52,17 @@ function move(a, b, prev, next) {
   return shift < 3.75 ? shift * 0.8 : 3 + (shift - 3.75) * 0.15;
 }
 
+/** Hai bè cùng một tay: xét chung các nốt vang lên cùng lúc. */
+export function fingerVoices(voices, hand) {
+  if (voices.length === 1) return completeFingering(voices[0].events, hand);
+  const columns = new Map();
+  for (const event of voices.flatMap((v) => v.events)) {
+    const fresh = event.pitches.filter((p) => !p.tied);
+    if (fresh.length) columns.set(event.start, [...(columns.get(event.start) ?? []), ...fresh]);
+  }
+  return completeFingering([...columns].sort((a, b) => a[0] - b[0]).map(([, pitches]) => ({ pitches })), hand);
+}
+
 /** Ghi thẳng `finger` và `guessed` vào các nốt của một tay. */
 export function completeFingering(events, hand) {
   const sign = hand === "R" ? 1 : -1;

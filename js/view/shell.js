@@ -5,12 +5,13 @@
  * - tabs: hàng phím ở cạnh dưới cho điện thoại cầm dọc
  * Màn hình tập không có điều hướng (none), chỉ có nút quay lại.
  */
-import { lessonsOf } from "../course/course.js";
-import { PARTS, chosenBranch, currentLesson, lessonProgress, partOf, skipped } from "../course/path.js";
+import { LEVELS, levelById } from "../course/course.js";
+import { chosenBranch, currentLevel, lessonProgress, lessonsOfPart, nextUp, partOf, partsOf, passed, skipped, testProgress, unlocked } from "../course/path.js";
 import { offline } from "../offline.js";
 import { settings } from "../store.js";
 import { h, icon } from "./dom.js";
 import { installNow, wantsInstall } from "./install.js";
+import { levelHref } from "./level-view.js";
 
 export const PLACES = [
   { id: "trang-dau", href: "#/", title: "Trang đầu", icon: "home" },
@@ -64,10 +65,10 @@ export class Shell {
       if (p.id === now.place) this.links[i].setAttribute("aria-current", this.#now.exact ? "page" : "true");
       else this.links[i].removeAttribute("aria-current");
     });
-    const next = currentLesson();
-    this.resume.href = `#/bai/${next.id}`;
-    this.resume.replaceChildren(h("small", "Tập tiếp"), h("strong", `Bài ${next.number}: ${next.title}`));
-    this.resume.hidden = now.place === "trang-dau" || next.id === this.#now.lesson?.id;
+    const { lesson: next, test } = nextUp();
+    this.resume.href = test ? `#/kiem-tra/${test}` : `#/bai/${next.id}`;
+    this.resume.replaceChildren(h("small", "Tập tiếp"), h("strong", test ? `Kiểm tra cuối ${levelById(test).title}` : `Bài ${next.number}: ${next.title}`));
+    this.resume.hidden = now.place === "trang-dau" || (test ? now.test === test : next.id === this.#now.lesson?.id);
     this.#arrange(); // trước khi vẽ lộ trình, để biết khung nhìn cao bao nhiêu mà cuộn tới bài đang mở
     this.#drawTree(next);
     this.#showInstall();
@@ -93,13 +94,13 @@ export class Shell {
   }
 
   #drawTree(next) {
-    const { lesson } = this.#now;
+    const { lesson, test } = this.#now;
     const shown = lesson ?? next;
     const at = this.tree.scrollTop;
-    this.tree.replaceChildren(...PARTS.map((part) => {
-      const lessons = lessonsOf(part.branch);
+    const group = (part) => {
+      const lessons = lessonsOfPart(part);
       const states = lessons.map(lessonProgress);
-      const group = h("details", { open: (lesson && part === partOf(lesson)) || (this.#open.get(part.id) ?? part === partOf(shown)) },
+      const details = h("details", { open: (lesson && part === partOf(lesson)) || (this.#open.get(part.id) ?? (shown && part === partOf(shown))) },
         h("summary", h("span", part.title), part.branch && part.branch === chosenBranch()?.id ? h("small", "đang theo") : "", h("small.count", `${states.filter((s) => s.complete).length}/${lessons.length}`)),
         h("ol.side-keys", lessons.map((l, i) => {
           const state = states[i];
@@ -109,8 +110,19 @@ export class Shell {
               h("b", String(l.number)), h("span", l.title),
               state.complete ? [icon("check"), h("span.sr", "Đã xong")] : state.started ? h("small", `${state.done}/${state.total}`) : null));
         })));
-      group.firstChild.addEventListener("click", () => this.#open.set(part.id, !group.open)); // chỉ nhớ nhóm người dùng tự mở, tự đóng
-      return group;
+      details.firstChild.addEventListener("click", () => this.#open.set(part.id, !details.open)); // chỉ nhớ nhóm người dùng tự mở, tự đóng
+      return details;
+    };
+    const active = lesson?.level ?? test ?? currentLevel();
+    this.tree.replaceChildren(...LEVELS.flatMap(({ id, title }) => {
+      if (!unlocked(id)) return h("a.side-level.locked", { href: levelHref(id) }, icon("lock"), h("span", title), h("small", "còn khóa"));
+      const { done, total } = testProgress(id);
+      const all = h("details.side-group", { open: this.#open.get(id) ?? id === active },
+        h("summary.side-level", h("span", title), h("small", passed(id) ? "đã qua" : "")),
+        partsOf(id).map(group),
+        h("a.side-test", { href: `#/kiem-tra/${id}`, "aria-current": test === id ? "page" : null }, icon(passed(id) ? "check" : "medal"), h("span", "Kiểm tra cuối cấp"), h("small", `${done}/${total}`)));
+      all.firstChild.addEventListener("click", () => this.#open.set(id, !all.open));
+      return all;
     }));
     this.tree.scrollTop = at;
     // Bài đang mở nằm ngoài khung nhìn của thanh bên thì kéo vào

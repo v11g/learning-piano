@@ -11,21 +11,27 @@ pieces = json.loads(
         ["node", "--input-type=module", "-e", JS], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
 )
-KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor", "Gm": r"g \minor"}
+def key(name):
+    """Tên giọng của ứng dụng (Bb, F#m) sang LilyPond."""
+    minor = name.endswith("m")
+    note = name[0].lower() + {"#": "is", "b": "es"}.get(name[1:2], "")
+    note = {"ees": "es", "aes": "as"}.get(note, note)
+    return note + (r" \minor" if minor else r" \major")
+
 bad = 0
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
     out = r'\version "2.24.0"' + "\n"
     for i, p in enumerate(pieces):
         voices = ""
-        for h, default in (("R", 4), ("L", 3)):
+        for h, default in (("R", 4), ("R2", 4), ("L", 3), ("L2", 3)):
             if h not in p:
                 continue
-            o = p.get("octave" + h, default)
+            o = p.get("octave" + h, p.get("octave" + h[0], default))
             mark = "'" * (o - 3) if o >= 3 else "," * (3 - o)
-            body = p[h].replace(r"\t", r"\tuplet 3/2")
+            body = re.sub(r"\\t(?![a-z])", lambda _: r"\tuplet 3/2", p[h])
             body = "{ %s }" % body if p.get("absolute") else r"\relative c%s { %s }" % (mark, body)
-            voices += r"\new Staff { \time %s \key %s %s }" % (p["time"], KEY[p["key"]], body)
+            voices += r"\new Staff { \time %s \key %s %s }" % (p["time"], key(p["key"]), body)
         out += (
             r'\book { \bookOutputName "p%d" \score { << %s >> \midi { \tempo 4 = 60 } } }' % (i, voices)
             + "\n"

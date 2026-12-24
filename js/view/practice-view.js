@@ -8,7 +8,7 @@ import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js"
 import { pressFromComputer } from "../input/computer-keys.js";
 import { hub } from "../input/hub.js";
 import { TempoSession, WaitSession } from "../practice/match.js";
-import { NOTE_NAMES, QUARTER, buildScore, midiName, stepsFor } from "../practice/score.js";
+import { NOTE_NAMES, QUARTER, buildScore, mainSteps, midiName, stepsFor } from "../practice/score.js";
 import { recordDrill, recordPiece, settings } from "../store.js";
 import { choice, h, icon } from "./dom.js";
 import { FocusMode, enterFullscreen, focusWanted, keepAwake } from "./focus.js";
@@ -30,6 +30,7 @@ export class PracticeView {
     this.root = root;
     this.options = options;
     this.drill = options.drill ?? null;
+    this.piece = options.piece;
     this.score = buildScore(options.piece);
     const available = Object.keys(this.score.hands);
     this.hands = options.hands && [...options.hands].every((x) => available.includes(x)) ? options.hands : available.length > 1 ? "RL" : available[0];
@@ -95,9 +96,10 @@ export class PracticeView {
     this.summary = h("span.summary");
     this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
 
+    const about = [options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
     const top = h("header.practice-top",
       h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
-      h("div.practice-title", h("h1", score.title), options.piece.source && h("p", options.piece.source)),
+      h("div.practice-title", h("h1", score.title), about && h("p", about)),
       this.input);
     const bottom = h("footer.controls",
       this.drill ? null : this.optionPanel, this.drill ? null : this.optionsToggle,
@@ -204,6 +206,7 @@ export class PracticeView {
       if (this.running === "tempo") this.#stop();
       this.#say(before === "midi" ? "Mất kết nối đàn điện. Cắm lại để chơi tiếp." : "Không còn nghe tiếng đàn. Bật lại micro để chơi tiếp.", "wrong");
     } else if (before !== this.source || !this.running) this.#coachNext();
+    if (this.steps && this.eased !== this.#eased) this.#prepare(); // vừa nối hoặc rút MIDI: đổi giữa chấm đủ và chấm nốt chính
   }
 
   #renderNotation() {
@@ -216,16 +219,23 @@ export class PracticeView {
   #prepare() {
     this.#stop();
     this.focus.leave();
-    this.steps = stepsFor(this.score, this.hands);
+    this.all = stepsFor(this.score, this.hands);
+    this.eased = this.#eased;
+    this.steps = this.eased ? mainSteps(this.all) : this.all;
     this.#renderNotation();
     this.#fillStage();
     this.#restart();
   }
 
+  /** Bài dày hợp âm mà nghe bằng micro thì chỉ chấm nốt chính. Đàn nối MIDI thì chấm đủ. */
+  get #eased() {
+    return this.piece.listen === "main" && !hub.midiNames.length;
+  }
+
   #fillStage() {
     if (!this.stage || !this.steps) return;
     const midis = this.score.steps.flatMap((s) => s.notes.map((n) => n.midi));
-    this.stage.setScore(this.score, this.drill ? [] : this.steps, rangeFor(this.drill ? [48, 79, ...midis] : midis));
+    this.stage.setScore(this.score, this.drill ? [] : this.all, rangeFor(this.drill ? [48, 79, ...midis] : midis));
     this.stage.clearMarks();
   }
 
@@ -407,14 +417,14 @@ export class PracticeView {
     clearTimeout(this.loopTimer);
     this.focus.leave();
     const spt = this.#secondsPerTick;
-    const [a, b] = this.#range();
+    const [a] = this.#range();
     // Nghe từ chỗ đang dừng nếu đang ở giữa bài
     const start = this.mode === "wait" && !this.session.done && !this.loop ? this.session.index : a;
     const from = this.steps[start].start;
     const zero = now() + 0.15;
     const until = this.loop ? this.score.measures[this.loop[1]].end : this.score.length;
     this.clock = { zero, from, spt, until };
-    for (const step of this.steps.slice(start, b)) {
+    for (const step of this.all.filter((s) => s.start >= from && s.start < until)) {
       for (const note of step.notes) playNote({ midi: note.midi, at: zero + (step.start - from) * spt, duration: Math.max(0.1, note.ticks * spt * 0.95), gain: note.hand === "L" ? 0.5 : 0.7 });
     }
     hub.mute(zero, zero + (until - from) * spt);
@@ -687,24 +697,25 @@ export class PracticeView {
     let targets = new Map();
     let step = 0;
     if (this.running) {
-      step = Math.max(0, this.steps.findLastIndex((s) => s.start <= this.tick + 6));
-      const next = this.steps.findIndex((s) => s.start > this.tick + 6);
-      const current = this.steps[step];
+      step = Math.max(0, this.all.findLastIndex((s) => s.start <= this.tick + 6));
+      const next = this.all.findIndex((s) => s.start > this.tick + 6);
+      const current = this.all[step];
       if (this.running === "demo" && current) {
         for (const n of current.notes) if (this.tick < current.start + n.ticks * 0.92) targets.set(n.midi, n.hand);
-      } else if (next >= 0 && this.steps[next].start - this.tick < QUARTER * 0.45) {
+      } else if (next >= 0 && this.all[next].start - this.tick < QUARTER * 0.45) {
         step = next;
-        targets = new Map(this.steps[next].notes.map((n) => [n.midi, n.hand]));
+        targets = new Map(this.all[next].notes.map((n) => [n.midi, n.hand]));
       } else if (current && this.tick < current.start + QUARTER * 0.3) targets = new Map(current.notes.map((n) => [n.midi, n.hand]));
     } else if (this.mode === "wait" && this.session && !this.session.done) {
-      step = this.session.index;
+      const at = this.steps[this.session.index];
+      step = at.index;
       const hinting = !this.drill || this.wrongHere >= 2 || (this.#ready && now() - this.waitingSince > HINT_AFTER);
       if (hinting !== this.hinting) {
         this.hinting = hinting;
         if (this.drill && hinting) this.#coachNext();
       }
-      if (this.hinting) targets = new Map(this.steps[step].notes.filter((n) => !this.session.got.has(n.midi)).map((n) => [n.midi, n.hand]));
-    } else if (this.mode === "tempo") targets = new Map(this.steps[0].notes.map((n) => [n.midi, n.hand]));
+      if (this.hinting) targets = new Map(this.all[step].notes.filter((n) => !this.session.got.has(n.midi)).map((n) => [n.midi, n.hand]));
+    } else if (this.mode === "tempo") targets = new Map(this.all[0].notes.map((n) => [n.midi, n.hand]));
     this.view = { tick: this.tick, step, targets, delta, held: this.held };
     this.stage?.update(this.view);
     this.frame = requestAnimationFrame((t) => this.#draw(t));

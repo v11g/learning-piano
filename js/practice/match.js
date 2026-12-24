@@ -138,6 +138,10 @@ export class WaitSession {
   get need() {
     return this.done ? [] : unique(this.steps[this.index].notes);
   }
+  /** Những nốt có trong bản nhạc ở quanh đây mà không chấm, xem mainSteps. */
+  get spare() {
+    return [this.index - 1, this.index].flatMap((i) => (this.steps[i]?.also ?? []).map((n) => n.midi));
+  }
   get missing() {
     return this.need.filter((m) => !this.got.has(m));
   }
@@ -164,7 +168,7 @@ export class WaitSession {
     if (this.done) return { hits: [], wrongs: [], advanced: false, step, clean: false };
     const settled = this.settle(heard.time);
     for (const [m, t] of this.got) if (heard.time - t > WaitSession.SPREAD) this.got.delete(m);
-    const ignore = [...this.got.keys(), ...[...this.recent].filter(([, t]) => heard.time - t < 0.18).map(([m]) => m)];
+    const ignore = [...this.got.keys(), ...[...this.recent].filter(([, t]) => heard.time - t < 0.18).map(([m]) => m), ...this.spare];
     // Vẫn xét cả những nốt đã có: gõ lại cả hợp âm thì tính lần mới.
     const { hits, wrongs: strangers } = judge(heard, this.need, ignore);
     const fresh = hits.filter((m) => !(this.recent.has(m) && heard.time - this.recent.get(m) < 0.12) && (this.got.has(m) || struckAgain(heard, m, this.played)));
@@ -216,6 +220,7 @@ export class TempoSession {
     this.items = steps.map((step) => ({
       step, time: step.time,
       notes: new Map(unique(step.notes).map((m) => [m, null])), // midi → độ lệch (giây)
+      also: unique(step.also ?? []),
       closed: false,
     }));
     this.at = 0; // bước xa nhất đã nghe được
@@ -238,8 +243,9 @@ export class TempoSession {
     }
     const waiting = [...new Set(open.flatMap((i) => [...this.items[i].notes].filter(([, v]) => v === null).map(([m]) => m)))];
     const ignore = waiting.length ? [] : this.items.flatMap((it) => (Math.abs(t - it.time) < this.reach ? [...it.notes.keys()] : []));
+    const spare = this.items.flatMap((it) => (it.also.length && Math.abs(t - it.time) < this.reach + 1 ? it.also : []));
     const recent = this.heard.at(-1)?.time > t - 0.2 ? this.heard.at(-1).hits : [];
-    const { hits: possible, wrongs } = judge(heard, waiting, [...ignore, ...recent]);
+    const { hits: possible, wrongs } = judge(heard, waiting, [...ignore, ...recent, ...spare]);
     const stale = new Set(possible.filter((m) => !struckAgain(heard, m, this.played)));
     const hits = possible.filter((m) => !stale.has(m));
     const suspects = hits.length ? [] : wrongs.filter((m) => credible(heard, m, this.played));

@@ -6,6 +6,7 @@ Kết quả: sheets/ban-nhac-tap-piano.pdf và js/course/sheet-pages.js (số tr
 
 import json
 import pathlib
+import re
 import subprocess
 import tempfile
 
@@ -17,19 +18,20 @@ from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PDF = ROOT / "sheets/ban-nhac-tap-piano.pdf"
 JS = """
-import { BRANCHES, STAGES, lessonById } from './js/course/course.js';
+import { BRANCHES, LEVELS, STAGES, lessonById } from './js/course/course.js';
 import { pieceById } from './js/course/pieces.js';
 import { buildScore } from './js/practice/score.js';
 const order = [undefined, ...BRANCHES.map((b) => b.id)];
 const title = (s) => (s.branch ? `${BRANCHES.find((b) => b.id === s.branch).title}: ${s.title[0].toLowerCase()}${s.title.slice(1)}` : s.title);
-console.log(JSON.stringify(order.flatMap((b) => STAGES.filter((s) => s.branch === b)).map((s) => ({ title: title(s), lessons: s.lessons.map((l) => ({
+const ordered = LEVELS.flatMap((l) => order.flatMap((b) => STAGES.filter((s) => (s.level ?? "so-cap") === l.id && s.branch === b)));
+console.log(JSON.stringify(ordered.map((s) => ({ title: title(s), level: LEVELS.find((l) => l.id === (s.level ?? "so-cap")).title, lessons: s.lessons.map((l) => ({
   id: l.id, number: lessonById(l.id).number, title: l.title,
   pieces: l.play.map(([id]) => { const p = pieceById(id); const sc = buildScore(p);
-    return { ...p, compound: sc.compound, bars: sc.measures.length, half: sc.unit === 2 }; }) })) }))));
+    return { ...p, compound: sc.compound, pedalSpans: sc.pedal, dynamics: sc.dynamics, length: sc.length, notes: sc.steps.length, bars: sc.measures.length, half: sc.unit === 2 }; }) })) }))));
 """
-KEY = {"C": r"c \major", "G": r"g \major", "F": r"f \major", "D": r"d \major", "Am": r"a \minor", "Gm": r"g \minor"}
+QUARTER = 96
 
-# Không bài nào dài quá một trang, nên không ngắt trang giữa bài
+# Bài ngắn hơn một trang thì không ngắt trang giữa bài
 KEEP = r"\layout { \context { \Score \override NonMusicalPaperColumn.page-break-permission = ##f } }"
 
 
@@ -59,19 +61,70 @@ def quote(text):
     return '"' + text.replace('"', r"\"") + '"'
 
 
+def key(name):
+    """Tên giọng của ứng dụng (Bb, F#m) sang LilyPond."""
+    minor = name.endswith("m")
+    note = name[0].lower() + {"#": "is", "b": "es"}.get(name[1:2], "")
+    note = {"ees": "es", "aes": "as"}.get(note, note)
+    return note + (r" \minor" if minor else r" \major")
+
+def voice(piece, name):
+    """Một bè. Bè thứ hai (R2, L2) mặc định cùng quãng tám với bè chính."""
+    octave = piece.get("octave" + name, piece.get("octave" + name[0], 4 if name[0] == "R" else 3))
+    mark = "'" * (octave - 3) if octave >= 3 else "," * (3 - octave)
+    # Chùm ba chia cho hai tay: số 3 chỉ ghi một lần, ở tay vào trước
+    body = re.sub(r"\\t(?= \{ s)", lambda _: r"\once \omit TupletNumber \tuplet 3/2", piece[name])
+    body = re.sub(r"\\t(?![a-z])", lambda _: r"\tuplet 3/2", body)
+    return "{ %s }" % body if piece.get("absolute") else r"\relative c%s { %s }" % (mark, body)
+
+
+def length(ticks):
+    """Độ dài tính bằng tick → bội số của móc 1/384."""
+    return "64*%d/6" % ticks
+
+
+def expression(piece):
+    """Hàng sắc thái giữa hai khuông và hàng pedal ở dưới."""
+    rows = []
+    for kind in ("dynamics", "pedal"):
+        marks = [(d["start"], r"-\markup \italic \bold \fontsize #0 %s" % quote(d["text"])) for d in piece["dynamics"]] if kind == "dynamics" else []
+        if kind == "pedal":
+            on = {}
+            for span in piece["pedalSpans"]:
+                span["end"] = min(span["end"], piece["length"] - 24)  # nhả ngay trước vạch cuối để nét gạch không tràn lề
+                on.setdefault(span["end"], "")
+                on[span["end"]] = r"\sustainOff" + on[span["end"]]
+                on[span["start"]] = on.get(span["start"], "") + r"\sustainOn"
+            marks = sorted(on.items())
+        if not marks:
+            rows.append("")
+            continue
+        out, now = [], 0
+        points = [m for m in marks if m[0] < piece["length"]]
+        if points[0][0] > 0:
+            out.append("s" + length(points[0][0]))
+        for i, (start, mark) in enumerate(points):
+            end = points[i + 1][0] if i + 1 < len(points) else piece["length"]
+            out.append("s" + length(end - start) + mark)
+        tail = "".join(mark for start, mark in marks if start >= piece["length"])
+        rows.append(r"\new Dynamics { %s %s %s }" % (r"\set Dynamics.pedalSustainStyle = #'bracket" if kind == "pedal" else "", " ".join(out), "<>" + tail if tail else ""))
+    return rows
+
+
 def staff(piece, hand):
     if hand not in piece:
         return ""
-    octave = piece.get("octave" + hand, 4 if hand == "R" else 3)
-    mark = "'" * (octave - 3) if octave >= 3 else "," * (3 - octave)
-    body = piece[hand].replace(r"\t", r"\tuplet 3/2")
-    music = "{ %s }" % body if piece.get("absolute") else r"\relative c%s { %s }" % (mark, body)
+    music = voice(piece, hand)
+    if hand + "2" in piece:
+        one, two = (r"\voiceOne", r"\voiceTwo") if hand == "R" else (r"\voiceTwo", r"\voiceOne")
+        out, back = ("UP", "DOWN") if hand == "R" else ("DOWN", "UP")
+        music = r"<< \new Voice { %s \override Fingering.direction = #%s %s } \new Voice { %s \override Fingering.direction = #%s %s } >>" % (one, out, music, two, back, voice(piece, hand + "2"))
     side = "UP" if hand == "R" else "DOWN"
     clef = "treble" if hand == "R" else "bass"
-    pickup = {1: r"\partial 4", 0.5: r"\partial 8"}.get(piece.get("pickup"), "")
+    pickup = {1: r"\partial 4", 0.5: r"\partial 8", 2: r"\partial 2", 1.5: r"\partial 4.", 0.25: r"\partial 16"}.get(piece.get("pickup"), "")
     return r"""\new Staff { \set fingeringOrientations = #'(%s) \override Fingering.direction = #%s
       \clef %s \key %s \time %s %s %s \bar "|." }""" % (
-        "up" if hand == "R" else "down", side, clef, KEY[piece["key"]], piece["time"], pickup, music)
+        "up" if hand == "R" else "down", side, clef, key(piece["key"]), piece["time"], pickup, music)
 
 
 def chord_line(piece):
@@ -83,6 +136,8 @@ def chord_line(piece):
         names = bar.split()
         for name in names:
             items.append(f"{quote(name)}{unit}*{beats}/{len(names)}")
+    if piece.get("pickup"):
+        items.insert(0, '""16*%d' % round(piece["pickup"] * 4))
     return r"\new Lyrics \lyricmode { \override LyricText.self-alignment-X = #LEFT \override LyricText.font-series = #'bold %s }" % " ".join(items)
 
 
@@ -94,21 +149,25 @@ def tempo(piece):
 
 
 def contents(stages):
-    """Mục lục hai cột trên một trang."""
+    """Mục lục hai cột trên một trang, mỗi cấp một trang."""
 
     def column(part):
         rows = []
         for stage in part:
-            rows.append(r"\vspace #0.5 \bold \fontsize #0 %s \vspace #0.1" % quote(stage["title"]))
+            rows.append(r"\vspace #0.35 \bold \fontsize #0 %s \vspace #0.05" % quote(stage["title"]))
             for lesson in stage["lessons"]:
                 for piece in lesson["pieces"]:
                     text = quote(f"{lesson['number']}. {piece['title']}")
-                    rows.append(r"""\fontsize #-2.5 \fill-with-pattern #1 #RIGHT . %s \page-ref #'%s "00" "?" """ % (text, piece["id"]))
-        return r"\override #'(line-width . 45) \override #'(baseline-skip . 2.6) \column { %s }" % "\n".join(rows)
+                    rows.append(r"""\fontsize #-2.8 \fill-with-pattern #1 #RIGHT . %s \page-ref #'%s "00" "?" """ % (text, piece["id"]))
+        return r"\override #'(line-width . 45) \override #'(baseline-skip . 2.28) \column { %s }" % "\n".join(rows)
 
     size = [1.5 + sum(len(lesson["pieces"]) for lesson in stage["lessons"]) for stage in stages]
     cut = min(range(1, len(stages)), key=lambda i: abs(sum(size[:i]) - sum(size[i:])))
-    return r"\markup \fill-line { %s %s }" % (column(stages[:cut]), column(stages[cut:])) + "\n\\pageBreak"
+    return r"\markup \column { \bold \fontsize #3 %s \fill-line { %s %s } }" % (quote(stages[0]["level"]), column(stages[:cut]), column(stages[cut:])) + "\n\\pageBreak"
+
+
+def levels(stages):
+    return list(dict.fromkeys(stage["level"] for stage in stages))
 
 
 def build(stages):
@@ -144,20 +203,21 @@ def build(stages):
   \context { \Voice \override TupletBracket.bracket-visibility = ##f }
 }
 \header { tagline = ##f }
-\markup \column { \vspace #1 \bold \fontsize #8 "Tập piano" \vspace #0.2 \fontsize #1 "Bản nhạc của mọi bài trong ứng dụng: phần nền tảng, nhánh Đệm hát, nhánh Cổ điển." \vspace #0.4
-  \fontsize #-1 "Số nhỏ cạnh nốt là số ngón. Tốc độ ghi ở đầu bài là tốc độ gốc, tập chậm hơn là bình thường." \vspace #0.6 }
+\markup \column { \bold \fontsize #7 "Tập piano" \vspace #0.1 \fontsize #0 "Bản nhạc của mọi bài trong ứng dụng, xếp theo cấp."
+  \fontsize #-1 "Số nhỏ cạnh nốt là số ngón. Tốc độ ghi ở đầu bài là tốc độ gốc, tập chậm hơn là bình thường." \vspace #0.2 }
 """]
-    out.append(contents(stages))
+    out += [contents([s for s in stages if s["level"] == level]) for level in levels(stages)]
     for stage in stages:
         for lesson in stage["lessons"]:
             for piece in lesson["pieces"]:
                 both = "R" in piece and "L" in piece
-                body = staff(piece, "R") + staff(piece, "L")
+                dynamics, pedal = expression(piece)
+                body = staff(piece, "R") + dynamics + staff(piece, "L") + pedal
                 music = r"\new PianoStaff << %s %s >>" % (chord_line(piece), body) if both else "<< %s %s >>" % (chord_line(piece), body)
                 music = music.replace(r"\clef", tempo(piece) + r" \clef", 1)
                 out.append(r"\label #'%s" % piece["id"])
                 out.append(r"\score { %s %s \header { lesson = %s piece = %s opus = %s } }" % (
-                    music, KEEP, quote(f"Bài {lesson['number']}: {lesson['title']}"), quote(piece["title"]), quote(piece.get("source", ""))))
+                    music, KEEP if piece["notes"] < 150 else "", quote(f"Bài {lesson['number']}: {lesson['title']}"), quote(piece["title"]), quote(piece.get("source", ""))))
     return "\n".join(out)
 
 
@@ -175,7 +235,7 @@ def main():
         document.save(PDF, garbage=4, deflate=True)
     pages = {}
     texts = [" ".join(page.get_text().split()) for page in document]
-    start = 2  # trang đầu là mục lục
+    start = 1 + len(levels(stages))  # các trang đầu là mục lục
     for stage in stages:
         for lesson in stage["lessons"]:
             for piece in lesson["pieces"]:

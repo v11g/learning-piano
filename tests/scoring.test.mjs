@@ -110,3 +110,19 @@ test("tệp ghi một lượt tập: nghe được và đọc lại được", (
   assert.equal(back.samples.length, 4801);
   assert.deepEqual(back.details, { piece: "nam-not-phai", heard: [{ t: 0.5, notes: [[60, 0.9, 12]] }], note: "Đô" });
 });
+
+test("bài dày hợp âm: micro chấm giai điệu và chỗ đổi hợp âm, hợp âm lặp không bị đòi và không bị coi là sai", async () => {
+  const { buildScore, mainSteps, stepsFor } = await import("../js/practice/score.js");
+  const { fromKeys, WaitSession } = await import("../js/practice/match.js");
+  const score = buildScore({ id: "x", time: "4/4", absolute: true, R: "b'2 c''", L: "<g b e'>4 q <fis a e'> q" });
+  const all = stepsFor(score, "RL");
+  const main = mainSteps(all);
+  assert.equal(all.length, 4);
+  assert.deepEqual(main.map((s) => s.notes.map((n) => n.midi)), [[71, 55, 59], [72, 54, 57]]);
+  assert.deepEqual(main.map((s) => s.index), [0, 2]);
+  const session = new WaitSession(main);
+  assert.ok(session.hear(fromKeys(1, [71, 55, 59, 64])).advanced);
+  assert.deepEqual(session.hear(fromKeys(2, [55, 59, 64])).wrongs, []); // hợp âm lặp lại
+  assert.ok(session.hear(fromKeys(3, [72, 54, 57, 64])).advanced);
+  assert.equal(session.cleanSteps, 2);
+});

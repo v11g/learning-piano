@@ -4,16 +4,17 @@
  *   play  các mục tập, theo id trong pieces.js; `hands` là cách tập đề nghị theo thứ tự
  *   ears  các bài luyện nghe, theo id trong EARS
  *   also  bài của nhánh kia nên xem kèm: [id, lý do]
- * Chặng có `branch` thuộc một trong hai nhánh sau phần nền tảng. Số bài tính theo thứ tự trong tệp này,
+ * Chặng có `branch` thuộc một trong hai nhánh, không có thì thuộc phần chung. `level` là cấp, mặc định Sơ cấp. Số bài tính theo thứ tự trong tệp này,
  * nên chặng mới thêm vào cuối để số bài đã in ra giấy không đổi.
  */
-const ly = String.raw;
-const demo = (caption, piece) => ({ type: "demo", caption, piece: { key: "C", time: "4/4", tempo: 80, ...piece } });
-const rhythm = (caption, beats, rows) => ({ type: "rhythm", caption, beats, rows });
+import { BOTH, LEFT, RIGHT, demo, ly, rhythm } from "./course-parts.js";
+import { TRUNG_CAP_STAGES } from "./course-trung-cap.js";
 
-const RIGHT = ["R"];
-const LEFT = ["L"];
-const BOTH = ["R", "L", "RL"];
+/** Ba cấp, học lần lượt. Cấp sau mở khi đạt bài kiểm tra của cấp trước, xem levels.js. */
+export const LEVELS = [
+  { id: "so-cap", title: "Sơ cấp", common: "Nền tảng", about: "Đọc nốt, ghép hai tay, gam và hợp âm đầu tiên." },
+  { id: "trung-cap", title: "Trung cấp", common: "Phần chung", about: "Nhiều giọng hơn, pedal nối, hợp âm bảy, hai bè trong một tay, rồi Bach, Burgmüller, Satie, Schumann, Chopin." },
+];
 
 export const BRANCHES = [
   { id: "dem-hat", title: "Đệm hát", about: "Đệm cho người hát bằng hợp âm: các kiểu đệm, đổi giọng cho vừa tầm hát, nghe đoán hợp âm." },
@@ -314,26 +315,30 @@ export const STAGES = [
       { id: "arabesque", title: "Burgmüller: Arabesque", goal: "Câu chạy nhẹ và đều trên nền hợp âm nảy.", look: [], play: [["arabesque", BOTH]] },
     ],
   },
+  ...TRUNG_CAP_STAGES,
 ];
 
-export const LESSONS = STAGES.flatMap((stage, i) => stage.lessons.map((lesson) => ({ ears: [], also: [], ...lesson, stage: i, branch: stage.branch ?? null })));
+export const LESSONS = STAGES.flatMap((stage, i) => stage.lessons.map((lesson) => ({ ears: [], also: [], ...lesson, stage: i, branch: stage.branch ?? null, level: stage.level ?? "so-cap" })));
 LESSONS.forEach((lesson, i) => (lesson.number = i + 1));
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);
-/** Các bài của phần nền tảng (branch = null) hoặc của một nhánh, theo thứ tự. */
-export const lessonsOf = (branch) => LESSONS.filter((l) => l.branch === branch);
-/** Bài kế tiếp trong cùng nhánh. Hết phần nền tảng thì sang bài đầu của nhánh đã chọn, chưa chọn thì null. */
+export const levelById = (id) => LEVELS.find((l) => l.id === id);
+/** Các bài của phần chung (branch = null) hoặc của một nhánh trong một cấp, theo thứ tự. */
+export const lessonsOf = (branch, level = "so-cap") => LESSONS.filter((l) => l.branch === branch && l.level === level);
+/** Bài kế tiếp trong cùng phần. Hết phần chung thì sang bài đầu của nhánh đã chọn, chưa chọn thì null. */
 export function lessonAfter(id, branch = null) {
   const lesson = lessonById(id);
-  const list = lessonsOf(lesson.branch);
-  return list[list.indexOf(lesson) + 1] ?? (lesson.branch === null && branch ? lessonsOf(branch)[0] : null);
+  const list = lessonsOf(lesson.branch, lesson.level);
+  return list[list.indexOf(lesson) + 1] ?? (lesson.branch === null && branch ? lessonsOf(branch, lesson.level)[0] : null);
 }
 
-/** Luyện nghe hợp âm: trang chơi, người học đoán. `pool` hỏi từng hợp âm, `loops` hỏi cả vòng. */
+/** Luyện nghe hợp âm: trang chơi, người học đoán. `kinds` hỏi màu hợp âm, `pool` hỏi từng hợp âm, `loops` hỏi cả vòng. */
 export const EARS = [
   { id: "truong-thu", title: "Trưởng hay thứ", rounds: 10 },
   { id: "c-f-g", title: "C, F hay G", pool: ["C", "F", "G"], rounds: 10 },
   { id: "c-f-g-am", title: "C, F, G hay Am", pool: ["C", "F", "G", "Am"], rounds: 10 },
   { id: "vong-bon", title: "Vòng bốn hợp âm", pool: ["C", "F", "G", "Am"], rounds: 5, loops: ["C G Am F", "C Am F G", "Am F C G", "C F G C", "C F C G", "F G C Am", "Am G F G", "C G F C"] },
+  { id: "mau-bay", title: "Bốn màu hợp âm bảy", kinds: ["maj7", "7", "m7", "m7b5"], rounds: 12 },
+  { id: "vong-hai-nam-mot", title: "Vòng hợp âm bảy", pool: ["Dm7", "G7", "Cmaj7", "Am7"], rounds: 5, loops: ["Dm7 G7 Cmaj7 Am7", "Cmaj7 Am7 Dm7 G7", "Am7 Dm7 G7 Cmaj7", "Dm7 G7 Am7 Cmaj7", "Cmaj7 Dm7 G7 Am7", "Dm7 Am7 G7 Cmaj7"] },
 ];
 export const lessonOfEar = (id) => LESSONS.find((l) => l.ears.includes(id));
 

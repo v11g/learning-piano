@@ -5,10 +5,20 @@ const M = await import(lib ?? "../../js/practice/match.js");
 const runs = JSON.parse(readFileSync(dir + "/runs.json")),
   E = JSON.parse(readFileSync(evf));
 const LOW = 28;
+/** Bài chấm theo nốt chính: bỏ những lần gõ không chấm khỏi danh sách, tiếng của chúng vẫn vào bộ chấm. */
+function mainOnly(run) {
+  const at = new Map();
+  run.main.forEach((m, i) => (m || i === 0) && at.set(i, at.size));
+  const wrap = (list) => list.map((midi) => ({ midi }));
+  return {
+    steps: [...at.keys()].map((i) => (run.main[i] ? { notes: wrap(run.main[i].need), also: wrap(run.main[i].also) } : { notes: wrap(run.steps[i]) })),
+    truth: run.truth.filter((t) => t.wrong || at.has(t.step))
+      .map((t) => ({ ...t, step: at.get(t.step) ?? [...at].findLast(([i]) => i <= t.step)[1] + 1 })).filter((t) => t.step < at.size),
+  };
+}
 export function play(run, events, stumble) {
-  const steps = run.steps.map((ms) => ({ notes: ms.map((midi) => ({ midi })) }));
+  const { steps, truth: T } = run.main ? mainOnly(run) : { steps: run.steps.map((ms) => ({ notes: ms.map((midi) => ({ midi })) })), truth: run.truth };
   const s = new M.WaitSession(steps);
-  const T = run.truth;
   const heard = events.map((e) => ({ ...M.fromAudio(e, LOW), e }));
   let i = 0;
   const r = { steps: 0, clean: 0, miss: 0, falseSteps: 0, wrong: 0, caught: 0, passed: 0, falseEv: [], ahead: 0 };
