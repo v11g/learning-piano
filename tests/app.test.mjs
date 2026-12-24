@@ -201,3 +201,14 @@ test("đã chơi bằng phím trên màn hình thì thôi nhắc bật micro", a
   await settle();
   assert.equal(coach(), "Bấm Rê (ngón 2)");
 });
+
+test("theo nhịp mà không nghe thấy gì thì nhắc bật micro, không tính 0 điểm", async () => {
+  await go("#/bai/ba-hop-am/ba-hop-am/L");
+  button("Theo nhịp").click();
+  button("Bắt đầu").click();
+  await settle();
+  run(60);
+  assert.equal(app.querySelector(".result-card h2").textContent, "Chưa nghe thấy nốt nào");
+  assert.equal(app.querySelectorAll(".trouble").length, 0);
+  assert.equal(pieceRecord("ba-hop-am")?.best?.["L/tempo"], undefined);
+});

@@ -409,6 +409,14 @@ export class PracticeView {
       }, 900);
       return;
     }
+    if (s.hit + s.wrong === 0) {
+      // Không nghe thấy gì thường là chưa bật micro, nên không tính là một lượt chơi
+      this.notation.clearMarks();
+      this.errors.fill(0);
+      this.#showResult({ headline: "Chưa nghe thấy nốt nào", lines: [hub.ready ? "Đưa micro lại gần đàn rồi thử lại." : "Bật micro hoặc nối đàn điện rồi chơi lại."], good: false });
+      this.#buttons();
+      return;
+    }
     const accuracy = Math.max(0, s.hit - s.wrong * 0.5) / s.total;
     recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy, speed: this.speed });
     this.errors = errors;
