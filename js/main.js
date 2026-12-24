@@ -7,6 +7,7 @@ import { updateBar } from "./view/app-section.js";
 import { branchView } from "./view/branch-view.js";
 import { drillsView } from "./view/drills-view.js";
 import { earView } from "./view/ear-view.js";
+import { leaveFullscreen } from "./view/focus.js";
 import { homeView } from "./view/home-view.js";
 import { lessonView } from "./view/lesson-view.js";
 import { listenView } from "./view/listen-view.js";
@@ -62,6 +63,7 @@ function route() {
 function render(now) {
   dispose?.();
   shell.update(now); // xếp khung trước, để màn hình đo đúng bề rộng
+  if (now.screen !== "practice") leaveFullscreen(); // sang bài kế thì ở nguyên toàn màn hình
   dispose = now.draw();
   const heading = now.home ? null : root.querySelector("h1")?.textContent;
   document.title = heading ? `${heading} | Tập piano` : "Tập piano";

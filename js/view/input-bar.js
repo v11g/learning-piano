@@ -49,7 +49,7 @@ export function inputBar({ compact = false } = {}) {
     bar.classList.toggle("is-mic", Boolean(hub.mic) && !hub.midiNames.length);
     micButton.classList.toggle("primary", !hub.ready);
     micButton.lastChild.textContent = hub.mic ? "Tắt micro" : "Bật micro";
-    status.textContent = hub.midiNames.length ? `Đang nhận MIDI: ${hub.midiNames.join(", ")}` : hub.mic ? "Đang nghe" : "";
+    status.textContent = hub.midiNames.length ? `Đang nhận MIDI: ${hub.midiNames.join(", ")}` : hub.quiet ? "Micro đang bị máy tạm ngắt" : hub.mic ? "Đang nghe" : "";
   }
   const onLevel = ({ detail }) => (meter.style.transform = `scaleX(${Math.min(1, Math.sqrt(detail) * 2.2)})`);
   hub.addEventListener("change", refresh);

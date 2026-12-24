@@ -55,6 +55,19 @@ Năm nơi: **Trang đầu** (`#/`), **Bài học** (`#/lo-trinh`, `#/lo-trinh/de
 
 Xem thử ở cỡ khác ngay trên máy tính: `tests/khung.html?rong=390&cao=844&may=android&nen=dark#/lo-trinh`. Khung này đổi được cỡ, nền tối và loại máy mà trang tưởng là đang chạy; nó không thay được một chiếc điện thoại thật.
 
+## Chế độ tập trung
+
+Ở màn hình tập, nốt đúng đầu tiên làm mờ tiêu đề và các nút; khi chơi theo nhịp thì ẩn ngay lúc đếm nếu đã có tiếng đàn vào. Còn lại khuông nhạc, phím, lời nhắc nốt cần bấm, vạch tiến độ và chấm báo đang nghe. `js/view/focus.js` lo việc này:
+
+- **Bắt đầu** xin toàn màn hình. Máy không cho (Safari trên iPhone) thì vẫn chơi và vẫn ẩn nút.
+- Chạm ngoài phím đàn, di chuột, Esc, Tab hoặc hết bài thì nút hiện lại, nằm đè lên trên để khuông nhạc không xê dịch. Chơi tiếp khoảng ba giây thì ẩn lại.
+- Phần đang ẩn mang thuộc tính `inert`, nên không nhận chạm hay phím Tab. Lần chạm gọi nút ra không bấm vào thứ gì.
+- Mất micro hoặc đàn điện thì nút hiện ngay, kèm lời báo, và ở đó cho tới khi nối lại. Đang chạy theo nhịp thì dừng.
+- Màn hình không tự tắt trong lúc tập (Screen Wake Lock).
+- Tắt ở bảng lựa chọn của màn hình tập (**Tự ẩn nút khi chơi**) hoặc trong **Cài đặt → Trong lúc chơi**.
+
+Bài đọc nốt và bài kiểm tra đầu vào dùng chung chế độ này; bài kiểm tra chỉ làm mờ nút, không mở toàn màn hình.
+
 ## Cấu trúc
 
 Không có bước build. Trình duyệt nạp thẳng các module trong `js/`.

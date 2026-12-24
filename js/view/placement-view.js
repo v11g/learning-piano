@@ -11,6 +11,7 @@ import { buildScore, midiName, stepsFor } from "../practice/score.js";
 import { settings } from "../store.js";
 import { branchCards } from "./branch-view.js";
 import { h, icon } from "./dom.js";
+import { FocusMode, keepAwake } from "./focus.js";
 import { inputBar } from "./input-bar.js";
 import { rangeFor } from "./keyboard-layout.js";
 import { Notation } from "./notation.js";
@@ -22,6 +23,7 @@ export function placementView(root) {
   const controller = new AbortController();
   const { signal } = controller;
   const input = inputBar();
+  const main = h("main.listen.quiet");
   const card = h("section.check");
   const host = h("div.check-notation");
   const notation = new Notation(host);
@@ -29,7 +31,14 @@ export function placementView(root) {
   const coach = h("p.coach", { role: "status", "aria-live": "polite" });
   const actions = h("div.row");
   let index = 0;
-  let score, steps, session, keyboard, tempo, wrongs, firstAt, frame = 0, timer = 0, phase = "idle", played = false;
+  let score, steps, session, keyboard, tempo, wrongs, firstAt, frame = 0, timer = 0, phase = "idle", played = false, playing = false, source = hub.source;
+
+  /** Đang chơi dở một phần: các nút bên dưới cũng ẩn theo. */
+  const setPlaying = (on) => {
+    playing = on;
+    main.classList.toggle("playing", on);
+    focus.sync();
+  };
 
   const say = (text, tone = "") => {
     coach.textContent = text;
@@ -42,6 +51,7 @@ export function placementView(root) {
 
   function open(at) {
     halt();
+    setPlaying(false);
     index = at;
     const part = step();
     score = buildScore(placementPiece(part));
@@ -88,6 +98,8 @@ export function placementView(root) {
   /** Chưa đạt: nói số liệu, để người chơi quyết định, vì micro cũng có thể nghe nhầm. */
   function unsure(text) {
     phase = "done";
+    setPlaying(false);
+    focus.leave();
     say(`${text} Micro cũng có thể nghe nhầm.`, "partial");
     const lesson = lessonOf(step());
     actions.replaceChildren(
@@ -97,6 +109,7 @@ export function placementView(root) {
   }
   function good() {
     phase = "done";
+    setPlaying(false);
     say("Ổn rồi, sang phần sau.", "good");
     actions.replaceChildren(h("button.primary", { type: "button", onclick: pass }, "Tiếp"));
     timer = setTimeout(pass, 1400);
@@ -110,6 +123,10 @@ export function placementView(root) {
     const { hits, wrongs: strange, advanced } = session.hear(heard);
     flash(hits, strange);
     for (const n of at.notes) if (hits.includes(n.midi)) notation.mark(n.id, "hit");
+    if (hits.length && !session.done) {
+      setPlaying(true);
+      focus.played();
+    }
     if (!advanced) {
       if (strange.length) say(`Trang nghe thấy ${strange.map((m) => midiName(m, score.fifths < 0)).join(", ")}. Thử lại nốt đang sáng.`, "wrong");
       return;
@@ -139,6 +156,11 @@ export function placementView(root) {
     wrongs = 0;
     tempo = new TempoSession(steps.map((s) => ({ time: zero + s.start * spt, notes: s.notes })), beatSeconds, hub.midiNames.length ? 0 : settings.inputDelay ?? 0);
     phase = "rhythm";
+    focus.ready();
+    if (hub.ready) {
+      setPlaying(true);
+      focus.enter();
+    }
     say(hub.ready ? "Nghe đếm rồi vào." : "Chưa bật micro, trang chỉ nhận phím trên màn hình.");
     buttons(h("button", { type: "button", onclick: () => open(index) }, icon("stop"), h("span", "Dừng")));
     const run = () => {
@@ -155,6 +177,10 @@ export function placementView(root) {
   }
   function rhythm(heard) {
     const { hits, wrongs: strange } = tempo.hear(heard);
+    if (hits.length) {
+      setPlaying(true);
+      focus.played();
+    }
     flash(hits.map((x) => x.midi), strange);
     for (const { step: at } of hits) for (const n of steps[at].notes) notation.mark(n.id, "hit");
     wrongs += strange.length;
@@ -164,6 +190,7 @@ export function placementView(root) {
     const played = offsets.filter((o) => o !== null).length;
     if (!played) {
       open(index);
+      focus.leave();
       say("Trang chưa nghe thấy nốt nào. Bật micro, đưa máy lại gần đàn, rồi bấm Bắt đầu.", "partial");
     } else if (keepsTime(offsets, wrongs, beatSeconds)) good();
     else unsure(played < offsets.length - 1 ? `Trang nghe được ${played}/${offsets.length} nốt.` : wrongs > 1 ? "Có nốt thừa so với khuông nhạc." : "Các nốt chưa đều với tiếng nhịp.");
@@ -174,6 +201,8 @@ export function placementView(root) {
   function finish(lesson) {
     halt();
     phase = "idle";
+    setPlaying(false);
+    focus.leave();
     if (!lesson) {
       const first = lessonsOf(null);
       card.replaceChildren(h("h2", `Bạn đã nắm phần nền tảng, ${first.length} bài đầu`), h("p", "Chọn một nhánh để bắt đầu. Các bài trước vẫn mở khi cần xem lại."),
@@ -208,6 +237,15 @@ export function placementView(root) {
     if (phase === "read") read(detail);
     else if (phase === "rhythm") rhythm(detail);
   }, { signal });
+  hub.addEventListener("screenkey", () => focus.screenKey(), { signal });
+  hub.addEventListener("change", () => {
+    const lost = Boolean(source) && !hub.source;
+    source = hub.source;
+    if (source || lost) focus.hold(lost);
+    if (!lost) return;
+    if (phase === "rhythm") open(index);
+    say("Không còn nghe tiếng đàn. Bật lại micro hoặc nối lại đàn để chơi tiếp.", "wrong");
+  }, { signal });
   window.addEventListener("keydown", pressFromComputer, { signal });
   document.addEventListener("visibilitychange", () => document.hidden && phase === "rhythm" && open(index), { signal });
   const observer = new ResizeObserver(() => notation.layout());
@@ -215,12 +253,14 @@ export function placementView(root) {
 
   const select = h("select", { id: "start-lesson" }, STAGES.map((stage, s) => h("optgroup", { label: stage.title },
     LESSONS.filter((l) => l.stage === s).map((l) => h("option", { value: l.id, selected: l.id === (startLesson()?.id ?? LESSONS[0].id) }, `Bài ${l.number}: ${l.title}`)))));
-  root.replaceChildren(h("main.listen",
-    h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về trang đầu" }, icon("back")),
-      h("div", h("h1", "Chọn bài bắt đầu"), h("p.goal", "Chơi vài câu ngắn. Trang dừng ở phần đầu tiên bạn chưa quen và bắt đầu từ đó."))),
-    input, card,
-    h("section.check-manual", h("h2", "Hoặc tự chọn"), h("div.row", h("label.sr", { for: "start-lesson" }, "Bài bắt đầu"), select,
-      h("button", { type: "button", onclick: () => go(lessonById(select.value)) }, "Bắt đầu từ bài này")))));
+  const top = h("header.lesson-top", h("a.icon-button", { href: "#/", "aria-label": "Về trang đầu" }, icon("back")),
+    h("div", h("h1", "Chọn bài bắt đầu"), h("p.goal", "Chơi vài câu ngắn. Trang dừng ở phần đầu tiên bạn chưa quen và bắt đầu từ đó.")));
+  const manual = h("section.check-manual", h("h2", "Hoặc tự chọn"), h("div.row", h("label.sr", { for: "start-lesson" }, "Bài bắt đầu"), select,
+    h("button", { type: "button", onclick: () => go(lessonById(select.value)) }, "Bắt đầu từ bài này")));
+  main.append(top, input, card, manual);
+  root.replaceChildren(main);
+  const focus = new FocusMode(main, { bars: () => (playing ? [top, input, manual, actions] : [top, input, manual]), signal });
+  keepAwake(signal);
   open(0);
   return () => {
     halt();

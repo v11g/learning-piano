@@ -10,12 +10,17 @@ class InputHub extends EventTarget {
   mic = null;
   midi = null;
   midiNames = [];
+  quiet = false; // micro còn mở nhưng hệ thống đang chặn tiếng, ví dụ có cuộc gọi
   level = 0;
   #muted = []; // các khoảng thời gian app tự phát tiếng đàn
   #opening = null;
 
   get ready() {
-    return Boolean(this.mic) || this.midiNames.length > 0;
+    return this.source !== null;
+  }
+  /** Tiếng đàn đang vào từ đâu. @returns {"midi"|"mic"|null} */
+  get source() {
+    return this.midiNames.length ? "midi" : this.mic && !this.quiet ? "mic" : null;
   }
   #emit(type, detail) {
     this.dispatchEvent(new CustomEvent(type, { detail }));
@@ -33,8 +38,14 @@ class InputHub extends EventTarget {
         this.level = level;
         this.#emit("level", level);
       },
+      onQuiet: (quiet) => {
+        if (this.quiet === quiet) return;
+        this.quiet = quiet;
+        this.#emit("change");
+      },
       onEnded: () => {
         this.mic = null;
+        this.quiet = false;
         this.#emit("change");
       },
     })
@@ -48,6 +59,7 @@ class InputHub extends EventTarget {
   closeMicrophone() {
     this.mic?.close();
     this.mic = null;
+    this.quiet = false;
     this.level = 0;
     this.#emit("change");
   }

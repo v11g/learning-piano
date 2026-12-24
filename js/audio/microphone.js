@@ -16,7 +16,7 @@ export function microphoneProblem() {
 }
 
 /** Âm thanh đi: micro → worklet → worker. Không có gì được ghi lại hay gửi đi. */
-export async function openMicrophone({ onOnset, onLevel, onEnded }) {
+export async function openMicrophone({ onOnset, onLevel, onQuiet, onEnded }) {
   const problem = microphoneProblem();
   if (problem) throw new MicrophoneError(problem);
   const ctx = audio();
@@ -50,7 +50,13 @@ export async function openMicrophone({ onOnset, onLevel, onEnded }) {
     // Safari chỉ chạy worklet khi nó nối tới đầu ra; node này luôn phát im lặng.
     source.connect(capture).connect(ctx.destination);
     const [track] = stream.getAudioTracks();
+    // Cuộc gọi đến, công tắc micro, hay iPhone tạm ngắt âm thanh: track còn đó nhưng không có tiếng
+    const checkQuiet = () => onQuiet(track.muted || ctx.state !== "running");
+    track.onmute = track.onunmute = checkQuiet;
+    ctx.addEventListener("statechange", checkQuiet);
     const close = () => {
+      track.onmute = track.onunmute = null;
+      ctx.removeEventListener("statechange", checkQuiet);
       capture.port.postMessage({ stop: true });
       source.disconnect();
       capture.disconnect();

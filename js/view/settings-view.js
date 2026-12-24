@@ -2,6 +2,7 @@
 import { exportProgress, importProgress, settings } from "../store.js";
 import { appSection } from "./app-section.js";
 import { choice, h } from "./dom.js";
+import { canFullscreen } from "./focus.js";
 import { inputBar } from "./input-bar.js";
 
 let opened = false; // vừa mở một tệp tiến độ, để báo trên màn hình vẽ lại
@@ -36,6 +37,9 @@ export function settingsView(root, redraw) {
       h("section.card", h("h2", "Tiếng đàn vào"), input, h("a", { href: "#/nghe" }, "Thử xem trang nghe đúng không")),
       h("section.card", h("h2", "Bàn phím trên màn hình"), h("p", "Chọn 2D nếu máy chạy 3D bị giật."),
         choice("Bàn phím trên màn hình", [["3d", "3D"], ["2d", "2D"]], settings.view ?? "3d", (view) => (settings.view = view))),
+      h("section.card", h("h2", "Trong lúc chơi"),
+        h("p", `Tiêu đề và các nút mờ đi khi bạn đánh đúng nốt đầu tiên. Chạm màn hình, di chuột hoặc nhấn Esc để hiện lại.${canFullscreen() ? " Bấm Bắt đầu thì mở toàn màn hình." : ""}`),
+        choice("Trong lúc chơi", [["on", "Tự ẩn nút"], ["off", "Luôn hiện nút"]], settings.focus === false ? "off" : "on", (key) => (settings.focus = key === "on"))),
       h("section.card", h("h2", "Tiến độ"), h("p", "Lưu trong máy này. Tải về nếu muốn chuyển sang máy khác, hoặc từ Safari sang ứng dụng đã cài."),
         h("div.row", h("button", { type: "button", onclick: save }, "Tải tiến độ về"), h("button", { type: "button", onclick: () => file.click() }, "Mở tiến độ đã tải"), file), status))));
   if (opened) say("Đã mở tiến độ.");
