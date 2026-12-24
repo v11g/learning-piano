@@ -111,17 +111,17 @@ test("mời cài: hiện trên điện thoại tới khi cài hoặc bấm Để
   assert.equal(card().hidden, false);
   window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
   window.HTMLDialogElement.prototype.close ??= function () { this.dispatchEvent(new window.Event("close")); };
-  button("Cài ứng dụng").click(); // chưa có hộp cài của trình duyệt: chỉ cách làm
+  card().querySelector(".primary").click(); // chưa có hộp cài của trình duyệt: chỉ cách làm
   const dialog = window.document.querySelector("dialog");
   assert.match(dialog.textContent, /ba chấm/);
   [...dialog.querySelectorAll("button")].at(-1).click();
   assert.equal(window.document.querySelector("dialog"), null);
   let asked = 0;
   offline.prompt = { prompt: async () => asked++, userChoice: Promise.resolve({ outcome: "dismissed" }) };
-  [...card().querySelectorAll("button")][0].click();
+  card().querySelector(".primary").click();
   assert.equal(asked, 1);
   await settle();
-  button("Để sau").click();
+  card().querySelector(".close").click();
   assert.equal(card().hidden, true);
   await go("#/cai-dat");
   assert.ok(button("Xem cách cài"));

@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "232a881";
+const VERSION = "a1ee811";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "d9ca4170168d4715",
+  "css/app.css": "18b37e3fd83dd40c",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -59,12 +59,12 @@ const FILES = {
   "js/store.js": "160d754f02b826ff",
   "js/view/app-section.js": "cfc5c92d3f36146e",
   "js/view/branch-view.js": "0c6fff39a77d34bf",
-  "js/view/dom.js": "389d5190ee62d5cf",
+  "js/view/dom.js": "5049804cebb53e8b",
   "js/view/drills-view.js": "b2a32045713c80d9",
   "js/view/ear-view.js": "babd8640c0ac6ea4",
-  "js/view/home-view.js": "e3ae9ab1fab3bf36",
+  "js/view/home-view.js": "352a2891e3e4e08e",
   "js/view/input-bar.js": "4b34f587343c8f66",
-  "js/view/install.js": "c4daa10b3b583ae1",
+  "js/view/install.js": "2deb5d1769e9b260",
   "js/view/keyboard-layout.js": "c8ff70c604869d65",
   "js/view/lesson-view.js": "b038121b3bfe091b",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",

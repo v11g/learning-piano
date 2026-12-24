@@ -24,6 +24,7 @@ export function homeView(root) {
   const ear = EARS.find((e) => !earRecord(e.id)?.best) ?? EARS[0];
 
   root.replaceChildren(h("main.home",
+    install,
     h("section.hero",
       h("div.hero-text",
         h("p", `Bài ${lesson.number}, ${lesson.branch ? `nhánh ${partOf(lesson).title}` : "nền tảng"}`),
@@ -31,7 +32,6 @@ export function homeView(root) {
         h("a.button.continue", { href: `#/bai/${lesson.id}` }, icon("play"), h("span", fresh ? "Bắt đầu" : "Tập tiếp")),
         h("a.find-start", { href: "#/chon-bai" }, startLesson() ? "Chọn lại bài bắt đầu" : "Đã biết chơi một chút? Kiểm tra để chọn bài bắt đầu")),
       h("ol.hero-items", items)),
-    install,
     h("div.cards",
       h("section.card", h("h2", "Tiếng đàn vào"), input, h("a", { href: "#/nghe" }, "Thử xem trang nghe đúng không")),
       h("section.card", h("h2", "Lộ trình"), h("ul.progress", PARTS.map((part) => {
