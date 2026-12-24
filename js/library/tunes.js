@@ -261,4 +261,352 @@ export const TUNES = [
       b''8 a''16 gis''16 a''8 b''8 cis'''8 b''4 e''8 | cis'''8 b''4 a''8 gis''8 fis''16 e''16 fis''4 | e''4 r8 e''8 b''8 a''16 gis''16 a''8 b''8 | cis'''8 b''4 e''8 b''8 a''16 gis''16 a''8 b''8 | 
       cis'''8 b''4 e''8 cis'''8 b''4 a''8 | gis''8 fis''16 e''16 fis''4 e''4 r4 |`,
   },
+  {
+    id: "jingle-bells-ca-bai", title: "Jingle Bells, cả bài", source: "James Lord Pierpont, 1857", country: "au-my", kind: "giang-sinh", key: "G", meter: "2/4", tempo: 168, cut: 16,
+    chords: "G | G | G | C | Am | D7 | D7 | G | G | G | G | C | Am | D7 | D7 | G | G | G | G | G | C | G | A7 | D7 | G | G | G | G | C | G | D7 | G",
+    melody: ly`
+      d'8 b'8 a'8 g'8 | d'4. d'16 d'16 | d'8 b'8 a'8 g'8 | e'2 | 
+      e'8 c''8 b'8 a'8 | fis'4. fis'8 | d''8 d''8 c''8 a'8 | b'4. d'8 | 
+      d'8 b'8 a'8 g'8 | d'4. d'16 d'16 | d'8 b'8 a'8 g'8 | e'4. e'8 | 
+      e'8 c''8 b'8 a'8 | d''8 d''8 d''8 d''8 | e''8 d''8 c''8 a'8 | g'4 r4 | 
+      b'8 b'8 b'4 | b'8 b'8 b'4 | b'8 d''8 g'8. a'16 | b'2 | 
+      c''8 c''8 c''8. c''16 | c''8 b'8 b'8 b'16 b'16 | b'8 a'8 a'8 b'8 | a'4 d''4 | 
+      b'8 b'8 b'4 | b'8 b'8 b'4 | b'8 d''8 g'8. a'16 | b'2 | 
+      c''8 c''8 c''8. c''16 | c''8 b'8 b'8 b'16 b'16 | d''8 d''8 c''8 a'8 | g'2 |`,
+  },
+  {
+    id: "o-holy-night", title: "O Holy Night", source: "Adolphe Adam, 1847", country: "au-my", kind: "giang-sinh", key: "D", meter: "6/8", tempo: 58, also: "Cantique de Noël, Đêm thánh",
+    chords: "D | D | G | D | D | D | A7 | D | D | D | G | D | F#m | F#m | C#7 | F#m | A7 | A7 | A7 | D | D | A7 | A7 | D | D | Bm | Bm | F#m | F#m | Em | Em | Bm | Bm | D | A7 | D | G | D | A7 | D | D | A7 | A7 | D | D A7 | D | G A7 | D | D",
+    melody: ly`
+      fis'4. fis'4 fis'8 | a'4.~ a'4 a'8 | b'4 b'8 g'4 b'8 | d''2. | 
+      a'4 a'8 fis'4 e'8 | d'4. fis'4 g'8 | a'4. g'4 e'8 | d'2. | 
+      fis'4. fis'4 fis'8 | a'4.~ a'4 a'8 | b'4 b'8 g'4 b'8 | d''2. | 
+      a'4 a'8 gis'4 fis'8 | cis''4. a'4 b'8 | cis''4. d''4 cis''8 | fis'2. | 
+      r4. r4 a'8 | a'4. b'4. | e'4. a'4. | b'4 a'8 d''4 fis'8 | 
+      b'4. a'4 a'8 | a'4. b'4. | e'4. a'4. | b'4 a'8 d''4 fis'8 | 
+      a'2. | d''2.~ | d''4. cis''4 b'8 | cis''2.~ | 
+      cis''4. r4 cis''8 | e''2. | e''4 b'8 b'4 b'8 | d''2. | 
+      d''4. r4 d''8 | fis''2. | e''4.~ e''4 a'8 | d''2.~ | 
+      d''4. cis''4 b'8 | a'2.~ | a'4 a'8 b'4 a'8 | a'2.~ | 
+      a'4 r4 r8 d''8 | e''2.~ | e''4.~ e''4 a'8 | fis''2.~ | 
+      fis''4. e''4. | d''2.~ | d''4 cis''8 d''4 e''8 | d''2.~ | 
+      d''2. |`,
+  },
+  {
+    id: "joy-to-the-world", title: "Joy to the World", source: "Lowell Mason, 1839, theo ý nhạc Handel", country: "au-my", kind: "giang-sinh", key: "D", meter: "2/4", tempo: 92,
+    chords: "D | D G | D A7 | D | G | A | D | D | D | D | D | D | D | D | A7 | A7 | D G | D G | D A7 | D",
+    melody: ly`
+      d''4 cis''8. b'16 | a'4. g'8 | fis'4 e'4 | d'4. a'8 | 
+      b'4. b'8 | cis''4. cis''8 | d''2~ | d''4. d''8 | 
+      d''8 cis''8 b'8 a'8 | a'8. g'16 fis'8 d''8 | d''8 cis''8 b'8 a'8 | a'8. g'16 fis'8 fis'8 | 
+      fis'8 fis'8 fis'8 fis'16 g'16 | a'4. g'16 fis'16 | e'8 e'8 e'8 e'16 fis'16 | g'4. fis'16 e'16 | 
+      d'8 d''4 b'8 | a'8. g'16 fis'8 g'8 | fis'4 e'4 | d'2 |`,
+  },
+  {
+    id: "deck-the-halls", title: "Deck the Halls", source: "Dân ca xứ Wales, thế kỷ 16", country: "au-my", kind: "giang-sinh", key: "F", meter: "4/4", tempo: 132,
+    chords: "F | F | C7 F | F:1 C7:1 F:2 | F | F | C7 F | F:1 C7:1 F:2 | C7 | F:3 C7:1 | F Dm | C:1 G7:1 C:2 | F | F | Bb F | F:1 C7:1 F:2",
+    melody: ly`
+      c''4. bes'8 a'4 g'4 | f'4 g'4 a'4 f'4 | g'8 a'8 bes'8 g'8 a'4. g'8 | f'4 e'4 f'2 | 
+      c''4. bes'8 a'4 g'4 | f'4 g'4 a'4 f'4 | g'8 a'8 bes'8 g'8 a'4. g'8 | f'4 e'4 f'2 | 
+      g'4. a'8 bes'4 g'4 | a'4. bes'8 c''4 g'4 | a'8 b'8 c''4 d''8 e''8 f''4 | e''4 d''4 c''2 | 
+      c''4. bes'8 a'4 g'4 | f'4 g'4 a'4 f'4 | d''8 d''8 d''8 d''8 c''4. bes'8 | a'4 g'4 f'2 |`,
+  },
+  {
+    id: "the-first-noel", title: "The First Noel", source: "Dân ca Anh, in năm 1833", country: "au-my", kind: "giang-sinh", key: "C", meter: "3/4", tempo: 96, pickup: 1,
+    chords: "C | C | F | C | F | C:1 F:1 G:1 | C:2 G7:1 | C | C | C | F | C | F | C:1 F:1 G:1 | C:2 G7:1 | C | C | C:2 G:1 | F | C | F | C:1 F:1 G:1 | C:2 G7:1 | C",
+    melody: ly`
+      e'8 d'8 | c'4. d'8 e'8 f'8 | g'2 a'8 b'8 | c''4 b'4 a'4 | 
+      g'2 a'8 b'8 | c''4 b'4 a'4 | g'4 a'4 b'4 | c''4 g'4 f'4 | 
+      e'2 e'8 d'8 | c'4. d'8 e'8 f'8 | g'2 a'8 b'8 | c''4 b'4 a'4 | 
+      g'2 a'8 b'8 | c''4 b'4 a'4 | g'4 a'4 b'4 | c''4 g'4 f'4 | 
+      e'2 e'8 d'8 | c'4. d'8 e'8 f'8 | g'2 c''8 b'8 | a'2 a'4 | 
+      g'2. | c''4 b'4 a'4 | g'4 a'4 b'4 | c''4 g'4 f'4 | 
+      e'2 r4 |`,
+  },
+  {
+    id: "hark-the-herald", title: "Hark! The Herald Angels Sing", source: "Felix Mendelssohn, 1840", country: "au-my", kind: "giang-sinh", key: "G", meter: "4/4", tempo: 108,
+    chords: "G | G:3 D:1 | G | G:1 D:1 G:2 | G | G:3 D:1 | D | D:1 A7:1 D:2 | G | C:1 G:2 D:1 | G | C:1 G:2 D:1 | C:3 G:1 | Am:1 E7:1 Am:2 | D G | G:1 D:1 G:2 | C:3 G:1 | Am:1 E7:1 Am:2 | D G | G:1 D7:1 G:2",
+    melody: ly`
+      d'4 g'4 g'4. fis'8 | g'4 b'4 b'4 a'4 | d''4 d''4 d''4. c''8 | b'4 a'4 b'2 | 
+      d'4 g'4 g'4. fis'8 | g'4 b'4 b'4 a'4 | d''4 a'4 a'4. fis'8 | fis'4 e'4 d'2 | 
+      d''4 d''4 d''4 g'4 | c''4 b'4 b'4 a'4 | d''4 d''4 d''4 g'4 | c''4 b'4 b'4 a'4 | 
+      e''4 e''4 e''4 d''4 | c''4 b'4 c''2 | a'4 b'8 c''8 d''4. g'8 | g'4 a'4 b'2 | 
+      e''4 e''4 e''4 d''4 | c''4 b'4 c''2 | a'4 b'8 c''8 d''4. g'8 | g'4 a'4 g'2 |`,
+  },
+  {
+    id: "we-wish-you", title: "We Wish You a Merry Christmas", source: "Dân ca Anh, thế kỷ 16", country: "au-my", kind: "giang-sinh", key: "G", meter: "3/4", tempo: 144, pickup: 1,
+    chords: "G | C | A7 | D | B7 | Em | C:1 D7:2 | G | G | D | C | D | D | G | C:1 D7:2 | G",
+    melody: ly`
+      d'4 | g'4 g'8 a'8 g'8 fis'8 | e'4 e'4 e'4 | a'4 a'8 b'8 a'8 g'8 | 
+      fis'4 d'4 d'4 | b'4 b'8 c''8 b'8 a'8 | g'4 e'4 e'8 e'8 | e'4 a'4 fis'4 | 
+      g'2 d'4 | g'4 g'4 g'4 | fis'2 fis'4 | g'4 fis'4 e'4 | 
+      d'2 b'4 | c''4 b'4 a'4 | d''4 d'4 d'8 d'8 | e'4 a'4 fis'4 | 
+      g'2 r4 |`,
+  },
+  {
+    id: "o-come-all-ye-faithful", title: "O Come, All Ye Faithful", source: "Bản in của John Francis Wade, 1751", country: "au-my", kind: "giang-sinh", key: "G", meter: "4/4", tempo: 104, pickup: 1, also: "Adeste Fideles",
+    chords: "G | D | G:1 D:1 G:1 C:1 | G:2 D:1 G:1 | Em | D:1 G:1 D:1 G:1 | D A7 | D | G | C G | D7:1 G:1 Em:1 Am:1 | D:3 G:1 | G:1 D:1 G:1 D:1 | G | G:1 D:1 G:2 | G:2 D:1 G:1 | C:1 G:1 D:1 Em:1 | D:2 G:1 C:1 | G D7 | G",
+    melody: ly`
+      g'4 | g'2 d'4 g'4 | a'2 d'2 | b'4 a'4 b'4 c''4 | 
+      b'2 a'4 g'4 | g'2 fis'4 e'4 | fis'4 g'4 a'4 b'4 | fis'2 e'4. d'8 | 
+      d'2. r4 | d''2 c''4 b'4 | c''2 b'2 | a'4 b'4 g'4 a'4 | 
+      fis'4. e'8 d'4 g'4 | g'4 fis'4 g'4 a'4 | g'2 d'4 b'4 | b'4 a'4 b'4 c''4 | 
+      b'2 a'4 b'4 | c''4 b'4 a'4 g'4 | fis'2 g'4 c''4 | b'2 a'4. g'8 | 
+      g'2. r4 |`,
+  },
+  {
+    id: "god-rest-ye-merry", title: "God Rest Ye Merry, Gentlemen", source: "Dân ca Anh, in năm 1833", country: "au-my", kind: "giang-sinh", key: "Em", meter: "4/4", tempo: 120, pickup: 1,
+    chords: "Em | Em:3 D:1 | C Am | B7 | Em | Em:3 D:1 | C Am | B7 | Am | G | Em | D | G | Em:3 B7:1 | Em | D | G | Em:3 B7:1 | Em",
+    melody: ly`
+      e'4 | e'4 b'4 b'4 a'4 | g'4 fis'4 e'4 d'4 | e'4 fis'4 g'4 a'4 | 
+      b'2. e'4 | e'4 b'4 b'4 a'4 | g'4 fis'4 e'4 d'4 | e'4 fis'4 g'4 a'4 | 
+      b'2. b'4 | c''4 a'4 b'4 c''4 | d''4 e''4 b'4 a'4 | g'4 e'4 fis'4 g'4 | 
+      a'2 g'4 a'4 | b'2 c''4 b'4 | b'4 a'4 g'4 fis'4 | e'2 g'8 fis'8 e'4 | 
+      a'2 g'4 a'4 | b'4 c''4 d''4 e''4 | b'4 a'4 g'4 fis'4 | e'2. r4 |`,
+  },
+  {
+    id: "o-tannenbaum", title: "O Christmas Tree", source: "Dân ca Đức, thế kỷ 16", country: "au-my", kind: "giang-sinh", key: "G", meter: "3/4", tempo: 96, pickup: 1, also: "O Tannenbaum",
+    chords: "G:2 D7:1 | G | Am:2 D7:1 | D7:1 G:2 | G:2 D7:1 | G | Am:2 D7:1 | D7:1 G:2 | G | D7 | D7 | G | G:2 D7:1 | G | Am:2 D7:1 | G",
+    melody: ly`
+      d'4 | g'8. g'16 g'4 a'4 | b'8. b'16 b'4. b'8 | a'8 b'8 c''4 fis'4 | 
+      a'4 g'4 d'4 | g'8. g'16 g'4 a'4 | b'8. b'16 b'4. b'8 | a'8 b'8 c''4 fis'4 | 
+      a'4 g'4 r8 d''8 | d''8 b'8 e''4. d''8 | d''8 c''8 c''4. c''8 | c''8 a'8 d''4. c''8 | 
+      c''8 b'8 b'4 d'4 | g'8. g'16 g'4 a'4 | b'8. b'16 b'4. b'8 | a'8 b'8 c''4 fis'4 | 
+      a'4 g'4 r4 |`,
+  },
+  {
+    id: "all-through-the-night", title: "All Through the Night", source: "Dân ca xứ Wales, in năm 1784", country: "au-my", kind: "giang-sinh", key: "G", meter: "4/4", tempo: 80, also: "Ar Hyd y Nos",
+    chords: "G Em | Am D | C D7 | G | G Em | Am D | C D7 | G | C | C G | Am:3 Em:1 | G:3 D7:1 | G Em | Am D | C D7 | G",
+    melody: ly`
+      g'4. fis'8 e'4 g'4 | a'4. g'8 fis'4 d'4 | e'2 fis'4. fis'8 | g'2. r4 | 
+      g'4. fis'8 e'4 g'4 | a'4. g'8 fis'4 d'4 | e'2 fis'4. fis'8 | g'2. r4 | 
+      c''4 b'4 c''4 d''4 | e''4 d''4 c''4 b'4 | c''4 b'4 a'4 g'4 | b'4. a'8 g'4 fis'4 | 
+      g'4. fis'8 e'4 g'4 | a'4. g'8 fis'4 d'4 | e'2 fis'4. fis'8 | g'2. r4 |`,
+  },
+  {
+    id: "it-came-upon-midnight-clear", title: "It Came Upon the Midnight Clear", source: "Richard Storrs Willis, 1850", country: "au-my", kind: "giang-sinh", key: "Bb", meter: "6/8", tempo: 56, pickup: 0.5,
+    chords: "Bb Eb | Bb | Eb Bb | F | Bb Eb | Bb | Eb F7 | Bb | D7 | Gm | C7 | F | Bb Eb | Bb | Eb F7 | Bb",
+    melody: ly`
+      f'8 | d''4 a'8 c''8 bes'8 g'8 | f'4 g'8 f'4 f'8 | g'8 a'8 bes'8 bes'8 c''8 d''8 | 
+      c''4.~ c''4 f'8 | d''4 a'8 c''8 bes'8 g'8 | f'4 g'8 f'4 f'8 | g'4 g'8 a'8 g'8 f'8 | 
+      bes'4.~ bes'4 d''8 | d''4 d'8 d'8 e'8 fis'8 | g'4 a'8 bes'4 d''8 | c''8 bes'8 a'8 g'8 a'8 g'8 | 
+      f'4.~ f'4 f'8 | d''4 a'8 c''8 bes'8 g'8 | f'4 g'8 f'4 f'8 | g'4 g'8 a'8 g'8 f'8 | 
+      bes'4.~ bes'4 r8 |`,
+  },
+  {
+    id: "home-on-the-range", title: "Home on the Range", source: "Daniel E. Kelley, khoảng 1873", country: "au-my", kind: "dan-ca", key: "G", meter: "3/4", tempo: 126, pickup: 1,
+    chords: "G | G | C | C | G | A7 | D7 | D7 | G | G | C | C | G | D7 | G | G | G | D7 | G | G | Em | A7 | D7 | D7 | G | G | C | C | G | D7 | G | G",
+    melody: ly`
+      d'4 | d'4 g'4 a'4 | b'2 g'8 fis'8 | e'4 c''4 c''4 | 
+      c''2 b'8 c''8 | d''4. g'8 g'4 | g'4 fis'4 g'4 | a'2.~ | 
+      a'4 r4 d'8 d'8 | d'4 g'4 a'4 | b'2 g'8 fis'8 | e'4 c''4 c''4 | 
+      c''2 c''8 c''8 | b'4. a'8 g'4 | fis'4 g'4 a'4 | g'2.~ | 
+      g'4 r2 | d''2. | c''4 b'4. a'8 | b'2.~ | 
+      b'4 r4 d'8 d'8 | g'4. g'8 g'4 | g'4 fis'4 g'4 | a'2.~ | 
+      a'4 r4 d'8 d'8 | d'4 g'4 a'4 | b'2 g'8 fis'8 | e'4 c''4 c''4 | 
+      c''2 c''8 c''8 | b'4. a'8 g'4 | fis'4 g'4 a'4 | g'2.~ | 
+      g'4 r4 r4 |`,
+  },
+  {
+    id: "oh-susanna", title: "Oh! Susanna", source: "Stephen Foster, 1848", country: "au-my", kind: "dan-ca", key: "D", meter: "2/4", tempo: 112, pickup: 0.5,
+    chords: "D | D | D | A7 | D | D | D A7 | D | D | D | D | A7 | D | D | D A7 | D | G | G | D | A7 | D | D | D A7 | D",
+    melody: ly`
+      d''16 e''16 | fis''8 a''8 a''8 b''8 | a''8 fis''8 d''8. e''16 | fis''8 fis''8 e''8 d''8 | 
+      e''4. d''16 e''16 | fis''8 a''8 a''8 b''8 | a''8 fis''8 d''8 e''8 | fis''8 fis''8 e''8 e''8 | 
+      d''4. d''16 e''16 | fis''8 a''8 a''8 b''8 | a''8 fis''8 d''8. e''16 | fis''8 fis''8 e''8 d''8 | 
+      e''4. d''16 e''16 | fis''8 a''8 a''8 b''8 | a''8 fis''8 d''8 e''8 | fis''8 fis''8 e''8 e''8 | 
+      d''2 | g''4 g''4 | b''8 b''4 b''8 | a''8 a''8 fis''8 d''8 | 
+      e''4. d''16 e''16 | fis''8 a''8 a''8 b''8 | a''8 fis''8 d''8 e''8 | fis''8 fis''8 e''8 e''8 | 
+      d''4. r8 |`,
+  },
+  {
+    id: "my-bonnie", title: "My Bonnie Lies over the Ocean", source: "Dân ca Scotland, in năm 1881", country: "au-my", kind: "dan-ca", key: "Bb", meter: "3/4", tempo: 138, pickup: 1,
+    chords: "Bb | Eb | Bb | Bb | Bb | C7 | F7 | F7 | Bb | Eb | Bb | Bb | Cm | F7 | Bb | Bb | Bb | Bb | Eb | Eb | F7 | F7 | Bb | Bb | Bb | Bb | Eb | Cm | F7 | F7 | Bb | Bb",
+    melody: ly`
+      f'4 | d''4. c''8 bes'4 | c''4 bes'4 g'4 | f'4 d'2~ | 
+      d'4 r4 f'4 | d''4. c''8 bes'4 | bes'4 a'4 bes'4 | c''2.~ | 
+      c''2 f'4 | d''4. c''8 bes'4 | c''4 bes'4 g'4 | f'4 d'2~ | 
+      d'4 r4 f'4 | g'4 c''4 bes'4 | a'4 g'4 a'4 | bes'2.~ | 
+      bes'2 r4 | f'2. | bes'2. | g'2. | 
+      bes'2. | a'4 a'4 a'4 | a'4 g'4 a'4 | bes'2 c''4 | 
+      d''2. | f'2. | bes'2. | g'2. | 
+      c''2 bes'4 | a'4 a'4 a'4 | a'4 g'4 a'4 | bes'2.~ | 
+      bes'2 r4 |`,
+  },
+  {
+    id: "yankee-doodle", title: "Yankee Doodle", source: "Dân ca Mỹ, thế kỷ 18", country: "au-my", kind: "dan-ca", key: "A", meter: "2/4", tempo: 100, pickup: 0.5,
+    chords: "A | A E | A | A E | A | D | E7 | A | D | D | A | A | D | D | A E7 | A",
+    melody: ly`
+      e'8 | a'8 a'8 b'8 cis''8 | a'8 cis''8 b'8 e'8 | a'8 a'8 b'8 cis''8 | 
+      a'4 gis'8 e'8 | a'8 a'8 b'8 cis''8 | d''8 cis''8 b'8. a'16 | gis'8 e'8 fis'8 gis'8 | 
+      a'4 a'8 r8 | fis'8. gis'16 fis'8 e'8 | fis'8 gis'8 a'8 r8 | e'8. fis'16 e'8 d'8 | 
+      cis'8. d'16 e'8 r8 | fis'8. gis'16 fis'8 e'8 | fis'8 gis'8 a'8 fis'8 | e'8 a'8 gis'8 b'8 | 
+      a'4 a'8 r8 |`,
+  },
+  {
+    id: "la-cucaracha", title: "La Cucaracha", source: "Dân ca Mexico", country: "au-my", kind: "dan-ca", key: "F", meter: "3/4", tempo: 138, pickup: 1.5,
+    chords: "F | F | F | C7 | C7 | C7 | C7 | F | F | F | F | C7 | C7 | C7 | C7 | F",
+    melody: ly`
+      c'8 c'8 c'8 | f'4 a'8 c'8 c'8 c'8 | f'4 a'2 | f'8 f'8 e'8 e'8 d'8 d'8 | 
+      c'4. c'8 c'8 c'8 | e'4 g'8 c'8 c'8 c'8 | e'4 g'2 | c''8 d''8 c''8 bes'8 a'8 g'8 | 
+      f'2 r4 | c'8 c'8 f'8 f'8 a'8 a'8 | c''4 a'2 | c''8 d''8 c''8 bes'8 a'8 c''8 | 
+      bes'4 g'2 | c'8 c'8 e'8 e'8 g'8 g'8 | bes'4 g'2 | c''8 d''8 c''8 bes'8 a'8 g'8 | 
+      a'4 f'8 r4. |`,
+  },
+  {
+    id: "santa-lucia", title: "Santa Lucia", source: "Dân ca Napoli, Teodoro Cottrau in năm 1849", country: "au-my", kind: "dan-ca", key: "C", meter: "3/4", tempo: 96,
+    chords: "C | G7 | G7 | C | C | Dm | G7 | C | C | G7 | G7 | C | C | Dm | G7 | C | C | G7 | F | C | C | Dm | G7 | C | C | G7 | F | C | C | Dm | G7 | C",
+    melody: ly`
+      g'4 g'4. c''8 | c''8 b'8 b'2 | f'4 f'4. a'8 | a'8 g'8 g'2 | 
+      e'4 a'4 g'4 | g'8 fis'8 f'2 | f'4 e'4 d'4 | a'4 g'2 | 
+      g'4 g'4. c''8 | c''8 b'8 b'2 | f'4 f'4. a'8 | a'8 g'8 g'2 | 
+      e'4 a'4 g'4 | g'8 fis'8 f'2 | f'4 e'4 d'4 | a'4 g'2 | 
+      e''4 d''4 c''4 | b'8 a'8 d''2 | d''4 c''4 a'4 | fis'8 g'8 c''2 | 
+      e''8 c''8 c''8 g'8 g'8 e'8 | f'8 d''8 d''2 | d''4 a'4. b'8 | d''4 c''2 | 
+      e''4 d''4 c''4 | b'8 a'8 d''2 | d''4 c''4 a'4 | fis'8 g'8 c''2 | 
+      e''8 c''8 c''8 g'8 g'8 e'8 | f'8 d''8 d''2 | d''4 e''4. d''8 | d''4 c''2 |`,
+  },
+  {
+    id: "korobeiniki", title: "Коробейники", source: "Dân ca Nga, 1861", country: "au-my", kind: "dan-ca", key: "Em", meter: "2/4", tempo: 120, also: "Korobeiniki, nhạc trò chơi Tetris", cut: 16,
+    chords: "B7 | B7 | Em | Em | B7 | B7 | Em | Em | Am | Am | Em | Em | B7 | B7 | Em | Em | Am | Am | Em | Em | B7 | B7 | Em | Em",
+    melody: ly`
+      b'4 fis'8 g'8 | a'4 g'8 fis'8 | e'4 e'8 g'8 | b'4 a'8 g'8 | 
+      fis'4. g'8 | a'4 b'4 | g'4 e'4 | e'4 r4 | 
+      a'4~ a'8 c''8 | e''4 d''8 c''8 | b'4. g'8 | b'4 a'8 g'8 | 
+      fis'4 fis'8 g'8 | a'4 b'4 | g'4 e'4 | e'4 r4 | 
+      a'4~ a'8 c''8 | e''4 d''8 c''8 | b'4. g'8 | b'4 a'8 g'8 | 
+      fis'4 fis'8 g'8 | a'4 b'4 | g'4 e'4 | e'4 r4 |`,
+  },
+  {
+    id: "kalinka", title: "Калинка", source: "Ivan Larionov, 1860", country: "au-my", kind: "dan-ca", key: "Em", meter: "2/4", tempo: 104, pickup: 1, also: "Kalinka, Cây kim ngân hoa",
+    chords: "B7 | B7 | B7 | Em | B7 | B7 | B7 | Em | B7 | B7 | B7 | Em | B7 | B7 | B7 | Em | G | G | G | G | G | C | D | D | D | G | G | G | G | C | D | D | B7 | B7 | B7 | B7 | Em | B7 | B7 | B7 | Em",
+    melody: ly`
+      b'4 | a'4 fis'8 g'8 | a'4 fis'8 g'8 | a'4 g'8 fis'8 | 
+      e'4 b'8 b'8 | a'8. g'16 fis'8 g'8 | a'4 fis'8 g'8 | a'4 g'8 fis'8 | 
+      e'4 b'4 | a'4 fis'8 g'8 | a'4 fis'8 g'8 | a'4 g'8 fis'8 | 
+      e'4 b'8 b'8 | a'8. g'16 fis'8 g'8 | a'4 fis'8 g'8 | a'4 g'8 fis'8 | 
+      e'2 | d''2 | b'8 d''8 c''8 b'16 a'16 | g'4 d'4 | 
+      b'8 d''8 c''8 b'16 a'16 | g'4 d'4 | e'4 e'8 fis'8 | a'8 g'8 fis'8 e'8 | 
+      d'4 d'4 | d'4 d''4 | b'8 d''8 a'8 b'8 | g'4 d'4 | 
+      b'8 d''8 a'8 b'8 | g'4 d'4 | e'4 e'8 fis'8 | a'8 g'8 fis'8 e'8 | 
+      d''4 c''4 | b'2 | a'4 fis'8 g'8 | a'4 fis'8 g'8 | 
+      a'4 g'8 fis'8 | e'4 b'8 b'8 | a'8. g'16 fis'8 g'8 | a'4 fis'8 g'8 | 
+      a'4 g'8 fis'8 | e'2 |`,
+  },
+  {
+    id: "dark-eyes", title: "Очи чёрные", source: "Florian Hermann, 1884", country: "au-my", kind: "dan-ca", key: "Em", meter: "3/4", tempo: 112, also: "Dark Eyes, Đôi mắt huyền",
+    chords: "Em | B7 | B7 | Em | Em | B7 | B7 | Em | Em | Am | Am | Em | Em | B7 | B7 | Em",
+    melody: ly`
+      r4 ais'4 b'4 | c''4. b'8 b'4 | r4 ais'4 b'4 | c''4. b'8 b'4 | 
+      r4 b'4 e''4 | e''4. dis''8 dis''4 | r4 fis''4 g''4 | fis''4. e''8 e''4 | 
+      r4 e''4 g''4 | g''4. fis''8 c''4 | r4 g''4 fis''4 | fis''4. e''8 b'4 | 
+      r4 ais'4 b'4 | c''4. b'8 b'4 | r4 fis'4 g'4 | fis'4. e'8 e'4 |`,
+  },
+  {
+    id: "london-bridge", title: "London Bridge Is Falling Down", source: "Đồng dao Anh, thế kỷ 18", country: "au-my", kind: "dan-ca", key: "F", meter: "4/4", tempo: 116,
+    chords: "F | F | C7 | F | F | F | C7 | F",
+    melody: ly`
+      c''4. d''8 c''4 bes'4 | a'4 bes'4 c''2 | g'4 a'4 bes'2 | a'4 bes'4 c''2 | 
+      c''4. d''8 c''4 bes'4 | a'4 bes'4 c''2 | g'2 c''2 | a'4 f'2 r4 |`,
+  },
+  {
+    id: "frere-jacques", title: "Frère Jacques", source: "Đồng dao Pháp, thế kỷ 18", country: "au-my", kind: "dan-ca", key: "G", meter: "4/4", tempo: 108, also: "Kìa con bướm vàng, Brother John",
+    chords: "G | G | G | G | G | G | G:1 D:1 G:2 | G:1 D:1 G:2",
+    melody: ly`
+      g'4 a'4 b'4 g'4 | g'4 a'4 b'4 g'4 | b'4 c''4 d''2 | b'4 c''4 d''2 | 
+      d''8 e''8 d''8 c''8 b'4 g'4 | d''8 e''8 d''8 c''8 b'4 g'4 | g'4 d'4 g'2 | g'4 d'4 g'2 |`,
+  },
+  {
+    id: "happy-birthday", title: "Happy Birthday to You", source: "Mildred và Patty Hill, 1893", country: "au-my", kind: "dan-ca", key: "Ab", meter: "3/4", tempo: 100, pickup: 1, also: "Chúc mừng sinh nhật",
+    chords: "Ab | Eb7 | Eb7 | Ab | Ab | Db | Ab:2 Eb7:1 | Ab",
+    melody: ly`
+      ees'8 ees'8 | f'4 ees'4 aes'4 | g'2 ees'8 ees'8 | f'4 ees'4 bes'4 | 
+      aes'2 ees'8 ees'8 | ees''4 c''4 aes'4 | g'4 f'4 des''8 des''8 | c''4 aes'4 bes'4 | 
+      aes'2 r4 |`,
+  },
+  {
+    id: "when-johnny-comes-marching-home", title: "When Johnny Comes Marching Home", source: "Patrick Gilmore, 1863", country: "au-my", kind: "dan-ca", key: "Gm", meter: "6/8", tempo: 96, pickup: 0.5,
+    chords: "Gm | Gm | F | F | Gm | Gm | Bb | Bb | Bb | F | Gm | D | Gm F | Eb D | Gm D | Gm",
+    melody: ly`
+      g'8 | d'4 g'8 g'4 a'8 | bes'4 a'8 bes'4 g'8 | f'4.~ f'4 d'8 | 
+      f'4.~ f'4 g'8 | d'4 g'8 g'4 a'8 | bes'4 a'8 bes'4 c''8 | d''4.~ d''4 bes'8 | 
+      d''4.~ d''4 bes'16 c''16 | d''4 d''8 d''8 c''8 bes'8 | c''4 c''8 c''4 a'8 | bes'4 bes'8 bes'8 a'8 g'8 | 
+      a'4 a'8 a'8 bes'8 c''8 | d''4. c''4. | bes'4. a'4. | d'8 g'8 g'8 g'4 fis'8 | 
+      g'4.~ g'4 r8 |`,
+  },
+  {
+    id: "turkish-march-mozart", title: "Hành khúc Thổ Nhĩ Kỳ", source: "Wolfgang Amadeus Mozart, K. 331, chương 3, hai đoạn đầu", country: "au-my", kind: "co-dien", key: "Am", meter: "2/4", tempo: 108, pickup: 1, also: "Rondo alla Turca, Turkish March", cut: 16,
+    chords: "Am | Am | Am | Am | Em | Em | Em B7 | Em | C | G | C | G | Am | E | Am | E | Am | Am | Am | F | Am E | Am Dm | Am E7 | Am | A | A | D | E | A | A | Bm:1 E7:1 | A | A | A | D | E | A | A | Bm:1 E7:1 | A",
+    melody: ly`
+      b'16 a'16 gis'16 a'16 | c''4 d''16 c''16 b'16 c''16 | e''4 f''16 e''16 dis''16 e''16 | b''16 a''16 gis''16 a''16 b''16 a''16 gis''16 a''16 | 
+      c'''4 a''8 c'''8 | b''8 a''8 g''8 a''8 | b''8 a''8 g''8 a''8 | b''8 a''8 g''8 fis''8 | 
+      e''4 e''8 f''8 | g''8 g''8 a''16 g''16 f''16 e''16 | d''4 e''8 f''8 | g''8 g''8 a''16 g''16 f''16 e''16 | 
+      d''4 c''8 d''8 | e''8 e''8 f''16 e''16 d''16 c''16 | b'4 c''8 d''8 | e''8 e''8 f''16 e''16 d''16 c''16 | 
+      b'4 b'16 a'16 gis'16 a'16 | c''4 d''16 c''16 b'16 c''16 | e''4 f''16 e''16 dis''16 e''16 | b''16 a''16 gis''16 a''16 b''16 a''16 gis''16 a''16 | 
+      c'''4 a''8 b''8 | c'''8 b''8 a''8 gis''8 | a''8 e''8 f''8 d''8 | c''4 b'8 a'16 b'16 | 
+      a'4 a''8 b''8 | cis'''4 a''8 b''8 | cis'''8 b''8 a''8 gis''8 | fis''8 gis''8 a''8 b''8 | 
+      gis''8 e''8 a''8 b''8 | cis'''4 a''8 b''8 | cis'''8 b''8 a''8 gis''8 | fis''8 b''8 gis''8 e''8 | 
+      a''4 a''8 b''8 | cis'''4 a''8 b''8 | cis'''8 b''8 a''8 gis''8 | fis''8 gis''8 a''8 b''8 | 
+      gis''8 e''8 a''8 b''8 | cis'''4 a''8 b''8 | cis'''8 b''8 a''8 gis''8 | fis''8 b''8 gis''8 e''8 | 
+      a''4 r4 |`,
+  },
+  {
+    id: "eine-kleine-nachtmusik", title: "Dạ khúc nhỏ, chương 1", source: "Wolfgang Amadeus Mozart, K. 525, 10 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 112, also: "Eine kleine Nachtmusik, Serenade số 13",
+    chords: "G | G | D7 | D7 | G | D7 | G | D7 | G | G",
+    melody: ly`
+      g'4 r8 d'8 g'4 r8 d'8 | g'8 d'8 g'8 b'8 d''4 r4 | c''4 r8 a'8 c''4 r8 a'8 | c''8 a'8 fis'8 a'8 d'4 r4 | 
+      g'4 g'4. b'8 a'8 g'8 | g'8 fis'8 fis'4. a'8 c''8 a'8 | a'8 g'8 g'4. b'8 a'8 g'8 | g'8 fis'8 fis'4. a'8 c''8 fis'8 | 
+      g'8 g'8 g'16 fis'16 e'16 fis'16 g'8 g'8 b'16 a'16 g'16 a'16 | b'8 b'8 d''16 c''16 b'16 c''16 d''4 r4 |`,
+  },
+  {
+    id: "beethoven-symphony-5", title: "Giao hưởng số 5, chương 1", source: "Ludwig van Beethoven, op. 67, 21 ô đầu", country: "au-my", kind: "co-dien", key: "Cm", meter: "2/4", tempo: 168, also: "Symphony No. 5, Định mệnh",
+    chords: "NC | NC | NC | NC | NC | Cm | Cm | Cm | Cm | G7 | G7 | G7 | G7 | G7 | Cm | G7 | Cm | G7 | Cm | Cm | G",
+    melody: ly`
+      r8 g'8 g'8 g'8 | ees'2 | r8 f'8 f'8 f'8 | d'2~ | 
+      d'2 | r8 g'8 g'8 g'8 | ees'8 aes'8 aes'8 aes'8 | g'8 ees''8 ees''8 ees''8 | 
+      c''2 | r8 g'8 g'8 g'8 | d'8 aes'8 aes'8 aes'8 | g'8 f''8 f''8 f''8 | 
+      d''2 | r8 g''8 g''8 f''8 | ees''2 | d''8 g''8 g''8 f''8 | 
+      ees''2 | d''8 g''8 g''8 f''8 | ees''4 r4 | c''4 r4 | 
+      g''2 |`,
+  },
+  {
+    id: "morning-mood", title: "Buổi sáng", source: "Edvard Grieg, Peer Gynt, op. 46 số 1, rút gọn", country: "au-my", kind: "co-dien", key: "E", meter: "6/8", tempo: 54, also: "Morning Mood",
+    chords: "E | E | E C#m | E | E | E | E C#m | F#m | F#m | F#m | F#m D | B7 | E",
+    melody: ly`
+      b'8 gis'8 fis'8 e'8 fis'8 gis'8 | b'8 gis'8 fis'8 e'8 fis'16 gis'16 fis'16 gis'16 | b'8 gis'8 b'8 cis''8 gis'8 cis''8 | b'8 gis'8 fis'8 e'4. | 
+      b'8 gis'8 fis'8 e'8 fis'8 gis'8 | b'8 gis'8 fis'8 e'8 fis'16 gis'16 fis'16 gis'16 | b'8 gis'8 b'8 cis''8 gis'8 cis''8 | cis''8 a'8 gis'8 fis'4. | 
+      cis''8 a'8 gis'8 fis'8 gis'8 a'8 | cis''8 a'8 gis'8 fis'8 gis'16 a'16 gis'16 a'16 | cis''8 a'8 cis''8 dis''8 a'8 dis''8 | dis''8 b'8 dis''8 e''8 b'8 e''8 | 
+      e''2. |`,
+  },
+  {
+    id: "jesu-joy", title: "Jesu, Joy of Man's Desiring", source: "Johann Sebastian Bach, BWV 147, 8 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "9/8", tempo: 66, also: "Jesus bleibet meine Freude",
+    chords: "G:2 C:1 | G:2 G:1 | Am:1 G:1 Am:1 | D7:2 D7:1 | G:2 C:1 | G:2 G:1 | C:1 G:1 D7:1 | G:2 G:1",
+    melody: ly`
+      r8 g'8 a'8 b'8 d''8 c''8 c''8 e''8 d''8 | d''8 g''8 fis''8 g''8 d''8 b'8 g'8 a'8 b'8 | c''8 d''8 e''8 d''8 c''8 b'8 a'8 b'8 g'8 | fis'8 g'8 a'8 d'8 fis'8 a'8 c''8 b'8 a'8 | 
+      b'8 g'8 a'8 b'8 d''8 c''8 c''8 e''8 d''8 | d''8 g''8 fis''8 g''8 d''8 b'8 g'8 a'8 b'8 | e'8 d''8 c''8 b'8 a'8 g'8 d'8 g'8 fis'8 | g'1~ g'8 |`,
+  },
+  {
+    id: "la-donna-e-mobile", title: "La donna è mobile", source: "Giuseppe Verdi, Rigoletto, 1851", country: "au-my", kind: "co-dien", key: "Bb", meter: "3/4", tempo: 132,
+    chords: "Bb | F7 | F7 | Bb | Bb | F7 | Eb | Bb | Bb | F7 | F7 | Bb | Bb | F7 | Eb | Bb | F7 | F7 | Bb | Gm | Bb | Eb | F7 | Bb",
+    melody: ly`
+      d''4 d''4 d''4 | f''8. ees''16 c''2 | c''4 c''4 c''4 | ees''8. d''16 bes'2 | 
+      d''4 c''4 bes'4 | bes'8. a'16 a'2 | c''4 bes'4 g'4 | g'8. f'16 f'2 | 
+      d''4 d''4 d''4 | f''8. ees''16 c''2 | c''4 c''4 c''4 | ees''8. d''16 bes'2 | 
+      d''4 c''4 bes'4 | bes'8. a'16 a'2 | c''4 bes'4 g'4 | g'8. f'16 f'2 | 
+      c''8. d''16 c''4 c''4 | f''8 r8 c''2 | d''8. ees''16 d''4 d''4 | g''8 r8 d''2 | 
+      f''8. g''16 f''4 f''4 | g''2 f''4 | \t { ees''8 f''8 ees''8 } d''8 r8 c''8 r8 | bes'2 r4 |`,
+  },
+  {
+    id: "skaters-waltz", title: "Điệu valse người trượt băng", source: "Émile Waldteufel, op. 183, 1882", country: "au-my", kind: "co-dien", key: "G", meter: "3/4", tempo: 150, also: "The Skaters' Waltz, Les Patineurs", cut: 16,
+    chords: "G | G | D7 | D7 | D7 | D7 | G | G | Em | G | Am | Am | D | D7 | G | D7 | G | G | D7 | D7 | D7 | D7 | G | G | Em | G | Am | Am | D | D7 | G | G",
+    melody: ly`
+      b2. | d'2 e'4 | e'2.~ | e'2. | 
+      c'2. | e'2 fis'4 | fis'2.~ | fis'2. | 
+      a'2. | g'2 b4 | d'2. | c'2 b4 | 
+      b2. | a2. | g4 e'4 d'4 | c'4 b4 a4 | 
+      b2. | d'2 e'4 | e'2.~ | e'2. | 
+      c'2. | e'2 fis'4 | fis'2.~ | fis'2. | 
+      a'2. | g'2 b4 | d'2. | c'2 b4 | 
+      b2. | a2. | g2.~ | g4 r2 |`,
+  },
 ];

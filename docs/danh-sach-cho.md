@@ -54,11 +54,11 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] 大鱼, 周深
 - [x] 告白气球, 周杰伦
 - [x] 富士山下, 陈奕迅
-- [ ] 蒲公英的约定, 周杰伦 (đã xem, chưa đủ hai nguồn)
-- [ ] 如愿, 王菲 (đã xem, chưa đủ hai nguồn)
-- [ ] 小幸運, 田馥甄 (đã xem, chưa đủ hai nguồn)
-- [ ] 光年之外, G.E.M. 邓紫棋 (đã xem, chưa đủ hai nguồn)
-- [ ] 后来, 刘若英 (đã xem, chưa đủ hai nguồn)
+- [x] 蒲公英的约定, 周杰伦
+- [x] 如愿, 王菲
+- [x] 小幸運, 田馥甄
+- [x] 光年之外, G.E.M. 邓紫棋
+- [x] 后来, 刘若英
 - [x] 不能说的秘密, 周杰伦
 - [x] 水星记, 郭顶
 - [x] 凉凉, 张碧晨, 杨宗纬
@@ -90,7 +90,7 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 成都, 赵雷
 - [ ] 平凡之路, 朴树
 - [ ] 如果可以, 韋禮安
-- [ ] 年少有为, 李荣浩
+- [x] 年少有为, 李荣浩
 - [ ] 修煉愛情, 林俊傑
 - [ ] 刻在我心底的名字, 盧廣仲
 
@@ -99,13 +99,13 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 꿈꾸던 어른이 되었나요?, 머무르
 - [x] 첫눈처럼 너에게 가겠다, 에일리
 - [x] 모든 날, 모든 순간, 폴킴
-- [ ] 밤편지, 아이유 (đã xem, chưa đủ hai nguồn)
+- [x] 밤편지, 아이유
 - [x] 너의 모든 순간, 성시경
 - [ ] 생각을 멈추다 보면, 최유리
 - [x] 봄날, 방탄소년단
-- [ ] 주저하는 연인들을 위해, 잔나비 (đã xem, chưa đủ hai nguồn)
-- [ ] 사랑하게 될 거야, 한로로 (đã xem, chưa đủ hai nguồn)
-- [ ] 나는 반딧불, 황가람 (đã xem, chưa đủ hai nguồn)
+- [x] 주저하는 연인들을 위해, 잔나비
+- [x] 사랑하게 될 거야, 한로로
+- [x] 나는 반딧불, 황가람
 - [ ] 널, 이소라
 - [ ] 비와 당신, 이무진
 - [x] Drowning, WOODZ
@@ -115,11 +115,11 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] 걱정말아요 그대, 이적
 - [ ] 아로하, 조정석
 - [x] 한 페이지가 될 수 있게, DAY6
-- [ ] 예뻤어, DAY6
-- [ ] 소나기, 이클립스 (ECLIPSE) (đã xem, chưa đủ hai nguồn)
+- [x] 예뻤어, DAY6
+- [x] 소나기, 이클립스 (ECLIPSE)
 - [ ] 사건의 지평선, 윤하
 - [ ] Dynamite, 방탄소년단
-- [ ] Stay With Me, 찬열, 펀치 (đã xem, chưa đủ hai nguồn)
+- [x] Stay With Me, 찬열, 펀치
 - [ ] 너를 만나, 폴킴
 - [ ] 흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야, 장범준
 - [ ] 오늘도 빛나는 너에게, 마크툽 (MAKTUB) feat. 이라온
@@ -203,10 +203,10 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] Imagine, John Lennon
 - [x] Your Song, Elton John
 - [ ] Birds of a Feather, Billie Eilish
-- [ ] The Scientist, Coldplay
+- [x] The Scientist, Coldplay
 - [x] Thinking Out Loud, Ed Sheeran
 - [x] Let Her Go, Passenger
-- [ ] A Thousand Miles, Vanessa Carlton
+- [x] A Thousand Miles, Vanessa Carlton
 - [ ] Bohemian Rhapsody, Queen
 - [ ] the cure, Olivia Rodrigo
 - [ ] stupid song, Olivia Rodrigo
@@ -215,19 +215,19 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [ ] drivers license, Olivia Rodrigo
 - [ ] Photograph, Ed Sheeran
 - [ ] Say You Won't Let Go, James Arthur
-- [ ] Stay With Me, Sam Smith (đã xem, chưa đủ hai nguồn)
+- [x] Stay With Me, Sam Smith
 - [ ] Easy on Me, Adele
 - [ ] If I Ain't Got You, Alicia Keys
 - [ ] Say Something, A Great Big World, Christina Aguilera
 - [ ] Another Love, Tom Odell
-- [ ] Creep, Radiohead
-- [ ] Yellow, Coldplay
-- [ ] Viva La Vida, Coldplay
+- [x] Creep, Radiohead
+- [x] Yellow, Coldplay
+- [x] Viva La Vida, Coldplay
 - [ ] Love Story, Taylor Swift
 - [ ] Opalite, Taylor Swift
 - [ ] Vienna, Billy Joel
 - [ ] Don't Stop Believin', Journey
-- [ ] Wonderwall, Oasis
+- [x] Wonderwall, Oasis
 - [ ] Hotel California, Eagles
 - [ ] Last Christmas, Wham!
 - [ ] All I Want for Christmas Is You, Mariah Carey
@@ -250,19 +250,19 @@ Thứ tự gộp từ bảng xếp hạng của các trang bản nhạc, trang h
 - [x] Always Remember Us This Way, Lady Gaga
 - [ ] 美丽的神话, 成龙, 金喜善
 - [ ] Beauty and the Beast, Céline Dion, Peabo Bryson
-- [ ] A Whole New World, Peabo Bryson, Regina Belle (đã xem, chưa đủ hai nguồn)
+- [x] A Whole New World, Peabo Bryson, Regina Belle
 - [ ] Another Day of Sun, La La Land Cast
 - [ ] Someone in the Crowd, Emma Stone, Callie Hernandez, Sonoya Mizuno, Jessica Rothe
-- [ ] I Will Always Love You, Whitney Houston
+- [x] I Will Always Love You, Whitney Houston
 - [ ] You've Got a Friend in Me, Randy Newman
-- [ ] Iris, Goo Goo Dolls
+- [x] Iris, Goo Goo Dolls
 - [ ] She Used to Be Mine, Sara Bareilles
 - [ ] Once Upon a December, Liz Callaway
 - [ ] Remember Me, Miguel, Natalia Lafourcade
 - [ ] For Good, Cynthia Erivo, Ariana Grande
 - [ ] Unchained Melody, The Righteous Brothers
-- [ ] (Everything I Do) I Do It for You, Bryan Adams
-- [ ] I Don't Want to Miss a Thing, Aerosmith
+- [x] (Everything I Do) I Do It for You, Bryan Adams
+- [x] I Don't Want to Miss a Thing, Aerosmith
 - [ ] Do You Want to Build a Snowman?, Kristen Bell, Agatha Lee Monn, Katie Lopez
 - [ ] Colors of the Wind, Judy Kuhn
 - [ ] Reflection, Lea Salonga

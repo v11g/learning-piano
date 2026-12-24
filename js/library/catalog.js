@@ -12,7 +12,7 @@ import { TUNE_ABOUT, arrange } from "./tune.js";
 import { TUNES } from "./tunes.js";
 
 export const COUNTRIES = [["viet", "Việt Nam"], ["hoa", "Trung Quốc"], ["han", "Hàn Quốc"], ["nhat", "Nhật Bản"], ["au-my", "Âu Mỹ"]];
-export const KINDS = [["nhac-moi", "Nhạc mới"], ["nhac-phim", "Nhạc phim"], ["dan-ca", "Dân ca, bài hát xưa"], ["co-dien", "Cổ điển"], ["bai-tap", "Bài tập và gam"]];
+export const KINDS = [["nhac-moi", "Nhạc mới"], ["nhac-phim", "Nhạc phim"], ["dan-ca", "Dân ca, bài hát xưa"], ["giang-sinh", "Giáng sinh"], ["co-dien", "Cổ điển"], ["bai-tap", "Bài tập và gam"]];
 export const YEARS = [["2020", "Từ 2020"], ["2010", "2010 tới 2019"], ["2000", "2000 tới 2009"], ["1990", "1990 tới 1999"], ["truoc", "Trước 1990"]];
 export const LEVEL_IDS = LEVELS.map((l) => l.id);
 const FOLK = /Dân ca|Đồng dao|Giai điệu|Pierpont|Foster|Bayly|Mason|Gruber|Liliʻuokalani/;
@@ -27,13 +27,13 @@ const songs = [["viet", VIET], ["hoa", HOA], ["han", HAN], ["nhat", NHAT], ["au-
 })));
 const tunes = TUNES.map((tune) => ({
   type: "tune", id: tune.id, title: tune.title, also: tune.also, credit: tune.source, film: tune.film,
-  country: tune.country, kinds: [tune.kind, ...(tune.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: tune,
+  country: tune.country, kinds: [tune.kind, ...(tune.id === "shchedryk" ? ["giang-sinh"] : []), ...(tune.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: tune,
 }));
 const lessonOf = new Map();
 for (const lesson of LESSONS) for (const [id] of lesson.play) if (!lessonOf.has(id)) lessonOf.set(id, lesson);
 const pieces = PIECES.filter((piece) => lessonOf.has(piece.id)).map((piece) => ({
   type: "piece", id: piece.id, title: piece.title, credit: piece.source, lesson: lessonOf.get(piece.id),
-  country: piece.source ? "au-my" : null, kinds: [!piece.source ? "bai-tap" : FOLK.test(piece.source) ? "dan-ca" : "co-dien"], levels: [lessonOf.get(piece.id).level], data: piece,
+  country: piece.source ? "au-my" : null, kinds: [!piece.source ? "bai-tap" : FOLK.test(piece.source) ? "dan-ca" : "co-dien", ...(/^(Silent Night|Jingle Bells)/.test(piece.title) ? ["giang-sinh"] : [])], levels: [lessonOf.get(piece.id).level], data: piece,
 }));
 
 /** Thứ tự: bài quen trước, bài tập sau cùng. */
@@ -41,8 +41,9 @@ export const ITEMS = [...songs, ...tunes, ...pieces.filter((p) => p.credit), ...
 const byId = new Map(ITEMS.map((item) => [item.id, item]));
 export const itemById = (id) => byId.get(id) ?? null;
 
-/** Bản mở đầu tiên của một bài ở một cấp. */
-export const variantFor = (item, level) => (item.type === "piece" ? "tap" : String(Math.max(0, item.levels.indexOf(level)) + 1));
+/** Bản mở đầu tiên của một bài ở một cấp. Bài chỉ có một vòng hợp âm ngắn thì mở luôn cả bài. */
+const isShort = (item) => item.type === "song" && new Set(Object.values(item.data.sections).map((s) => s.bars.join())).size < 3 && Object.values(item.data.sections).every((s) => s.bars.length < 9);
+export const variantFor = (item, level) => (item.type === "piece" ? "tap" : String(Math.max(0, item.levels.indexOf(level)) + 1) + (isShort(item) ? "d" : ""));
 /** Các lựa chọn của một bài. Chữ trong địa chỉ: số mức, "g" là giọng gốc, "d" là đủ cả bài. */
 export function read(item, text) {
   if (item.type === "piece") return { level: LEVEL_IDS.indexOf(item.levels[0]) + 1, original: true, whole: true };
