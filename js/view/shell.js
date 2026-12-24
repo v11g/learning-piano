@@ -68,9 +68,9 @@ export class Shell {
     this.resume.href = `#/bai/${next.id}`;
     this.resume.replaceChildren(h("small", "Tập tiếp"), h("strong", `Bài ${next.number}: ${next.title}`));
     this.resume.hidden = now.place === "trang-dau" || next.id === this.#now.lesson?.id;
+    this.#arrange(); // trước khi vẽ lộ trình, để biết khung nhìn cao bao nhiêu mà cuộn tới bài đang mở
     this.#drawTree(next);
     this.#showInstall();
-    this.#arrange();
   }
   focusPage() {
     const main = this.page.querySelector("main");
