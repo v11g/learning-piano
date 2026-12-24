@@ -46,7 +46,7 @@ export class Shell {
     this.install = h("button.side-install", { type: "button", hidden: true, onclick: () => installNow() }, icon("install"), h("span", "Cài ứng dụng"));
     this.tree = h("div.side-tree");
     this.nav = h("nav.side", { "aria-label": "Điều hướng chính" },
-      h("div.side-top", h("a.side-brand", { href: "#/" }, h("img", { src: "assets/icon.svg", alt: "", width: 32, height: 32 }), h("span", "Tập piano")), this.fold),
+      h("div.side-top", h("a.side-brand", { href: "#/", "aria-label": "Tập piano, về trang đầu" }, h("img", { src: "assets/icon.svg", alt: "", width: 32, height: 32 }), h("span", "Tập piano")), this.fold),
       this.resume, h("ul.places", this.links.map((a) => h("li", a))), this.tree, this.install);
     const skip = h("a.skip", { href: "#noi-dung", onclick: (event) => {
       event.preventDefault();
