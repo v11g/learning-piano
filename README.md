@@ -77,7 +77,7 @@ Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình 
 
 ## Độ chính xác đã đo
 
-Đo trên âm thanh giả lập: 1.364 lần gõ lấy từ chính các bài trong khóa, dựng bằng một bộ tiếng piano không dùng lúc huấn luyện, có vang phòng, tạp âm, lệch dây và chỗ đánh nhầm cố ý. **Chưa đo với đàn thật trong phòng thật.**
+Đo trên âm thanh giả lập: 1.364 lần gõ lấy từ chính các bài trong khóa, dựng bằng một bộ tiếng piano không dùng lúc huấn luyện, có vang phòng, tạp âm, lệch dây và chỗ đánh nhầm cố ý. **Chưa đo với đàn thật trong phòng thật.** Trang đã được mở thử trong Chromium trên GitHub Pages, bản 2D; bản 3D mới được dựng thử ngoài trình duyệt.
 
 | Điều kiện | Nốt đơn | Đủ mọi nốt của hợp âm hoặc hai tay | Đánh đúng mà bị báo sai | Bắt được nốt đánh nhầm |
 | --- | --- | --- | --- | --- |
@@ -92,6 +92,7 @@ Chỗ yếu đã biết: khi bản nhạc yêu cầu hai nốt cách nhau một 
 
 ## Giới hạn
 
+- GitHub Pages cho trình duyệt giữ tệp cũ khoảng 10 phút, nên sau khi đẩy bản mới có thể phải chờ rồi tải lại trang.
 - Trang chấm cao độ và thời điểm gõ. Nó không chấm độ dài giữ phím, độ mạnh nhẹ, legato hay pedal.
 - Số ngón in trên khuông là do người soạn ghi. Số ngón còn lại trên phím 3D do máy suy ra, nên có chỗ chưa phải cách tốt nhất.
 - Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in.
