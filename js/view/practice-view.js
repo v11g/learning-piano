@@ -37,6 +37,7 @@ export class PracticeView {
     this.names = options.names ?? settings.names ?? false;
     this.click = settings.click ?? true;
     this.loop = null;
+    this.playedOnScreen = false;
     this.running = null; // null | "demo" | "tempo"
     this.tick = 0;
     this.held = new Set();
@@ -203,7 +204,13 @@ export class PracticeView {
     for (const note of this.steps[this.session.index].notes) this.notation.mark(note.id, this.session.got.has(note.midi) ? "hit" : "now");
   }
 
+  /** Có tiếng đàn vào chưa. Bấm phím trên màn hình cũng tính, để thôi nhắc bật micro. */
+  get #ready() {
+    return hub.ready || this.playedOnScreen;
+  }
+
   #hear(heard) {
+    if (heard.source === "screen") this.playedOnScreen = true;
     if (this.running === "demo" || !this.result.hidden) return;
     if (this.mode === "wait") this.#hearWaiting(heard);
     else if (this.running === "tempo") this.#hearInTempo(heard);
@@ -288,7 +295,7 @@ export class PracticeView {
     this.tempoSteps = this.steps.slice(a, b);
     this.tempo = new TempoSession(this.tempoSteps.map((s) => ({ time: zero + (s.start - from) * spt, notes: s.notes })), this.score.beat * spt, hub.midiNames.length ? 0 : settings.inputDelay ?? 0);
     this.running = "tempo";
-    this.#say(hub.ready ? "Đếm một ô rồi vào." : "Bật micro hoặc nối đàn để được chấm.", "");
+    this.#say(this.#ready ? "Đếm một ô rồi vào." : "Bật micro hoặc nối đàn để được chấm.", "");
   }
 
   #hearInTempo(heard) {
@@ -492,13 +499,13 @@ export class PracticeView {
   #coachNext() {
     if (this.running) return;
     if (this.mode === "tempo") {
-      this.#say(hub.ready ? "Bấm Bắt đầu, trang đếm một ô rồi vào." : "Bật micro hoặc nối đàn điện, rồi bấm Bắt đầu.", "");
+      this.#say(this.#ready ? "Bấm Bắt đầu, trang đếm một ô rồi vào." : "Bật micro hoặc nối đàn điện, rồi bấm Bắt đầu.", "");
       return;
     }
     if (!this.session || this.session.done) return;
     const step = this.steps[this.session.index];
-    if (this.drill) this.#say(this.hinting ? this.#describe(step) : hub.ready ? "Đọc nốt đang sáng rồi bấm trên đàn." : "Bật micro hoặc nối đàn điện để bắt đầu.", "");
-    else this.#say(hub.ready ? `${this.hands === "RL" ? "" : "Bấm "}${this.#describe(step)}` : `Bật micro hoặc nối đàn điện, rồi bấm ${this.#describe(step)}`, "");
+    if (this.drill) this.#say(this.hinting ? this.#describe(step) : this.#ready ? "Đọc nốt đang sáng rồi bấm trên đàn." : "Bật micro hoặc nối đàn điện để bắt đầu.", "");
+    else this.#say(this.#ready ? `${this.hands === "RL" ? "" : "Bấm "}${this.#describe(step)}` : `Bật micro hoặc nối đàn điện, rồi bấm ${this.#describe(step)}`, "");
   }
 
   #noteLabel(note) {
@@ -550,7 +557,7 @@ export class PracticeView {
       } else if (current && this.tick < current.start + QUARTER * 0.3) targets = new Map(current.notes.map((n) => [n.midi, n.hand]));
     } else if (this.mode === "wait" && this.session && !this.session.done) {
       step = this.session.index;
-      const hinting = !this.drill || this.wrongHere >= 2 || (hub.ready && now() - this.waitingSince > HINT_AFTER);
+      const hinting = !this.drill || this.wrongHere >= 2 || (this.#ready && now() - this.waitingSince > HINT_AFTER);
       if (hinting !== this.hinting) {
         this.hinting = hinting;
         if (this.drill && hinting) this.#coachNext();

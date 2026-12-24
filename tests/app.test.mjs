@@ -193,3 +193,11 @@ test("khuông nhạc được phóng đúng tỉ lệ, con trỏ nằm trên n�
   assert.ok(scale > 1);
   assert.ok(Math.abs(finger * scale + shift - cursor) < 6);
 });
+
+test("đã chơi bằng phím trên màn hình thì thôi nhắc bật micro", async () => {
+  await go("#/bai/nam-not-khoa-sol/nam-not-phai/R");
+  assert.match(coach(), /Bật micro/);
+  hub.press(60);
+  await settle();
+  assert.equal(coach(), "Bấm Rê (ngón 2)");
+});
