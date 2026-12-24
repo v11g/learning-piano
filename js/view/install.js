@@ -50,7 +50,7 @@ export function installCard() {
     if (card.hidden) return;
     card.replaceChildren(
       h("img", { src: "assets/icons/icon-192.png", alt: "", width: 44, height: 44 }),
-      h("div", h("h2", "Cài vào điện thoại"), h("p", "Có biểu tượng, tập được khi mất mạng")),
+      h("div", h("h2", "Cài vào điện thoại"), h("p", "Tập được cả khi mất mạng")),
       h("button.primary", { type: "button", onclick: () => installNow(), "aria-label": "Cài ứng dụng" }, "Cài"),
       h("button.close", { type: "button", "aria-label": "Để sau", onclick: () => {
         settings.installLater = true;

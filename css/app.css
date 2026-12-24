@@ -159,10 +159,10 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .bar { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 4px; background: var(--good); }
 
-.install-card { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 10px 4px 10px 14px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--right); }
+.install-card { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 10px 4px 10px 14px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--right); }
 .install-card img { flex: none; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
 .install-card div { flex: 1 1 auto; line-height: 1.35; }
-.install-card h2 { font-size: 16px; font-weight: 600; }
+.install-card h2 { font-size: 15px; font-weight: 600; }
 .install-card p { color: var(--muted); font-size: 14px; }
 .install-card .primary { flex: none; padding-inline: 18px; border-color: #2468e5; background: #2468e5; color: #fff; }
 .install-card .close { flex: none; width: 44px; padding: 0; border: 0; background: none; color: var(--muted); }
@@ -328,7 +328,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 .notation-strip { position: absolute; left: 0; will-change: transform; }
 .notation-strip svg { display: block; overflow: visible; }
 .notation-cursor { position: absolute; top: 0; bottom: 0; left: -13px; width: 26px; border-radius: 8px; background: var(--right); opacity: 0.14; will-change: transform; }
-.coach { min-height: 40px; padding: 7px 20px 9px; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.coach { text-wrap: balance; min-height: 40px; padding: 7px 20px 9px; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.4; }
 .coach[data-tone="good"] { color: var(--good); }
 .coach[data-tone="wrong"] { color: var(--bad); }
 .coach[data-tone="partial"] { color: var(--left); }
@@ -439,7 +439,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .practice-top { flex-wrap: nowrap; padding-block: 2px; }
   .practice-top .input-bar { flex: none; padding: 0; }
   .practice-top .input-row { flex-wrap: nowrap; }
-  .practice-top .input-row > button:nth-child(2) { font-size: 0; }
+  .practice-top .input-row > button:nth-child(2) { gap: 0; font-size: 0; }
   .practice-top .input-row > button:nth-child(2)::after { content: "MIDI"; font-size: 15px; }
   .practice-top .input-status { display: none; }
   .practice-top .input-note { position: absolute; z-index: 3; right: 8px; top: 52px; margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); }

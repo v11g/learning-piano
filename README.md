@@ -28,7 +28,8 @@ Mọi đường dẫn đều tương đối nên chạy được ở thư mục 
 
 `manifest.webmanifest` và `sw.js` biến trang thành ứng dụng cài được. Lần mở đầu tiên, `sw.js` tải toàn bộ tệp (khoảng 3 MB, có tiếng đàn, bộ nghe nốt, phông và PDF) vào máy; từ đó trang mở được khi mất mạng.
 
-- Chrome, Edge: nút **Cài ứng dụng** ở mục Ứng dụng trên trang đầu.
+- Điện thoại: trang đầu có thẻ **Cài vào điện thoại**, hiện tới khi cài xong hoặc bấm đóng. Chrome trên Android mở hộp cài của máy; chỗ nào không có hộp đó thì hiện từng bước. Mục này luôn có trong **Cài đặt → Ứng dụng**.
+- Máy tính, Chrome hoặc Edge: nút **Cài ứng dụng** ở cuối thanh bên và trong Cài đặt.
 - iPhone, iPad: mở bằng Safari, bấm Chia sẻ, chọn **Thêm vào MH chính**. Bản cài giữ tiến độ riêng với Safari, nên tải tiến độ về trước rồi mở lại trong ứng dụng.
 
 **Trước mỗi lần đẩy bản mới**, chạy:
@@ -37,7 +38,22 @@ Mọi đường dẫn đều tương đối nên chạy được ở thư mục 
 node tools/make-offline.mjs
 ```
 
-Lệnh này ghi lại danh sách tệp và mã băm trong `sw.js`. Người dùng cũ sẽ thấy thanh **Có bản mới** khi ở trang đầu hoặc trang bài học, không bao giờ bị tải lại giữa lúc đang tập. Quên chạy thì `npm test` báo lỗi. Máy chủ còn giữ tệp cũ thì lần cài đó bị bỏ và thử lại sau, nên không trộn hai bản. Khi chạy ở `localhost`, chế độ này tắt; thêm `?sw` vào địa chỉ để thử.
+Lệnh này ghi lại danh sách tệp và mã băm trong `sw.js`. Người dùng cũ sẽ thấy thanh **Có bản mới** khi không ở màn hình tập hay bài kiểm tra, không bao giờ bị tải lại giữa lúc đang tập. Quên chạy thì `npm test` báo lỗi. Máy chủ còn giữ tệp cũ thì lần cài đó bị bỏ và thử lại sau, nên không trộn hai bản. Khi chạy ở `localhost`, chế độ này tắt; thêm `?sw` vào địa chỉ để thử.
+
+Biểu tượng do `node tools/make-icons.mjs` vẽ (cần `npm install`): bản bo góc sẵn cho trình duyệt, bản tràn viền cho iPhone, bản thu hình vào giữa cho Android vì mỗi máy cắt một kiểu.
+
+## Điều hướng
+
+Năm nơi: **Trang đầu** (`#/`), **Bài học** (`#/lo-trinh`, `#/lo-trinh/dem-hat`, `#/lo-trinh/co-dien`), **Luyện tập** (`#/luyen`), **Bản nhạc** (`#/ban-nhac`), **Cài đặt** (`#/cai-dat`). Các địa chỉ cũ của bài học và mục tập giữ nguyên. `js/view/shell.js` chọn cách bày theo khung hình:
+
+| Khung hình | Kiểu |
+| --- | --- |
+| Rộng từ 1100 px | Thanh bên có cả lộ trình, thu gọn được |
+| 700 đến 1099 px, điện thoại nằm ngang | Dải hẹp bên trái |
+| Dưới 700 px, cầm dọc | Hàng phím ở cạnh dưới |
+| Màn hình tập, mọi cỡ | Không có điều hướng, nút quay lại về đúng chỗ đã mở |
+
+Xem thử ở cỡ khác ngay trên máy tính: `tests/khung.html?rong=390&cao=844&may=android&nen=dark#/lo-trinh`. Khung này đổi được cỡ, nền tối và loại máy mà trang tưởng là đang chạy; nó không thay được một chiếc điện thoại thật.
 
 ## Cấu trúc
 
@@ -58,6 +74,7 @@ sheets/                 mọi bản nhạc trong một tệp PDF để in
 js/practice/score.js    đọc nốt nhạc, chia ô nhịp, gộp hai tay thành từng bước
 js/practice/fingering.js  điền số ngón còn thiếu
 js/practice/match.js    so nốt nghe được với bản nhạc, chấm nhịp
+js/view/shell.js        khung điều hướng
 js/view/                khuông nhạc (VexFlow), phím 3D (three.js), bản 2D dự phòng, các màn hình
 js/store.js             tiến độ trong localStorage
 tests/                  kiểm thử
