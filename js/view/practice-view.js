@@ -3,6 +3,7 @@
  * Ba trạng thái: chờ nốt (wait), chạy theo nhịp (tempo), nghe mẫu (demo).
  */
 import { audio, now } from "../audio/engine.js";
+import { compactLog, wavFile } from "../audio/recording.js";
 import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js";
 import { pressFromComputer } from "../input/computer-keys.js";
 import { hub } from "../input/hub.js";
@@ -81,6 +82,7 @@ export class PracticeView {
       focusButton.setAttribute("aria-pressed", String(focusWanted()));
       if (!focusWanted()) this.focus.leave();
     } }, "Tự ẩn nút khi chơi");
+    this.recordButton = h("button", { type: "button", "aria-pressed": "false", onclick: () => this.#toggleRecording() }, "Ghi lại lượt chơi");
 
     const hands = Object.keys(score.hands).length > 1
       ? choice("Tay", ["R", "L", "RL"].map((k) => [k, HAND_LABEL[k]]), this.hands, (k) => { this.hands = k; this.#prepare(); })
@@ -89,7 +91,7 @@ export class PracticeView {
 
     // Màn hình rộng: các lựa chọn nằm thẳng trên thanh dưới. Điện thoại: gom vào một bảng để nhường chỗ cho khuông nhạc và phím.
     this.optionPanel = h("div.control-options", { id: "practice-options" }, hands, modes,
-      h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel), this.clickButton, nameButton, focusButton);
+      h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel), this.clickButton, nameButton, focusButton, this.recordButton);
     this.summary = h("span.summary");
     this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
 
@@ -197,6 +199,7 @@ export class PracticeView {
     this.dot.dataset.source = hub.source ?? "none";
     const lost = Boolean(before) && !this.source;
     if (this.source || lost) this.focus.hold(lost);
+    if (this.source === "mic" && !this.judged) this.#record();
     if (lost) {
       if (this.running === "tempo") this.#stop();
       this.#say(before === "midi" ? "Mất kết nối đàn điện. Cắm lại để chơi tiếp." : "Không còn nghe tiếng đàn. Bật lại micro để chơi tiếp.", "wrong");
@@ -252,6 +255,7 @@ export class PracticeView {
     this.#coachNext();
     this.#buttons();
     this.#showProgress();
+    this.#record();
   }
 
   #markWaiting() {
@@ -280,15 +284,12 @@ export class PracticeView {
     if (first) this.#buttons();
     const step = this.steps[session.index];
     const { hits, wrongs, advanced } = session.hear(heard);
+    this.judged?.push({ t: heard.time, step: step.index, hits, wrongs, advanced });
     for (const midi of hits) this.stage?.flash(midi, "hit");
     for (const note of step.notes) if (hits.includes(note.midi)) this.notation.mark(note.id, "hit");
     if (hits.length && !session.done) this.focus.played();
-    if (wrongs.length) {
-      this.wrongHere++;
-      this.errors[this.#measureOf(step.start)]++;
-      for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
-      if (!advanced) this.#say(`Bạn vừa đánh ${wrongs.map((m) => this.#nameNear(m)).join(", ")}. Cần ${this.#describe(step)}.`, "wrong");
-    } else if (!advanced && hits.length) {
+    if (wrongs.length) this.#showWrong(step, wrongs, { tell: !advanced, sure: heard.exact });
+    else if (!advanced && hits.length) {
       const missing = step.notes.filter((n) => session.missing.includes(n.midi));
       this.#say(`Còn thiếu ${missing.map((n) => this.#noteLabel(n)).join(", ")}. Đánh lại cả hợp âm.`, "partial");
     }
@@ -303,6 +304,13 @@ export class PracticeView {
     }
   }
 
+  #showWrong(step, wrongs, { tell = true, sure = false } = {}) {
+    this.wrongHere++;
+    this.errors[this.#measureOf(step.start)]++;
+    for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
+    if (tell) this.#say(`${sure ? "Bạn vừa đánh" : "Trang nghe thấy"} ${wrongs.map((m) => this.#nameNear(m)).join(", ")}. Cần ${this.#describe(step)}.`, "wrong");
+  }
+
   #finishWaiting(time) {
     const { session } = this;
     const total = session.to - session.from;
@@ -315,7 +323,7 @@ export class PracticeView {
     if (this.drill) recordDrill(this.drill.id, { seconds, correct: session.cleanSteps, total });
     else recordPiece(this.score.id, { hands: this.hands, mode: "wait", accuracy: session.cleanSteps / total, speed: 1 });
     this.#showResult({
-      headline: session.cleanSteps === total ? "Đúng hết" : `${session.cleanSteps}/${total} lượt bấm đúng ngay`,
+      headline: session.cleanSteps === total ? `Đúng cả ${total} lượt bấm` : `${session.cleanSteps}/${total} lượt bấm đúng ngay`,
       lines: this.drill ? [`${seconds} giây, trung bình ${(seconds / total).toFixed(1).replace(".", ",")} giây một ${this.drill.chords ? "hợp âm" : "nốt"}.`] : [],
       good: session.cleanSteps / total >= 0.9,
     });
@@ -368,6 +376,7 @@ export class PracticeView {
 
   #hearInTempo(heard) {
     const { hits, wrongs } = this.tempo.hear(heard);
+    this.judged?.push({ t: heard.time, hits, wrongs });
     if (hits.length) this.focus.played();
     for (const { midi, step, offset } of hits) {
       this.stage?.flash(midi, "hit");
@@ -377,10 +386,7 @@ export class PracticeView {
       const late = Math.abs(offset) > this.tempo.onTime;
       this.#say(late ? (offset < 0 ? "Hơi sớm" : "Hơi trễ") : "Đúng nhịp", late ? "partial" : "good");
     }
-    for (const midi of wrongs) {
-      this.stage?.flash(midi, "wrong", this.#nameNear(midi));
-      this.errors[this.#measureOf(this.tick)]++;
-    }
+    for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
     if (wrongs.length && !hits.length) this.#say(`Nốt lạ: ${wrongs.map((m) => this.#nameNear(m)).join(", ")}`, "wrong");
   }
 
@@ -456,11 +462,12 @@ export class PracticeView {
       if (left > 0) this.count.textContent = left;
       for (const { step, midis } of this.tempo.expire(t - (hub.midiNames.length ? 0 : LISTEN_LAG))) {
         const item = this.tempoSteps[step];
-        this.errors[this.#measureOf(item.start)] += midis.length;
         for (const note of item.notes) if (midis.includes(note.midi)) this.notation.mark(note.id, "missed");
         for (const midi of midis) this.stage?.markNote(item.index, midi, "missed");
       }
-      if (t > zero + (until - from) * spt + LISTEN_LAG + 0.35) this.#finishTempo();
+      // Chờ thêm người chơi chậm ở cuối bài, còn đủ nốt rồi thì dừng luôn
+      const over = t - zero - (until - from) * spt - LISTEN_LAG;
+      if (over > (this.tempo.complete ? 0.35 : this.tempo.reach)) this.#finishTempo();
     } else if (this.tick >= until + this.score.beat * 0.5) {
       const again = this.loop;
       this.#stop();
@@ -473,7 +480,7 @@ export class PracticeView {
     const errors = [...this.errors];
     this.running = null;
     if (this.loop) {
-      this.#say(`${s.hit}/${s.total} nốt, ${s.onTime} đúng nhịp. Lặp lại.`, s.hit === s.total ? "good" : "partial");
+      this.#say(`${s.hit}/${s.total} nốt đúng, ${s.onTime} đúng nhịp. Lặp lại.`, s.hit === s.total ? "good" : "partial");
       this.loopTimer = setTimeout(() => {
         this.#startTempo();
         this.#buttons();
@@ -488,28 +495,59 @@ export class PracticeView {
       this.#buttons();
       return;
     }
-    const accuracy = Math.max(0, s.hit - s.wrong * 0.5) / s.total;
-    recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy, speed: this.speed });
+    // Đúng nốt và đúng nhịp là hai chuyện: đánh đúng mà chậm vẫn là đúng nốt, nhưng muốn đạt thì phải theo được nhịp.
+    // Gõ nhầm một phím thì đã mất nốt đó rồi, chỉ trừ thêm cho những nốt thừa.
+    const notes = Math.max(0, s.hit - Math.max(0, s.wrong - (s.total - s.hit)) * 0.5) / s.total;
+    const followed = s.steady >= s.hit * 0.75;
+    recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy: followed ? notes : Math.min(notes, 0.85), speed: this.speed });
+    for (const { step } of s.missed) errors[this.#measureOf(this.tempoSteps[step].start)]++;
     this.errors = errors;
-    const lines = [`${s.onTime} nốt đúng nhịp, ${s.early} sớm, ${s.late} trễ.`];
-    if (s.wrong) lines.push(`${s.wrong} nốt lạ.`);
-    // Lệch đều một phía và ít tản mát thường là độ trễ của micro, không phải của người chơi
-    const delay = Math.round((s.median + (settings.inputDelay ?? 0)) * 1000);
-    const steady = s.hit >= 12 && Math.abs(s.median) > 0.045 && s.spread < 0.09 && !hub.midiNames.length;
-    this.#showResult({
-      headline: `${s.hit}/${s.total} nốt đúng`, lines, good: accuracy >= 0.9,
-      extra: steady ? h("button", { type: "button", onclick: (e) => {
-        settings.inputDelay = delay / 1000;
-        e.target.textContent = `Đã bù ${delay} ms`;
-        e.target.disabled = true;
-      } }, `Bạn lệch đều ${Math.round(s.median * 1000)} ms. Bù độ trễ micro`) : null,
-    });
+    const lines = [s.onTime === s.hit ? "Tất cả đúng nhịp." : `${s.onTime} nốt đúng nhịp, ${s.early} sớm, ${s.late} trễ.`];
+    if (s.wrong) lines.push(`${s.wrong} lần nghe thấy nốt lạ.`);
+    if (!followed) lines.push(`Nốt thì đúng, nhịp chưa đều. ${this.speed > 0.45 ? "Giảm tốc độ rồi thử lại." : "Tập ở chế độ Chờ nốt đúng cho quen tay trước."}`);
+    // Lệch đều một phía và ít tản mát thường là độ trễ của micro: nhớ lại để lần sau báo sớm trễ cho đúng
+    if (s.hit >= 12 && Math.abs(s.median) > 0.03 && s.spread < 0.09 && hub.source === "mic") settings.inputDelay = Math.round(((settings.inputDelay ?? 0) + s.median) * 1000) / 1000;
+    this.#showResult({ headline: `${s.hit}/${s.total} nốt đúng`, lines, good: notes >= 0.9 && followed });
     this.#buttons();
   }
 
   // ---------- kết quả, đoạn lặp, lời nhắc ----------
 
-  #showResult({ headline, lines, good, extra = null }) {
+  /** Ghi lại lượt chơi để tìm chỗ trang nghe sai. Chỉ chạy khi người dùng bấm, và tệp nằm trong máy họ. */
+  #toggleRecording() {
+    this.recording = !this.recording;
+    this.recordButton.setAttribute("aria-pressed", String(this.recording));
+    if (!this.recording) hub.stopRecording();
+    this.judged = null;
+    this.#restart();
+    this.#say(!this.recording ? "Không ghi nữa." : hub.source === "mic" ? "Sẽ ghi tiếng micro từ bây giờ tới hết bài. Tệp nằm trong máy bạn, trang không gửi đi đâu." : "Bật micro rồi chơi, trang sẽ ghi tới hết bài. Tệp nằm trong máy bạn, trang không gửi đi đâu.", "");
+  }
+  #record() {
+    if (!this.recording) return;
+    this.judged = hub.startRecording() ? [] : null;
+  }
+  /** @returns {HTMLElement|null} khối tải tệp ghi trong bảng kết quả */
+  #recordingBlock(headline) {
+    if (!this.recording || !this.judged) return null;
+    const { judged } = this;
+    this.judged = null;
+    const place = h("div.recording", h("p", "Đang đóng tệp ghi…"));
+    const about = { app: "tap-piano", piece: this.score.id, hands: this.hands, mode: this.mode, speed: this.speed, loop: this.loop, headline,
+      steps: this.steps.map((s) => [...new Set(s.notes.map((n) => n.midi))]), ...(this.mode === "tempo" ? { zero: this.clock.zero, times: this.tempo?.items.map((it) => it.time) } : {}) };
+    hub.stopRecording().then((audio) => {
+      if (!audio) return place.replaceChildren(h("p", "Lượt này không có tiếng micro để lưu."));
+      const at = (t) => Math.round((t - audio.start) * 1000) / 1000;
+      const file = wavFile(audio, { ...about, zero: about.zero && at(about.zero), times: about.times?.map(at), microphone: audio.settings, heard: compactLog(audio.log, audio.start), judged: judged.map((j) => ({ ...j, t: at(j.t) })) });
+      const url = URL.createObjectURL(new Blob([file], { type: "audio/wav" }));
+      this.abort.signal.addEventListener("abort", () => URL.revokeObjectURL(url));
+      place.replaceChildren(
+        h("a.button", { href: url, download: `tap-piano-${this.score.id}.wav` }, icon("download"), h("span", `Lưu tệp ghi (${(file.length / 1e6).toFixed(1).replace(".", ",")} MB)`)),
+        h("p", "Tệp có tiếng thu từ micro, những nốt trang nghe được và cách chấm. Chỉ bạn quyết định gửi cho ai."));
+    });
+    return place;
+  }
+
+  #showResult({ headline, lines, good }) {
     const worst = Math.max(...this.errors);
     const hard = this.errors.map((n, i) => ({ n, i })).filter(({ n }) => n > 0);
     const bars = !this.drill && hard.length > 0 && h("div.trouble",
@@ -522,9 +560,10 @@ export class PracticeView {
       this.options.again();
     } }, this.drill ? "Lượt mới" : "Chơi lại");
     const { next } = this.options;
+    const wire = !good && !this.drill && hub.source === "mic" && hub.midiSupported && settings.instrument === "dien" ? "Đàn điện nối dây USB thì trang nhận đúng từng phím." : null;
     this.result.replaceChildren(h("div.result-card", { class: `result-card${good ? " good" : ""}` },
-      h("h2", headline), lines.map((l) => h("p", l)), bars || null,
-      h("div.result-actions", again, next && h("a.button", { href: next.href }, next.label), extra)));
+      h("h2", headline), [...lines, wire].filter(Boolean).map((l) => h("p", l)), bars || null, this.#recordingBlock(headline),
+      h("div.result-actions", again, next && h("a.button", { href: next.href }, next.label))));
     this.result.hidden = false;
     this.focus.leave();
     this.#say("", "");
@@ -632,6 +671,12 @@ export class PracticeView {
     this.lastFrame = time;
     if (this.running) this.#advanceClock();
     else if (this.mode === "wait" && this.session && !this.session.done) {
+      // Nốt lạ chỉ được kết luận là nhầm khi nốt đúng không tới ngay sau đó
+      const wrongs = this.session.settle(now() - LISTEN_LAG);
+      if (wrongs.length) {
+        this.judged?.push({ t: now(), step: this.session.index, wrongs });
+        this.#showWrong(this.steps[this.session.index], wrongs);
+      }
       const goal = this.steps[this.session.index].start;
       this.tick += (goal - this.tick) * (1 - Math.exp(-delta * 11));
       if (Math.abs(goal - this.tick) < 0.5) this.tick = goal;
@@ -667,6 +712,7 @@ export class PracticeView {
 
   dispose() {
     this.#stop();
+    if (this.recording) hub.stopRecording();
     this.abort.abort();
     cancelAnimationFrame(this.frame);
     this.observer.disconnect();

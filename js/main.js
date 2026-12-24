@@ -2,6 +2,7 @@
 import { DRILLS, EARS, drillPiece, lessonById } from "./course/course.js";
 import { nextStep } from "./course/path.js";
 import { pieceById } from "./course/pieces.js";
+import { hub } from "./input/hub.js";
 import { offline } from "./offline.js";
 import { updateBar } from "./view/app-section.js";
 import { branchView } from "./view/branch-view.js";
@@ -103,3 +104,4 @@ function drill(definition) {
 window.addEventListener("hashchange", route);
 route();
 offline.start();
+hub.reconnectMidi();

@@ -2,10 +2,10 @@
 import { DRILLS, EARS, lessonsOf } from "../course/course.js";
 import { PARTS, currentLesson, lessonProgress, partOf, startLesson } from "../course/path.js";
 import { pieceById } from "../course/pieces.js";
-import { drillRecord, earRecord, pieceDone } from "../store.js";
+import { drillRecord, earRecord, pieceDone, settings } from "../store.js";
 import { h, icon } from "./dom.js";
-import { inputBar } from "./input-bar.js";
 import { installCard } from "./install.js";
+import { instrumentCard } from "./instrument.js";
 
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
@@ -13,7 +13,8 @@ export function homeView(root) {
   const lesson = currentLesson();
   const { started } = lessonProgress(lesson);
   const fresh = !started && !startLesson() && PARTS.every((p) => lessonsOf(p.branch).every((l) => !lessonProgress(l).started));
-  const input = inputBar();
+  const input = instrumentCard();
+  const ask = !settings.instrument; // lần đầu thì hỏi loại đàn trước, vì cách nối quyết định trang nghe đúng tới đâu
   const install = installCard();
   const items = lesson.play.map(([id, hands]) => {
     const next = hands.find((k) => !pieceDone(id, k));
@@ -25,6 +26,7 @@ export function homeView(root) {
 
   root.replaceChildren(h("main.home",
     install,
+    ask && input,
     h("section.hero",
       h("div.hero-text",
         h("p", `Bài ${lesson.number}, ${lesson.branch ? `nhánh ${partOf(lesson).title}` : "nền tảng"}`),
@@ -33,7 +35,7 @@ export function homeView(root) {
         h("a.find-start", { href: "#/chon-bai" }, startLesson() ? "Chọn lại bài bắt đầu" : "Đã biết chơi một chút? Kiểm tra để chọn bài bắt đầu")),
       h("ol.hero-items", items)),
     h("div.cards",
-      h("section.card", h("h2", "Tiếng đàn vào"), input, h("a", { href: "#/nghe" }, "Thử xem trang nghe đúng không")),
+      !ask && input,
       h("section.card", h("h2", "Lộ trình"), h("ul.progress", PARTS.map((part) => {
         const lessons = lessonsOf(part.branch);
         const done = lessons.filter((l) => lessonProgress(l).complete).length;

@@ -15,7 +15,10 @@ Các bộ tiếng dùng để huấn luyện hoặc thử, **không** đi kèm t
 - Salamander Grand Piano V3, Alexander Holm, CC BY 3.0
 - Piano trong tonejs-instruments (gói npm `tonejs-instrument-piano-mp3`), CC BY 3.0
 - FluidR3 GM, bản dựng sẵn của gleitz/midi-js-soundfonts, CC BY 3.0
-- MusyngKite, cùng nguồn trên, CC BY-SA 3.0. Chỉ dùng để đo, không dùng để huấn luyện
+- GeneralUser GS 1.471, S. Christian Collins, giấy phép GeneralUser GS 2.0
+- TimGM6mb, Tim Brechbill, GPL-2.0
+- MuseScore General (MIT), SONiVOX EAS (Apache-2.0) và piano đứng của VSCO 2 Community Edition (CC0). Chỉ dùng để đo, không dùng để huấn luyện
+- MusyngKite, nguồn gleitz/midi-js-soundfonts, CC BY-SA 3.0. Chỉ dùng để đo, không dùng để huấn luyện
 
 Nốt nhạc: bài tập tự soạn, vòng hợp âm, và các giai điệu thuộc phạm vi công cộng. Tên tác giả ghi ở từng bài trong `js/course/pieces.js`.
 

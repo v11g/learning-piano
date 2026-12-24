@@ -15,7 +15,10 @@ export function microphoneProblem() {
   return null;
 }
 
-/** Âm thanh đi: micro → worklet → worker. Không có gì được ghi lại hay gửi đi. */
+/**
+ * Âm thanh đi: micro → worklet → worker. Không có gì được gửi đi. Chỉ khi người dùng bật ghi lại
+ * thì worker mới giữ âm thanh trong bộ nhớ để lưu thành tệp.
+ */
 export async function openMicrophone({ onOnset, onLevel, onQuiet, onEnded }) {
   const problem = microphoneProblem();
   if (problem) throw new MicrophoneError(problem);
@@ -40,9 +43,14 @@ export async function openMicrophone({ onOnset, onLevel, onQuiet, onEnded }) {
       worker.onmessage = ({ data }) => data.type === "ready" && resolve(data.lowest);
       worker.postMessage({ port: port1, sampleRate: ctx.sampleRate, modelUrl: new URL("../../assets/note-model.json", import.meta.url).href }, [port1]);
     });
+    let saved = null; // đang chờ worker trả bản ghi
     worker.onmessage = ({ data }) => {
       if (data.type === "onset") onOnset(data, lowest);
       else if (data.type === "level") onLevel(data.level);
+      else if (data.type === "recording") {
+        saved?.(data);
+        saved = null;
+      }
     };
     const source = ctx.createMediaStreamSource(stream);
     const capture = new AudioWorkletNode(ctx, "capture", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: "explicit" });
@@ -67,7 +75,15 @@ export async function openMicrophone({ onOnset, onLevel, onQuiet, onEnded }) {
       close();
       onEnded();
     };
-    return { label: track.label, close };
+    return {
+      close,
+      record: () => worker.postMessage({ record: true }),
+      stopRecording: () => new Promise((resolve) => {
+        const { echoCancellation, noiseSuppression, autoGainControl, sampleRate, latency } = track.getSettings?.() ?? {};
+        saved = ({ samples, start }) => resolve(samples && { samples, start, sampleRate: ctx.sampleRate, settings: { echoCancellation, noiseSuppression, autoGainControl, sampleRate, latency } });
+        worker.postMessage({ record: false });
+      }),
+    };
   } catch (error) {
     release();
     throw new MicrophoneError("failed", error);

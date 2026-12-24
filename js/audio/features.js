@@ -9,6 +9,8 @@ const NFFT = 4096;
 const LOWEST = 26; // số MIDI của vạch đầu tiên
 const PER_SEMITONE = 3;
 export const BANDS = (111 - LOWEST) * PER_SEMITONE + 1;
+/** Vạch phổ ứng với một nốt MIDI. */
+export const bandOf = (midi) => (midi - LOWEST) * PER_SEMITONE;
 const GAIN = 100;
 const LOG_GAIN = Math.log(1 + GAIN);
 

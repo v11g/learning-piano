@@ -3,8 +3,9 @@
 import torch, json, base64, sys, numpy as np
 from train import *
 
-n = Net()
-n.load_state_dict(torch.load(sys.argv[1]))
+s = torch.load(sys.argv[1], weights_only=True)
+n = Net(s["l1.weight"].shape[0], s["l2.weight"].shape[0])
+n.load_state_dict(s)
 s = n.state_dict()
 w = np.concatenate(
     [

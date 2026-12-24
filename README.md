@@ -1,6 +1,6 @@
 # Tập piano
 
-Trang tĩnh để tập piano: bấm trên đàn thật, trang nghe qua micro (hoặc nhận MIDI) rồi báo đúng sai từng nốt. Không có máy chủ, không tài khoản. Âm thanh được xử lý trong trình duyệt, không ghi lại và không gửi đi đâu.
+Trang tĩnh để tập piano: bấm trên đàn thật, trang nghe qua micro (hoặc nhận MIDI) rồi báo đúng sai từng nốt. Không có máy chủ, không tài khoản. Âm thanh được xử lý trong trình duyệt và không gửi đi đâu.
 
 Dùng ngay: https://v11g.github.io/learning-piano/
 
@@ -96,9 +96,22 @@ tools/                  máy chủ thử, tạo PDF bản nhạc, đối chiếu
 
 ### Tiếng đàn đi qua đâu
 
-`microphone.js` mở micro với khử vọng, lọc ồn và tự chỉnh âm lượng đều tắt → `capture-worklet.js` → `listener-worker.js` → `note-listener.js`. Bộ nghe tìm lúc phổ âm thanh tăng vọt, lấy 128 ms sau và trước lúc đó, rồi cho mạng nhỏ (~24 nghìn trọng số) đoán nốt nào *vừa* được gõ. `match.js` biết bản nhạc đang chờ nốt gì nên dùng ngưỡng thấp cho nốt đang chờ và ngưỡng cao cho nốt lạ.
+Trang đầu hỏi **đàn điện hay đàn cơ** (đổi lại được trong Cài đặt) rồi chỉ cách nối hợp với loại đàn.
 
-Tiếng nhịp nằm trên 7 kHz còn bộ nghe chỉ xét dưới 5,5 kHz, nên micro thu phải tiếng nhịp cũng không nhầm. Khi trang tự phát tiếng đàn mẫu thì micro bị bỏ qua.
+**Đàn điện qua MIDI** là cách chắc nhất: trang nhận đúng từng phím. Web MIDI có trong Chrome, Edge, Opera, Firefox trên máy tính và Chrome, Samsung Internet trên Android; Safari, iPhone và iPad không có. Đã cho phép một lần thì các lần sau trang tự nối lại. Cổng ảo như *Midi Through* bị bỏ qua, vì nếu coi là đàn thì micro sẽ không được nghe.
+
+**Micro**: `microphone.js` mở micro với khử vọng, lọc ồn và tự chỉnh âm lượng đều tắt → `capture-worklet.js` → `listener-worker.js` → `note-listener.js`. Bộ nghe tìm lúc phổ âm thanh tăng vọt, lấy 128 ms sau và trước lúc đó, rồi cho mạng nhỏ (~24 nghìn trọng số) đoán nốt nào *vừa* được gõ. Nó cũng đo từng nốt to lên bao nhiêu dB, và biết lúc luồng tiếng bị máy làm hụt. Tiếng nhịp nằm trên 7 kHz còn bộ nghe chỉ xét dưới 5,5 kHz, nên thu phải tiếng nhịp cũng không nhầm. Khi trang tự phát tiếng đàn mẫu thì micro bị bỏ qua.
+
+### Cách chấm
+
+`js/practice/match.js`. Phím từ MIDI được chấm chặt. Tiếng qua micro thì không chắc là không trừ điểm:
+
+- **Chờ nốt đúng**: nốt đang chờ được nhận với ngưỡng thấp. Một nốt lạ mới chỉ là nghi ngờ; nó bị tính là gõ nhầm khi đủ rõ, thật sự to lên, và nốt đúng không tới trong 0,35 giây sau đó. Nốt cũ đang ngân không bị tính là sai, cũng không được tính là đã đánh lại.
+- **Theo nhịp**: đúng nốt và đúng nhịp là hai con số riêng. Hết bài, trang ghép cả lượt chơi với bản nhạc theo thứ tự, nên khựng một chỗ không làm hỏng các nốt sau. Lệch đều một phía được coi là độ trễ của máy. Muốn đạt thì cần 90% nốt đúng và ba phần tư số nốt còn theo được nhịp.
+
+### Khi trang nghe sai
+
+Trong bảng lựa chọn của màn hình tập có nút **Ghi lại lượt chơi**, tắt sẵn. Bật lên rồi chơi hết bài, bảng kết quả có nút lưu một tệp `.wav`: tiếng thu từ micro, kèm những nốt trang nghe được và cách chấm. Tệp chỉ nằm trong máy người chơi. Đọc lại bằng `node tests/listening/read-recording.mjs tệp.wav`.
 
 ## Thêm bài
 
@@ -125,32 +138,43 @@ npm test
 
 Lệnh này mở mọi màn hình và chơi hết mọi bài trong một trình duyệt giả lập. `tests/offline.test.mjs` thử `sw.js` với mạng bị ngắt và với hai bản nối nhau; `tests/old-progress.test.mjs` mở tiến độ lưu từ bản đầu. Đối chiếu nốt với LilyPond: `pip install lilypond mido`, rồi `python3 tools/check-with-lilypond.py`.
 
-Đo bộ nghe: xem các tệp trong `tests/listening/` (`make-performances.mjs` → `render.py` → `measure.mjs`). Huấn luyện lại: `tools/training/`, chạy theo thứ tự `decode.py`, `synth.py`, `train.py`, `export.py`.
+Đo bộ nghe trên trọn bài: `tests/listening/`, chạy `scores.mjs` → `runs.py` → (`glitch.py`) → `listen.mjs` → `score.mjs` và `tempo-audio.mjs`. Huấn luyện lại: `tools/training/`, chạy `decode.py`, `soundfont.mjs`, `bank.py` → `synth.py` + `train.py` (bản đầu) → `scenes.py` + `finetune.py` (học thêm) → `export.py`.
 
 ## Độ chính xác đã đo
 
-Đo trên âm thanh giả lập: 1.364 lần gõ lấy từ 64 mục tập đầu tiên, dựng bằng một bộ tiếng piano không dùng lúc huấn luyện, có vang phòng, tạp âm, lệch dây và chỗ đánh nhầm cố ý. **Chưa đo với đàn thật trong phòng thật.** Trang đã được mở thử trong Chromium trên GitHub Pages, bản 2D; bản 3D mới được dựng thử ngoài trình duyệt.
+Đo trên **âm thanh dựng từ tiếng đàn thật thu sẵn**, chưa phải người thật chơi trước micro thật. Mỗi lượt là trọn một mục tập, chơi như người mới: tay không đều, giữ phím chồng lên nhau, có lúc khựng. Tiếng đi qua loa của đàn, phòng, micro laptop hoặc điện thoại, tạp âm 14 đến 45 dB, bộ khử ồn, tự chỉnh âm lượng, tai nghe Bluetooth. Chín cây đàn dùng để đo **không có trong dữ liệu huấn luyện**.
 
-| Điều kiện | Nốt đơn | Đủ mọi nốt của hợp âm hoặc hai tay | Đánh đúng mà bị báo sai | Bắt được nốt đánh nhầm |
-| --- | --- | --- | --- | --- |
-| Khô, gần micro | 100% | 99,2% | 0,2% | 100% |
-| Phòng có vang | 99,9% | 98,3% | 0,9% | 100% |
-| Phòng ồn (SNR 18 dB) | 96,6% | 95,6% | 0,4% | 96,5% |
-| Micro laptop, đàn lệch 22 cent | 99,9% | 98,0% | 0,7% | 100% |
+| 270 lượt, bài 1–16 | Trước: đánh đúng cả bài và được trọn điểm | Nay | Bắt được nốt nhầm thật |
+| --- | --- | --- | --- |
+| Đàn cơ | 85% | 100% | 98% |
+| Đàn điện, tiếng piano | 91% | 100% | 100% |
+| Đàn điện, tiếng piano điện | 88% | 100% | 96% |
+| Đàn phím nhỏ | 84% | 100% | 98% |
+| Cả bốn nhóm, máy bị hụt tiếng liên tục | 50% | 99,5% | 94% |
+| Bài 17–45, nhiều hợp âm và hai tay | 76% | 99% | 94% |
 
-Trong bốn điều kiện, không có nốt đánh nhầm nào được tính là nốt đúng. Kết quả hiện ra khoảng 0,15 đến 0,17 giây sau khi gõ.
+Khoảng 2% số lần gõ (6% ở các bài 17–45) trang chưa nghe ra và chờ bấm lại; chỗ đó không bị trừ điểm.
 
-19 mục tập thêm sau được đo riêng (504 lần gõ, cùng bốn điều kiện): nốt đơn 91,3 đến 100%, đủ nốt của hợp âm hoặc hai tay 95,0 đến 97,5%, đánh đúng mà bị báo sai 0,6 đến 1,7%.
+Theo nhịp, người chơi đúng mọi nốt nhưng lệch nhịp và đôi khi khựng: trước đây 84% số nốt được nhận, nay 98%.
 
-Khi hai tay chạy song song cách nhau đúng quãng tám, thỉnh thoảng trang không tách được hai nốt và chờ bạn bấm lại.
+So với thư viện có tiếng, cùng cách chấm mới, trên các bài một tay (34 lượt). Số trong bảng là phần trăm lượt đánh đúng được trọn điểm:
 
-Chỗ yếu đã biết: khi bản nhạc yêu cầu hai nốt cách nhau một quãng tám mà bạn chỉ bấm một, trang vẫn cho qua khoảng 9 đến 16% số lần, vì hai nốt đó trùng bồi âm. MIDI không có điểm yếu này.
+| | Bình thường | Máy bị hụt tiếng | Ghi chú |
+| --- | --- | --- | --- |
+| Bộ nghe này | 100% | 100% | 0,13 MB, báo sau khoảng 0,15 giây |
+| [Basic Pitch](https://github.com/spotify/basic-pitch) của Spotify | 50% | 9% | gần như không sót nốt nào, nhưng hay thêm nốt không có; Apache-2.0 |
+| [CREPE](https://github.com/marl/crepe) bản nhỏ | 56% | 6% | chỉ nghe được một nốt một lúc |
+| [pitchy](https://github.com/ianprime0509/pitchy) | 65% | 6% | chỉ nghe được một nốt một lúc |
+
+Basic Pitch được chạy trên cả bản thu, tức là được nghe trước cả phần sau, và dùng ngưỡng mặc định. Bộ nghe này có lợi thế là được huấn luyện cho đúng việc này. Onsets and Frames của Magenta chưa thử được vì không tải được mô hình.
+
+Chỗ yếu đã biết: khi bản nhạc yêu cầu hai nốt cách nhau một quãng tám mà bạn chỉ bấm một, trang có thể vẫn cho qua, vì hai nốt đó trùng bồi âm. Bè giữa của nhạc dày, đạp pedal thì nghe kém hơn hẳn. MIDI không có hai điểm yếu này.
 
 ## Giới hạn
 
 - Trang chấm cao độ và thời điểm gõ, cả trong bài kiểm tra đầu vào. Nó không chấm độ dài giữ phím, độ mạnh nhẹ, legato hay pedal.
 - Số ngón in trên khuông là do người soạn ghi. Số ngón còn lại trên phím 3D do máy suy ra, nên có chỗ chưa phải cách tốt nhất.
 - Tám giai điệu quen (Mary Had a Little Lamb, Hot Cross Buns, Ode to Joy, When the Saints, Twinkle, Joy to the World, Hänschen klein, Row Your Boat) được chép theo hiểu biết chung, chưa đối chiếu bản in. Schumann, Menuet Sol thứ, Musette và Arabesque đã đối chiếu với bản khắc của Mutopia; dấu láy và phần chơi lặp lại được lược bớt.
-- Safari không có Web MIDI. Micro tai nghe Bluetooth cắt mất nhiều dải âm, nên dùng micro của máy hoặc micro cắm dây.
+- Micro tai nghe Bluetooth cắt mất nhiều dải âm, nên dùng micro của máy hoặc micro cắm dây.
 
 Giấy phép của thư viện, phông và tiếng đàn: xem `LICENSES.md`.

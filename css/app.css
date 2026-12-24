@@ -54,6 +54,13 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .meter { display: none; width: 72px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--good); transform: scaleX(0); transform-origin: left; }
 .is-mic .meter { display: block; }
+.wired .input-row > button:nth-child(2) { order: -1; }
+.instrument .steps, .instrument details ul { padding-left: 22px; }
+.instrument li + li { margin-top: 6px; }
+.instrument-help > * + * { margin-top: 10px; }
+.instrument summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linked { font-weight: 600; }
+.home > .instrument { max-width: 640px; }
 
 /* ---------- Khung và điều hướng ---------- */
 #app { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; height: auto; }

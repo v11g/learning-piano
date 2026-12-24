@@ -3,12 +3,12 @@ import { exportProgress, importProgress, settings } from "../store.js";
 import { appSection } from "./app-section.js";
 import { choice, h } from "./dom.js";
 import { canFullscreen } from "./focus.js";
-import { inputBar } from "./input-bar.js";
+import { instrumentCard } from "./instrument.js";
 
 let opened = false; // vừa mở một tệp tiến độ, để báo trên màn hình vẽ lại
 
 export function settingsView(root, redraw) {
-  const input = inputBar();
+  const input = instrumentCard();
   const app = appSection();
   const status = h("p.input-note", { hidden: true, role: "status" });
   const say = (text) => {
@@ -34,7 +34,7 @@ export function settingsView(root, redraw) {
     h("header.page-top", h("h1", "Cài đặt")),
     h("div.cards",
       app,
-      h("section.card", h("h2", "Tiếng đàn vào"), input, h("a", { href: "#/nghe" }, "Thử xem trang nghe đúng không")),
+      input,
       h("section.card", h("h2", "Bàn phím trên màn hình"), h("p", "Chọn 2D nếu máy chạy 3D bị giật."),
         choice("Bàn phím trên màn hình", [["3d", "3D"], ["2d", "2D"]], settings.view ?? "3d", (view) => (settings.view = view))),
       h("section.card", h("h2", "Trong lúc chơi"),

@@ -31,7 +31,7 @@ export function placementView(root) {
   const coach = h("p.coach", { role: "status", "aria-live": "polite" });
   const actions = h("div.row");
   let index = 0;
-  let score, steps, session, keyboard, tempo, wrongs, firstAt, frame = 0, timer = 0, phase = "idle", played = false, playing = false, source = hub.source;
+  let score, steps, session, keyboard, tempo, firstAt, frame = 0, timer = 0, phase = "idle", played = false, playing = false, source = hub.source;
 
   /** Đang chơi dở một phần: các nút bên dưới cũng ẩn theo. */
   const setPlaying = (on) => {
@@ -64,7 +64,6 @@ export function placementView(root) {
       h("h2", part.title), h("p", part.ask), host, count, coach, actions, keyboard.root);
     notation.render(score, { hands, names: false, fingers: "none" });
     session = new WaitSession(steps);
-    wrongs = 0;
     firstAt = null;
     phase = part.kind === "read" ? "read" : "ready";
     if (phase === "read") {
@@ -117,6 +116,7 @@ export function placementView(root) {
 
   // ---------- đọc nốt ----------
 
+  const tellWrong = (midis) => say(`Trang nghe thấy ${midis.map((m) => midiName(m, score.fifths < 0)).join(", ")}. Thử lại nốt đang sáng.`, "wrong");
   function read(heard) {
     firstAt ??= heard.time;
     const at = steps[session.index];
@@ -128,7 +128,17 @@ export function placementView(root) {
       focus.played();
     }
     if (!advanced) {
-      if (strange.length) say(`Trang nghe thấy ${strange.map((m) => midiName(m, score.fifths < 0)).join(", ")}. Thử lại nốt đang sáng.`, "wrong");
+      if (strange.length) tellWrong(strange);
+      else {
+        // Nốt lạ chỉ được kết luận là nhầm khi nốt đúng không tới ngay sau đó
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const late = phase === "read" ? session.settle(now() - LISTEN_LAG) : [];
+          if (!late.length) return;
+          flash([], late);
+          tellWrong(late);
+        }, 650);
+      }
       return;
     }
     if (!session.done) {
@@ -153,7 +163,6 @@ export function placementView(root) {
     const zero = now() + 0.25 + score.beats * beatSeconds;
     const end = zero + score.length * spt;
     let beat = -score.beats;
-    wrongs = 0;
     tempo = new TempoSession(steps.map((s) => ({ time: zero + s.start * spt, notes: s.notes })), beatSeconds, hub.midiNames.length ? 0 : settings.inputDelay ?? 0);
     phase = "rhythm";
     focus.ready();
@@ -183,10 +192,9 @@ export function placementView(root) {
     }
     flash(hits.map((x) => x.midi), strange);
     for (const { step: at } of hits) for (const n of steps[at].notes) notation.mark(n.id, "hit");
-    wrongs += strange.length;
   }
   function judgeRhythm(beatSeconds) {
-    const offsets = tempo.items.flatMap((item) => [...item.notes.values()]);
+    const { offsets, wrong: wrongs } = tempo.summary();
     const played = offsets.filter((o) => o !== null).length;
     if (!played) {
       open(index);

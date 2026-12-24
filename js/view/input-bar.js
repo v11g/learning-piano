@@ -1,5 +1,6 @@
 /** Nút bật micro hoặc MIDI, kèm trạng thái nghe. Dùng chung ở mọi màn hình cần tiếng đàn. */
 import { hub } from "../input/hub.js";
+import { settings } from "../store.js";
 import { h, icon } from "./dom.js";
 
 const REASONS = {
@@ -16,7 +17,7 @@ export function inputBar({ compact = false } = {}) {
   const status = h("span.input-status", { role: "status" });
   const note = h("p.input-note", { hidden: true });
   const micButton = h("button.primary", { type: "button", onclick: openMic }, icon("mic"), h("span", "Bật micro"));
-  const midiButton = h("button", { type: "button", onclick: openMidi, hidden: !hub.midiSupported }, "Nối đàn điện (MIDI)");
+  const midiButton = h("button", { type: "button", onclick: openMidi, hidden: !hub.midiSupported }, icon("cable"), h("span", "Nối đàn điện"));
   const bar = h(`div.input-bar${compact ? ".compact" : ""}`, h("div.input-row", micButton, midiButton, h("span.meter", { "aria-hidden": "true" }, meter), status), note);
 
   function say(text) {
@@ -39,22 +40,30 @@ export function inputBar({ compact = false } = {}) {
     say("");
     try {
       const names = await hub.openMidi();
-      if (!names.length) say("Chưa thấy đàn nào. Cắm cáp USB, bật đàn, rồi trang sẽ tự nhận.");
+      if (!names.length) say("Chưa thấy đàn nào. Cắm dây vào cổng USB to Host của đàn rồi bật đàn, trang sẽ tự nhận.");
     } catch {
-      say("Trình duyệt chưa cho phép MIDI. Bấm biểu tượng cạnh địa chỉ trang để cho phép.");
+      say("Trình duyệt đang chặn quyền dùng thiết bị MIDI. Bấm biểu tượng cạnh địa chỉ trang, cho phép MIDI, rồi bấm lại.");
     }
   }
   function refresh() {
+    // Đàn điện thì nút nối dây là nút chính, đàn cơ thì không cần nút đó
+    const wired = settings.instrument === "dien" && hub.midiSupported;
+    midiButton.hidden = !hub.midiSupported || settings.instrument === "co" || hub.midiNames.length > 0;
+    bar.classList.toggle("wired", wired);
+    midiButton.classList.toggle("primary", wired && !hub.ready);
     bar.classList.toggle("is-ready", hub.ready);
     bar.classList.toggle("is-mic", Boolean(hub.mic) && !hub.midiNames.length);
-    micButton.classList.toggle("primary", !hub.ready);
+    micButton.classList.toggle("primary", !hub.ready && !wired);
+    micButton.hidden = hub.midiNames.length > 0;
     micButton.lastChild.textContent = hub.mic ? "Tắt micro" : "Bật micro";
-    status.textContent = hub.midiNames.length ? `Đang nhận MIDI: ${hub.midiNames.join(", ")}` : hub.quiet ? "Micro đang bị máy tạm ngắt" : hub.mic ? "Đang nghe" : "";
+    if (hub.midiNames.length) say("");
+    status.textContent = hub.midiNames.length ? `Đã nối ${hub.midiNames.join(", ")}` : hub.quiet ? "Micro đang bị máy tạm ngắt" : hub.mic ? "Đang nghe" : "";
   }
   const onLevel = ({ detail }) => (meter.style.transform = `scaleX(${Math.min(1, Math.sqrt(detail) * 2.2)})`);
   hub.addEventListener("change", refresh);
   hub.addEventListener("level", onLevel);
   refresh();
+  bar.refresh = refresh;
   bar.dispose = () => {
     hub.removeEventListener("change", refresh);
     hub.removeEventListener("level", onLevel);

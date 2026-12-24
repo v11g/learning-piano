@@ -7,9 +7,13 @@
  * Vì phải nghe đủ 128 ms, kết quả tới sau khi gõ khoảng 140 ms, nhưng `time`
  * vẫn là lúc phím được gõ nên chấm nhịp không bị ảnh hưởng.
  *
+ * Mỗi kết quả còn kèm `rises`: từng nốt to lên bao nhiêu dB so với ngay trước lúc gõ. Một nốt cũ
+ * đang ngân thì không to lên, nhờ vậy phân biệt được với một lần gõ thật. `glitch` báo rằng luồng
+ * tiếng vừa bị hụt ở gần đó, lúc ấy nốt lạ nghe được không đáng tin.
+ *
  * Lớp này không dùng API trình duyệt, chạy được trong Worker lẫn Node.
  */
-import { Decimator, PitchSpectrum, WINDOW, buildInput } from "./features.js";
+import { Decimator, PitchSpectrum, WINDOW, bandOf, buildInput } from "./features.js";
 import { MagnitudeFFT } from "./fft.js";
 
 const HOP = 128; // 8 ms
@@ -22,8 +26,11 @@ const GAP_BEFORE = 96;
 const ONSET_SHIFT = 80; // từ cuối khung có đỉnh lùi về mốc đặt cửa sổ nghe, chọn trên dữ liệu thử
 const TIME_BIAS = 0.021; // mốc đó trễ hơn lúc gõ thật bấy nhiêu giây (trung vị)
 const REFRACTORY = 6; // 48 ms
+// Giây toàn số 0 nằm giữa tiếng thật: máy bị hụt tiếng. Dài hơn nữa là bộ lọc ồn của máy tắt tiếng lúc im.
+const DROPOUT = [0.0005, 0.06];
+const PARTIALS = [0, 36, 57, 72]; // vị trí họa âm 1 đến 4, tính bằng vạch phổ
 
-export const DEFAULTS = { fluxDelta: 0.045, fluxRatio: 1.6, minLevel: 0.0006 };
+export const DEFAULTS = { fluxDelta: 0.03, fluxRatio: 1.3, minLevel: 0.0006 };
 
 export class NoteListener {
   constructor({ sampleRate, model, ...options }) {
@@ -46,6 +53,10 @@ export class NoteListener {
     this.lastOnset = -Infinity;
     this.pending = [];
     this.level = 0;
+    this.zeros = 0;
+    this.sounding = false;
+    this.dropout = DROPOUT.map((seconds) => Math.max(16, Math.round(sampleRate * seconds)));
+    this.lastGlitch = -Infinity; // tính bằng mẫu 16 kHz
   }
 
   /**
@@ -54,6 +65,7 @@ export class NoteListener {
    */
   push(block) {
     const found = [];
+    this.#watchDropouts(block);
     for (const v of this.decimator.push(block)) {
       this.buffer[this.written++ & (HISTORY - 1)] = v;
       if (this.written % HOP === 0 && this.written >= FRAME) this.#frame();
@@ -63,6 +75,18 @@ export class NoteListener {
       }
     }
     return found;
+  }
+
+  /** Máy bận quá thì luồng micro có những đoạn toàn số 0 xen giữa tiếng thật. */
+  #watchDropouts(block) {
+    for (let i = 0; i < block.length; i++) {
+      if (block[i] === 0) this.zeros++;
+      else {
+        if (this.sounding && this.zeros >= this.dropout[0] && this.zeros <= this.dropout[1]) this.lastGlitch = this.written + i / this.decimator.factor;
+        this.zeros = 0;
+        this.sounding = true;
+      }
+    }
   }
 
   #frame() {
@@ -126,6 +150,21 @@ export class NoteListener {
     const post = this.spectrum.compute(read(onset + GAP_AFTER));
     const pre = this.spectrum.compute(read(onset - GAP_BEFORE - WINDOW));
     const probs = this.model.predict(buildInput(post, pre));
-    return { time: onset / this.rate - this.latency - TIME_BIAS, probs, level: this.level };
+    const rises = Float32Array.from(probs, (_, i) => rise(post, pre, i + this.model.lowest));
+    const glitch = this.lastGlitch > onset - GAP_BEFORE - WINDOW;
+    return { time: onset / this.rate - this.latency - TIME_BIAS, probs, rises, glitch, level: this.level };
   }
+}
+
+/** Nốt `midi` to lên bao nhiêu dB, cộng bốn họa âm đầu. */
+function rise(post, pre, midi) {
+  let after = 1e-7;
+  let before = 1e-7;
+  for (const offset of PARTIALS) {
+    const b = bandOf(midi) + offset;
+    if (b >= post.length) break;
+    after += post[b];
+    before += pre[b];
+  }
+  return 20 * Math.log10(after / before);
 }
