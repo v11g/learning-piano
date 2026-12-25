@@ -97,7 +97,7 @@ export function sheetView(root, { item, text, back, rewrite }) {
     show();
   };
   const options = item.type === "piece" || item.type === "own" ? null : h("div.sheet-options",
-    choice("Mức", LEVEL_IDS.map((id, i) => [i + 1, levelById(id).title]), variant.level, (level) => pick({ level: Number(level) })),
+    choice("Mức", item.levels.map((id) => [LEVEL_IDS.indexOf(id) + 1, levelById(id).title]), variant.level, (level) => pick({ level: Number(level) })),
     easy.shift !== 0 && choice("Giọng", [["", `Giọng dễ: ${easy.key}`], ["g", `Giọng gốc: ${item.data.key}`]], variant.original ? "g" : "", (key) => pick({ original: key === "g" })),
     song && choice("Độ dài", [["", "Mỗi đoạn một lần"], ["d", "Đủ cả bài"]], variant.whole ? "d" : "", (key) => pick({ whole: key === "d" })));
   const order = song && h("details.sheet-order", h("summary", "Thứ tự các đoạn"), h("ol", song.order.map((id) => {
@@ -108,11 +108,13 @@ export function sheetView(root, { item, text, back, rewrite }) {
     draw(PAPER);
     window.print();
   };
-  const credit = [item.credit, item.writers && !item.credit?.includes(item.writers) && `Sáng tác: ${item.writers}`, item.film && `Phim: ${item.film}`, item.year].filter(Boolean).join(" · ");
+  const credit = [item.credit, item.writers && !item.credit?.includes(item.writers) && `Sáng tác: ${item.writers}`, item.film && `Phim: ${item.film}`, item.borrowed && `Giai điệu gốc của: ${item.borrowed}`, item.year].filter(Boolean).join(" · ");
   root.replaceChildren(h("main.sheet-view",
     h("header.lesson-top", h("a.icon-button", { href: back, "aria-label": "Về danh sách bản nhạc" }, icon("back")),
       h("div", h("h1", item.title), item.also && h("p", item.also), credit && h("p", credit))),
     h("div.sheet-lead", about, song && h("p.sheet-note", `Đây là phần đệm theo vòng hợp âm, không có giai điệu của bài hát. Bạn hát, hoặc mở bản thu rồi chơi cùng.${song.loose ? " Bản thu có thể lặp một vài đoạn khác số lần ghi ở đây, nên cứ nghe theo bản thu." : ""}`)),
+    item.type === "tune" && item.borrowed && h("p.sheet-note", "Nốt ở đây là của tác phẩm gốc, không phải của bài hát đã mượn giai điệu này."),
+    item.licence && h("p.sheet-note.sheet-licence", `“${item.title}” của ${item.licence.by}, `, h("a", { href: item.licence.page, target: "_blank", rel: "noopener" }, "chính tác giả cho dùng"), " theo giấy phép ", h("a", { href: item.licence.url, target: "_blank", rel: "license noopener" }, item.licence.name), ". Ứng dụng đã soạn lại: rút gọn giai điệu và hợp âm, thêm phần tay trái và các mức."),
     item.type === "own" && ownPanel(item, { back, redraw: () => {
       leave();
       again = sheetView(root, { item: itemById(item.id), text, back, rewrite });

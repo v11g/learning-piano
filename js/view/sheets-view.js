@@ -14,7 +14,7 @@ const best = (id) => Math.max(0, ...Object.values(pieceRecord(id)?.best ?? {}).m
 
 function row(item, filter) {
   const level = filter.cap ?? item.levels[0];
-  const small = [item.lesson && `Bài ${item.lesson.number}`, item.also, item.credit, item.film && !item.credit?.includes(item.film) && `Phim: ${item.film}`].filter(Boolean).join(" · ");
+  const small = [item.lesson && `Bài ${item.lesson.number}`, item.also, item.credit, item.film && !item.credit?.includes(item.film) && `Phim: ${item.film}`, item.borrowed && `Giai điệu gốc của: ${item.borrowed}`, item.licence?.name].filter(Boolean).join(" · ");
   const pills = !filter.cap && item.levels.length > 1;
   const played = item.type === "own" ? best(`cua-ban/${item.id}`) : item.type === "piece" ? best(item.id) : Math.max(...[1, 2, 3].flatMap((n) => ["", "g", "d", "gd"].map((x) => best(`kho/${item.id}/${n}${x}`))));
   return h("li",

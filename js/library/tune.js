@@ -30,6 +30,7 @@ export function moveMelody(text, from, to) {
   let lift = 0;
   while (high + lift * 12 > 79 && low + (lift - 1) * 12 >= 57) lift--;
   while (low + lift * 12 < 55) lift++;
+  if (high + lift * 12 > 88 && low + (lift - 1) * 12 >= 52) lift--; // thà thấp một chút còn hơn quá nhiều dòng kẻ phụ
   return text.replace(NAME, (_, before, ...parts) => {
     const n = shifted(read(...parts));
     return before + noteAt(n, n.octave + lift).text;
@@ -81,7 +82,13 @@ function thicken(melody, spans) {
   });
 }
 
-/** @param {{level:1|2|3, original?:boolean}} options */
+const lower = (text) => text.replace(NAME, (_, before, letter, accidental = "", marks) => before + letter + accidental + (marks.includes("'") ? marks.slice(1) : `${marks},`));
+
+/**
+ * Trường riêng của vài bài: `cut` là số ô đầu dùng cho mức 1, `tempo1` là tốc độ của mức 1,
+ * `unison` là những ô mà bản gốc cho hai tay chơi cùng nốt cách một quãng tám (từ mức 2).
+ * @param {{level:1|2|3, original?:boolean}} options
+ */
 export function arrange(tune, { level, original = false }) {
   const [count, unit] = tune.meter.split("/").map(Number);
   const compound = unit === 8 && count % 3 === 0 && count > 3;
@@ -91,11 +98,13 @@ export function arrange(tune, { level, original = false }) {
   // Mức 1 của bài dài chỉ lấy đoạn đầu
   const keep = (text, extra = 0) => (level === 1 && tune.cut ? text.split("|").slice(0, tune.cut + extra).join("|") : text);
   const melody = moveMelody(keep(tune.melody, tune.pickup ? 1 : 0), tune.key, key);
-  const bars = keep(tune.chords).split("|").map((bar) => bar.trim());
+  const together = new Set(level > 1 ? tune.unison : []);
+  const bars = keep(tune.chords).split("|").map((bar, i) => (together.has(i) ? "NC" : bar.trim()));
+  const melodyBars = melody.split("|").slice(tune.pickup ? 1 : 0);
   const spans = [];
   const sung = parseVoice(melody, { octave: 4, prefix: "R", absolute: true }).events;
   let at = (tune.pickup ?? 0) * QUARTER;
-  const L = bars.map((bar, i) => shares(bar, beats).map(([name, n]) => {
+  const L = bars.map((bar, i) => (together.has(i) ? ((at += beats * beat), lower(melodyBars[i]).trim()) : shares(bar, beats).map(([name, n]) => {
     if (name === "NC") {
       at += n * beat;
       return `r${(compound ? DOTTED : LENGTHS)[n]}`;
@@ -106,12 +115,12 @@ export function arrange(tune, { level, original = false }) {
     at += n * beat;
     const ceiling = Math.min(127, ...sung.filter((e) => e.start + e.ticks > start && e.start < at).flatMap((e) => e.pitches.map((p) => p.midi)));
     return left(level, chord, n, { compound, ceiling, final: i === bars.length - 1 });
-  }).join(" "));
+  }).join(" ")));
   const rest = { 0.25: "r16", 0.5: "r8", 0.75: "r8.", 1: "r4", 1.5: "r4.", 2: "r2", 3: "r2." }[tune.pickup];
   const chords = bars.map((bar) => shares(bar, beats).map(([name, n], i, all) => (name === "NC" ? "." : moveChord(name, tune.key, key)) + " .".repeat(all.every(([, m]) => m === n) ? 0 : n - 1)).join(" ")).join(" | ");
   const pedal = bars.map((bar) => shares(bar, beats).map(([name, n]) => (name === "NC" ? "-" : "") + (compound ? DOTTED : LENGTHS)[n]).join(" ")).join(" | ");
   return {
-    id: `kho/${tune.id}/${level}${original ? "g" : ""}`, title: tune.title, source: tune.source, key, time: tune.meter, tempo: Math.round(tune.tempo * [0, 0.85, 1, 1][level]), absolute: true,
+    id: `kho/${tune.id}/${level}${original ? "g" : ""}`, title: tune.title, source: tune.source, key, time: tune.meter, tempo: level === 1 && tune.tempo1 ? tune.tempo1 : Math.round(tune.tempo * [0, 0.85, 1, 1][level]), absolute: true,
     ...(tune.pickup && { pickup: tune.pickup }), chords, marks: tune.marks,
     R: level === 3 ? thicken(melody, spans) : melody,
     L: `${rest ? `${rest} | ` : ""}${L.join(" | ")} |`,

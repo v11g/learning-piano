@@ -124,7 +124,7 @@ test("kho bản nhạc: hai phần đủ mọi mục, tìm không cần gõ dấ
 
   // Kiểu chơi: ba nhóm cộng lại đủ, không bài nào bị bỏ sót
   let sum = 0;
-  for (const name of ["Đệm hát", "Cổ điển", "Dân ca, bài hát xưa"]) {
+  for (const name of ["Đệm hát", "Cổ điển", "Piano đương đại", "Dân ca, bài hát xưa"]) {
     chip(name).click();
     assert.equal(chip(name).getAttribute("aria-pressed"), "true");
     sum += rows().length;
@@ -201,6 +201,34 @@ test("mọi bài trong kho, mọi mức và giọng đều dựng được, tay 
     assert.ok(Math.min(...midis) >= 28 && Math.max(...midis) <= 96, piece.id);
     if (item.type === "song") assert.doesNotMatch(JSON.stringify(item.data), /"(melody|lyrics|ly)":/);
   }
+});
+
+test("kho: tìm tác phẩm gốc theo phim hoặc bài hát đã mượn, bài có giấy phép mở ghi đủ tên và giấy phép", async () => {
+  const { ITEMS, itemById, pieceOf, read, search, variantFor } = await import("../js/library/catalog.js");
+  const ids = (tim) => search({ tim }).map((item) => item.id);
+  assert.ok(ids("sweetbox").includes("bach-air-suite-3"));
+  assert.ok(ids("the pianist").includes("chopin-nocturne-c-sharp-minor-posth"));
+  assert.ok(ids("could it be magic").includes("chopin-20"));
+  await go("#/ban-nhac/bach-air-suite-3/1");
+  assert.match(app.querySelector(".sheet-view").textContent, /Nốt ở đây là của tác phẩm gốc/);
+  const open = ITEMS.filter((item) => item.licence);
+  assert.deepEqual(open.map((item) => item.id).sort(), search({ phan: "mo-rong", kieu: "piano-moi" }).map((item) => item.id).sort());
+  for (const item of open) {
+    assert.match(item.licence.name, /^CC BY \d/);
+    await go(`#/ban-nhac/${item.id}/1`);
+    const note = app.querySelector(".sheet-licence");
+    assert.ok(note.textContent.includes(item.licence.by));
+    assert.deepEqual([...note.querySelectorAll("a")].map((a) => a.getAttribute("href")), [item.licence.page, item.licence.url]);
+  }
+  // Bài khó không có mức 1; địa chỉ ghi mức 1 thì mở mức 2
+  const hard = itemById("vivaldi-winter-allegro");
+  assert.equal(variantFor(hard, "so-cap"), "2");
+  assert.equal(variantFor(hard, "cao-cap"), "3");
+  assert.equal(read(hard, "1").level, 2);
+  // Toccata: mức 2 hai tay cùng nốt, cách một quãng tám
+  const score = buildScore(pieceOf(itemById("bach-toccata-bwv565"), { level: 2, original: true }));
+  const first = score.steps[0].notes.map((n) => n.midi).sort((a, b) => a - b);
+  assert.equal(first[1] - first[0], 12);
 });
 
 test("mời cài: hiện trên điện thoại tới khi cài hoặc bấm Để sau", async () => {

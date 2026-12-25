@@ -170,7 +170,7 @@ export const TUNES = [
       fis'4 e'4 d'4 | e'2.~ | e'2. |`,
   },
   {
-    id: "pachelbel-canon", title: "Canon in D", country: "au-my", kind: "co-dien", key: "D", meter: "4/4", also: "Canon giọng Rê trưởng", source: "Johann Pachelbel, bè violin 1, ô 3 tới 14", tempo: 60, film: "Ordinary People", cut: 8,
+    id: "pachelbel-canon", title: "Canon in D", country: "au-my", kind: "co-dien", key: "D", meter: "4/4", also: "Canon giọng Rê trưởng", source: "Johann Pachelbel, bè violin 1, ô 3 tới 14", tempo: 60, film: "Ordinary People (1980)", cut: 8, borrowed: "C U When U Get There (Coolio, 1997), Memories (Maroon 5, 2019)",
     chords: "D A Bm F#m | G D G A | D A Bm F#m | G D G A | D A Bm F#m | G D G A | D A Bm F#m | G D G A | D A Bm F#m | G D G A | D A Bm F#m | G D G A",
     melody: ly`
       fis''4 e''4 d''4 cis''4 | b'4 a'4 b'4 cis''4 | d''4 cis''4 b'4 a'4 | g'4 fis'4 g'4 e'4 | 
@@ -178,7 +178,7 @@ export const TUNES = [
       d''16 cis''16 d''16 d'16 cis'16 a'16 e'16 fis'16 d'16 d''16 cis''16 b'16 cis''16 fis''16 a''16 b''16 | g''16 fis''16 e''16 g''16 fis''16 e''16 d''16 cis''16 b'16 a'16 g'16 fis'16 e'16 g'16 fis'16 e'16 | d'16 e'16 fis'16 g'16 a'16 e'16 a'16 g'16 fis'16 b'16 a'16 g'16 a'16 g'16 fis'16 e'16 | d'16 b16 b'16 cis''16 d''16 cis''16 b'16 a'16 g'16 fis'16 e'16 b'16 a'16 b'16 a'16 g'16 |`,
   },
   {
-    id: "blue-danube", title: "An der schönen blauen Donau", country: "au-my", kind: "co-dien", key: "C", meter: "3/4", pickup: 1, also: "Dòng Danube xanh, The Blue Danube", source: "Johann Strauss II, op. 314, van số 1", tempo: 150,
+    id: "blue-danube", title: "An der schönen blauen Donau", country: "au-my", kind: "co-dien", key: "C", meter: "3/4", pickup: 1, also: "Dòng Danube xanh, The Blue Danube", source: "Johann Strauss II, op. 314, van số 1", tempo: 150, film: "2001: A Space Odyssey (1968)",
     chords: "C | C | C | C | C | G7 | G7 | G7 | G7 | G7 | G7 | G7 | G7 | C | C | C | C | C | C | C | C | Dm | Dm | Dm | Dm | G7 | G7 | C | C | F | G7 | C | C",
     melody: ly`
       c'4 | c'4 e'4 g'4 | g'2 g''4 | g''2 e''4 | 
@@ -192,7 +192,7 @@ export const TUNES = [
       c'4. c''8 c''4 | c''4 r4 r4 |`,
   },
   {
-    id: "swan-lake-scene", title: "Hồ thiên nga, Scène", country: "au-my", kind: "co-dien", key: "Dm", meter: "4/4", also: "Swan Lake", source: "Pyotr Ilyich Tchaikovsky, op. 20 số 10, dời sang Rê thứ", tempo: 76, cut: 8,
+    id: "swan-lake-scene", title: "Hồ thiên nga, Scène", country: "au-my", kind: "co-dien", key: "Dm", meter: "4/4", also: "Swan Lake", source: "Pyotr Ilyich Tchaikovsky, op. 20 số 10, dời sang Rê thứ", tempo: 76, cut: 8, film: "Black Swan (2010)",
     chords: "Dm | Dm | Dm Bb | Dm | Dm | Dm | Dm Bb | Dm | C | F | Bb | A | C | F | Bb | Eb | A | Dm | Dm | Dm Bb | Dm",
     melody: ly`
       a''2 d''8 e''8 f''8 g''8 | a''4. f''8 a''4. f''8 | a''4. d''8 f''8 d''8 bes'8 f''8 | d''2 r8 g''8 f''8 e''8 | 
@@ -225,7 +225,7 @@ export const TUNES = [
       d''2 c''4 r4 |`,
   },
   {
-    id: "the-entertainer", title: "The Entertainer", country: "au-my", kind: "co-dien", key: "C", meter: "2/4", source: "Scott Joplin, 1902, đoạn mở đầu và đoạn A", tempo: 72, film: "The Sting",
+    id: "the-entertainer", title: "The Entertainer", country: "au-my", kind: "co-dien", key: "C", meter: "2/4", source: "Scott Joplin, 1902, đoạn mở đầu và đoạn A", tempo: 72, film: "The Sting (1973)",
     chords: "NC | NC | NC | G7 | C C7 | F C | C G7 | C | C C7 | F C | D7 | G7 | C C7 | F C | C G7 | C | C C7 | F Fm | C G7 | C",
     melody: ly`
       d'''16 e'''16 c'''16 a''16~ a''16 b''16 g''8 | d''16 e''16 c''16 a'16~ a'16 b'16 g'8 | d'16 e'16 c'16 a16~ a16 b16 a16 aes16 | g8 r8 g''8 d'16 dis'16 | 
@@ -235,7 +235,7 @@ export const TUNES = [
       e'''16 c'''16 d'''16 e'''16~ e'''16 c'''16 d'''16 c'''16 | e'''16 c'''16 d'''16 e'''16~ e'''16 c'''16 d'''16 c'''16 | e'''16 c'''16 d'''16 e'''16~ e'''16 b''16 d'''8 | c'''4~ c'''8 r8 |`,
   },
   {
-    id: "mountain-king", title: "Trong sảnh Vua Núi", country: "au-my", kind: "co-dien", key: "Bm", meter: "4/4", also: "In the Hall of the Mountain King", source: "Edvard Grieg, op. 46 số 4", tempo: 120, cut: 8, film: "The Social Network",
+    id: "mountain-king", title: "Trong sảnh Vua Núi", country: "au-my", kind: "co-dien", key: "Bm", meter: "4/4", also: "In the Hall of the Mountain King", source: "Edvard Grieg, op. 46 số 4", tempo: 120, cut: 8, film: "The Social Network (2010)",
     chords: "B5 | B5 | B5 | D | B5 | B5 | B5 | D | F# | F# | F# | F# | F# | F# | F# | F#",
     melody: ly`
       b8 cis'8 d'8 e'8 fis'8 d'8 fis'4 | eis'8 cis'8 eis'4 e'8 c'8 e'4 | b8 cis'8 d'8 e'8 fis'8 d'8 fis'8 b'8 | a'8 fis'8 d'8 fis'8 a'2 | 
@@ -551,7 +551,7 @@ export const TUNES = [
       a''4 r4 |`,
   },
   {
-    id: "eine-kleine-nachtmusik", title: "Dạ khúc nhỏ, chương 1", source: "Wolfgang Amadeus Mozart, K. 525, 10 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 112, also: "Eine kleine Nachtmusik, Serenade số 13",
+    id: "eine-kleine-nachtmusik", title: "Dạ khúc nhỏ, chương 1", source: "Wolfgang Amadeus Mozart, K. 525, 10 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 112, also: "Eine kleine Nachtmusik, Serenade số 13", film: "Amadeus (1984)",
     chords: "G | G | D7 | D7 | G | D7 | G | D7 | G | G",
     melody: ly`
       g'4 r8 d'8 g'4 r8 d'8 | g'8 d'8 g'8 b'8 d''4 r4 | c''4 r8 a'8 c''4 r8 a'8 | c''8 a'8 fis'8 a'8 d'4 r4 | 
@@ -559,7 +559,7 @@ export const TUNES = [
       g'8 g'8 g'16 fis'16 e'16 fis'16 g'8 g'8 b'16 a'16 g'16 a'16 | b'8 b'8 d''16 c''16 b'16 c''16 d''4 r4 |`,
   },
   {
-    id: "beethoven-symphony-5", title: "Giao hưởng số 5, chương 1", source: "Ludwig van Beethoven, op. 67, 21 ô đầu", country: "au-my", kind: "co-dien", key: "Cm", meter: "2/4", tempo: 168, also: "Symphony No. 5, Định mệnh",
+    id: "beethoven-symphony-5", title: "Giao hưởng số 5, chương 1", source: "Ludwig van Beethoven, op. 67, 21 ô đầu", country: "au-my", kind: "co-dien", key: "Cm", meter: "2/4", tempo: 168, also: "Symphony No. 5, Định mệnh", film: "Saturday Night Fever (1977)", borrowed: "A Fifth of Beethoven (Walter Murphy, 1976)",
     chords: "NC | NC | NC | NC | NC | Cm | Cm | Cm | Cm | G7 | G7 | G7 | G7 | G7 | Cm | G7 | Cm | G7 | Cm | Cm | G",
     melody: ly`
       r8 g'8 g'8 g'8 | ees'2 | r8 f'8 f'8 f'8 | d'2~ | 
@@ -570,7 +570,7 @@ export const TUNES = [
       g''2 |`,
   },
   {
-    id: "morning-mood", title: "Buổi sáng", source: "Edvard Grieg, Peer Gynt, op. 46 số 1, rút gọn", country: "au-my", kind: "co-dien", key: "E", meter: "6/8", tempo: 54, also: "Morning Mood",
+    id: "morning-mood", title: "Buổi sáng", source: "Edvard Grieg, Peer Gynt, op. 46 số 1, rút gọn", country: "au-my", kind: "co-dien", key: "E", meter: "6/8", tempo: 54, also: "Morning Mood", film: "Soylent Green (1973)",
     chords: "E | E | E C#m | E | E | E | E C#m | F#m | F#m | F#m | F#m D | B7 | E",
     melody: ly`
       b'8 gis'8 fis'8 e'8 fis'8 gis'8 | b'8 gis'8 fis'8 e'8 fis'16 gis'16 fis'16 gis'16 | b'8 gis'8 b'8 cis''8 gis'8 cis''8 | b'8 gis'8 fis'8 e'4. | 
@@ -579,7 +579,7 @@ export const TUNES = [
       e''2. |`,
   },
   {
-    id: "jesu-joy", title: "Jesu, Joy of Man's Desiring", source: "Johann Sebastian Bach, BWV 147, 8 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "9/8", tempo: 66, also: "Jesus bleibet meine Freude",
+    id: "jesu-joy", title: "Jesu, Joy of Man's Desiring", source: "Johann Sebastian Bach, BWV 147, 8 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "9/8", tempo: 66, also: "Jesus bleibet meine Freude", borrowed: "Lady Lynda (The Beach Boys, 1979)",
     chords: "G:2 C:1 | G:2 G:1 | Am:1 G:1 Am:1 | D7:2 D7:1 | G:2 C:1 | G:2 G:1 | C:1 G:1 D7:1 | G:2 G:1",
     melody: ly`
       r8 g'8 a'8 b'8 d''8 c''8 c''8 e''8 d''8 | d''8 g''8 fis''8 g''8 d''8 b'8 g'8 a'8 b'8 | c''8 d''8 e''8 d''8 c''8 b'8 a'8 b'8 g'8 | fis'8 g'8 a'8 d'8 fis'8 a'8 c''8 b'8 a'8 | 
@@ -798,11 +798,425 @@ export const TUNES = [
       e''2 fis''8 g''4 a''8 | d''2 g''2 | g'2 c''8 b'4 a'8 | g'1 |`,
   },
   {
-    id: "gymnopedie-1", title: "Gymnopédie số 1", source: "Erik Satie, 1888, 12 ô đầu của giai điệu", country: "au-my", kind: "co-dien", key: "D", meter: "3/4", tempo: 66,
+    id: "gymnopedie-1", title: "Gymnopédie số 1", source: "Erik Satie, 1888, 12 ô đầu của giai điệu", country: "au-my", kind: "co-dien", key: "D", meter: "3/4", tempo: 66, borrowed: "Someone to Call My Lover (Janet Jackson, 2001)",
     chords: "Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7",
     melody: ly`
       r4 fis''4 a''4 | g''4 fis''4 cis''4 | b'4 cis''4 d''4 | a'2. | 
       fis'2.~ | fis'2.~ | fis'2.~ | fis'2. | 
       r4 fis''4 a''4 | g''4 fis''4 cis''4 | b'4 cis''4 d''4 | a'2. |`,
+  },
+  {
+    id: "bach-air-suite-3", title: "Air on the G String", source: "Johann Sebastian Bach, BWV 1068, chương 2, trọn bài", country: "au-my", kind: "co-dien", key: "D", meter: "4/4", tempo: 40, also: "Khúc Air, Aria trên dây Sol", film: "Se7en (1995)", borrowed: "Everything's Gonna Be Alright (Sweetbox, 1997)", cut: 6,
+    chords: "D D/C# Bm Bm/A | G E7/G# A A7/G | D/F# D/E B7/D# B7 | Em Em/D A7/C# A7 | D D/C# Bm E7/G# | A E7 A A7 | A A7/G B7/F# Em | B7/D# B7 Em Em/D | F#7/C# F#7 F#7/A# F#7 | Bm F#7 Bm Bm/A | E7/G# E7 E E/D | A/C# E7 A A7/G | D/F# G E7/G# A | F#7/A# Bm Em Em/D | A7/C# A7 D D7/C | G/B D7/A G D/F# | A7/E Em/D A7/C# D | D/A A7 D D",
+    melody: ly`
+      fis''1~ | fis''8 b''16 g''16 e''16 d''16 cis''16 d''16 cis''4 a'4 | a''2~ a''16 fis''16 c''16 b'16 e''16 dis''16 a''16 g''16 | g''2~ g''16 e''16 b'16 a'16 d''16 cis''16 g''16 fis''16 | 
+      fis''4. gis''16 a''16 d''8 d''32 e''32 fis''16~ fis''16 e''16 e''16 d''16 | cis''16 b'16 b'32 cis''32 d''16~ d''8 cis''16 b'16 a'2 | cis''4~ cis''16 d''32 cis''32 b'32 cis''32 a'16 a''4. c''8 | b'8 b''8~ b''16 a''16 g''16 fis''16 g''4~ g''32 fis''32 e''32 d''32 cis''16 b'16 | 
+      ais'16 b'16 cis''8~ cis''16 d''16 e''8~ e''16 fis''16 g''8~ g''8 fis''8 | e''16 d''16 cis''16 b'16 cis''16 d''32 e''32 d''8 b'2 | d''4~ d''16 fis''16 e''16 d''16 b''4~ b''8 a''16 gis''16 | e''16 a''16 a'8 b'8. cis''32 d''32 cis''8. b'16 a'4 | 
+      d''4. fis''16 e''16 e''4. g''16 fis''16 | fis''4. a''16 g''16 g''2 | a'4~ a'16 cis''16 e''16 g''16 g''16 e''16 fis''8~ fis''8 fis''16 g''32 a''32 | d''4~ d''16 fis''16 a''16 c'''16 b''4. d''8 | 
+      cis''16 e''16 g''8~ g''8 b'8 a'8 e''16 fis''32 g''32~ g''16 fis''8 e''16 | d''32 cis''32 b'8 cis''16 d''8 cis''16 d''16 d''2 |`,
+  },
+  {
+    id: "chopin-nocturne-c-sharp-minor-posth", title: "Nocturne giọng Đô thăng thứ", source: "Frédéric Chopin, bản di cảo B. 49, chủ đề chính", country: "au-my", kind: "co-dien", key: "C#m", meter: "4/4", tempo: 58, also: "Nocturne in C-sharp minor, op. posth.", film: "The Pianist (2002)", cut: 8,
+    chords: "C#m D#m7b5/C# | C#m | C#7 | F#m | G#7/B# | C#m D#m7b5/A | G#sus4 G# | G# | C#m D#m7b5/C# | C#m | C#7 | F#m | D/F# | D#dim7/F# A7 | C#m/G# G#7 | C#m",
+    melody: ly`
+      gis''2 fis''2 | gis''2 cis''2 | cis'''2 cis'''8. b''16 \t { cis'''8 b''8 a''8 } | a''2 r2 | 
+      gis''2 dis''2 | e''2 fis''4 cis''4 | dis''2. dis''8 cis''8 | dis''2 r4 gis'4 | 
+      gis''2 fis''2 | gis''2 cis''4 cis'''4 | \t { cis'''8 d'''8 b''8 } \t { a''8 gis''8 fis''8 } eis''16 d''16 \t { cis'''16 b''16 a''16 } \t { gis''16 fis''16 eis''16 } \t { d''16 cis''16 b'16 } | a'1 | 
+      d'2 d''4. cis''8 | bis'4~ bis'8 b'32 c''32 cis''32 dis''32 e''4 dis''8 cis''8 | gis'8 r8 a'2 gis'4 | cis'2 r2 |`,
+  },
+  {
+    id: "bach-goldberg-aria", title: "Goldberg Variations: Aria", source: "Johann Sebastian Bach, BWV 988", country: "au-my", kind: "co-dien", key: "G", meter: "3/4", tempo: 48, also: "Biến tấu Goldberg", film: "The Silence of the Lambs (1991)", cut: 16,
+    chords: "G | D/F# | Em | D | G/B | C:1 Am/C:2 | C/E:1 D7:2 | G | G:2 A7/G:1 | A7/G:1 D/F#:2 | Em | A | D/F# | Em/G | D/A:1 A7:2 | D | D:2 D7/C:1 | G/B | C:2 Am:1 | B7 | Em:2 G/D:1 | C:2 Em/B:1 | F#m7b5/A:1 B7:2 | Em | C:1 Am/C:2 | G/B | Am | D7 | G:1 G7:1 Em:1 | C:2 Am:1 | D/F#:1 G:1 D7:1 | G",
+    melody: ly`
+      g''4 g''4 a''8. b''16 | a''8 fis''8 d''2 | g'4 g'4. fis'16 g'16 | a'32 g'32 fis'16 g'32 fis'32 e'16 d'2 | 
+      d''4 d''4 e''8. f''16 | e''8 c''8 a'4. fis''8 | g''32 fis''16. a''32 g''16. fis''32 e''16. d''32 c''16. a''8. c''16 | b'32 g'16. fis'8 g'2 | 
+      b'4 b'4 cis''8. d''16 | d''16 cis''16 b'16 a'16 d''2 | g''4 g''4. fis''16 g''16 | g''8 e''8 cis''4. e''8 | 
+      a''16 g''16 fis''16 e''16 d''8 a'4~ a'32 b'32 c''16 | b'16 a'16 g'16 fis'16 e'8 cis''4~ cis''32 d''32 e''16 | d''16 cis''16 b'16 a'16 g''8 b'4 cis''8 | d''8~ d''32 e''32 d''32 cis''32 d''2 | 
+      a'4 a'4~ a'16 a'32 b'32 c''32 d''32 e''16 | d''8 b'8 g'4. g''8 | e''8. fis''32 dis''32 e''4. a''32 b''32 a''32 g''32 | a''8. fis''16 dis''4. b'8 | 
+      g''8. fis''16 e''4~ e''16 b'16 c''32 b'32 a'32 b'32 | g''32 e''16. fis''32 dis''16. e''4~ e''16 g'16 fis'16 e'16 | fis'8. e''16 dis''8 a''8 g''8 fis''8 | e''8. fis''32 dis''32 e''2 | 
+      e''8 c''8 a'4. b'16 c''16 | d''32 c''32 b'16 c''32 b'32 a'16 g'4. a'16 b'16 | c''16 d''16 c''16 b'16 c''16 a'16 e'16 a'16 c''4~ | c''16 d''16 c''16 b'16 c''16 a'16 fis'16 a'16 c''16 e''16 d''16 c''16 | 
+      b'16 c''16 b'16 a'16 b'16 g'16 d'16 g'16 b'16 g'16 c''16 d''16 | e''16 f''16 e''16 d''16 e''16 c''16 g'16 c''16 e''16 c''16 fis''16 g''16 | a''16 c''16 b'16 a'16 b'16 c''16 d''16 g'16 b'16 a'16 g'16 fis'16 | g'4~ g'16 d'16 g'16 fis'16 g'4 |`,
+  },
+  {
+    id: "satie-gnossienne-1", title: "Gnossienne số 1", source: "Erik Satie, 1893, phần đầu", country: "au-my", kind: "co-dien", key: "Fm", meter: "4/4", tempo: 76, film: "The Painted Veil (2006)", cut: 13,
+    chords: "Fm | Fm | Fm | Fm | Fm | Fm | Cm | Fm | Fm | Bbm | Bbm | Fm | Fm | Fm | Fm | Fm | Fm | Fm | Fm | Bbm | Bbm | Fm | Fm",
+    melody: ly`
+      r4 c''8 ees''8 d''4 c''4 | b'2 b'2 | r4 c''8 ees''8 d''4 c''4 | f''2 f''2 | 
+      r4 c''8 ees''8 d''4 c''4 | b'2 g'2 | g'4 g'2~ g'8 r8 | g'4 f'2.~ | 
+      f'1 | bes'2 g'2 | bes'2 g'2 | g'4 f'2.~ | 
+      f'1 | r8 c''8 d''8 e''8 f''8 g''8 b''8 g''8 | f''4 f''2. | f''2 e''2 | 
+      c''2 b'2 | g'4 f'2.~ | f'1 | bes'2 g'2 | 
+      bes'2 g'2 | g'4 f'2.~ | f'1 |`,
+  },
+  {
+    id: "mozart-lacrimosa", title: "Lacrimosa", source: "Wolfgang Amadeus Mozart, Requiem K. 626, tám ô đầu", country: "au-my", kind: "co-dien", key: "Dm", meter: "12/8", tempo: 44, also: "Requiem giọng Rê thứ", film: "Amadeus (1984)", borrowed: "Lacrymosa (Evanescence, 2006)",
+    chords: "Dm Dm A7/E A7 | Dm Em7b5 Dm A7 | Dm Dm/F Em7b5 A7 | Dm Dm/F Em7b5 A7 | Dm A Dm C | F E Am G | Cm C7/Bb F/A D7 | G/B Bb7 Dm/A A",
+    melody: ly`
+      r8 cis''8 d''8 r8 a''8 bes''8 r8 d''8 cis''8 r8 c'''8 bes''8 | r8 a''8 d'''8 r8 bes''8 g''8 r8 e''8 f''8 r8 a''8 cis''8 | a'4.~ a'8 f''8 d''8 d''4. cis''8 r8 r8 | a'4.~ a'8 f''8 d''8 d''4. cis''8 r8 r8 | 
+      d'8 r8 r8 e'8 r8 r8 f'8 r8 r8 g'8 r8 r8 | a'8 r8 r8 b'8 r8 r8 c''8 r8 r8 d''8 r8 r8 | ees''4. e''4. f''4. fis''4. | g''4. gis''4. a''4. a'8 r8 r8 |`,
+  },
+  {
+    id: "bach-toccata-bwv565", title: "Toccata giọng Rê thứ", source: "Johann Sebastian Bach, BWV 565, phần mở đầu", country: "au-my", kind: "co-dien", key: "Dm", meter: "4/4", tempo: 72, also: "Toccata and Fugue in D minor", film: "Fantasia (1940)", cut: 9, tempo1: 56, unison: [0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+    chords: "NC | NC | NC | C#dim7 | C#dim7:2 D:2 | NC | Dm | Dm | Dm | NC | Dm | Dm | Dm | NC | Edim Dm | C Bb | Am Gm | F Edim | Dm A7 | C#dim7 | C#dim7 | A7 | Dm",
+    melody: ly`
+      a''4 r16 g''32 f''32 e''32 d''32 cis''16 d''8 r4. | a'4 r16 e'16 f'16 cis'16 d'8 r4. | a'4 r16 g'32 f'32 e'32 d'32 cis'16 d'8 r4. | cis'8 e'8 g'8 bes'8 cis''8 e''4.~ | 
+      e''2 d''2 | r2. r8 cis'8 | \t { d'8 e'8 cis'8 } \t { d'8 e'8 cis'8 } \t { d'8 e'8 cis'8 } d'8 e'8 | \t { f'8 g'8 e'8 } \t { f'8 g'8 e'8 } \t { f'8 g'8 e'8 } f'8 g'8 | 
+      \t { a'8 bes'8 g'8 } \t { a'8 bes'8 g'8 } \t { a'8 bes'8 g'8 } a'8 r8 | r2. r8 cis''8 | \t { d''8 e''8 cis''8 } \t { d''8 e''8 cis''8 } \t { d''8 e''8 cis''8 } d''8 e''8 | \t { f''8 g''8 e''8 } \t { f''8 g''8 e''8 } \t { f''8 g''8 e''8 } f''8 g''8 | 
+      \t { a''8 bes''8 g''8 } \t { a''8 bes''8 g''8 } \t { a''8 bes''8 g''8 } a''8 r8 | r2. r8 a''8 | \t { g''8 bes''8 e''8 } \t { g''8 bes''8 e''8 } \t { f''8 a''8 d''8 } \t { f''8 a''8 d''8 } | \t { e''8 g''8 c''8 } \t { e''8 g''8 c''8 } \t { d''8 f''8 bes'8 } \t { d''8 f''8 bes'8 } | 
+      \t { c''8 e''8 a'8 } \t { c''8 e''8 a'8 } \t { bes'8 d''8 g'8 } \t { bes'8 d''8 g'8 } | \t { a'8 c''8 f'8 } \t { a'8 c''8 f'8 } \t { g'8 bes'8 e'8 } \t { g'8 bes'8 e'8 } | \t { f'8 a'8 d'8 } \t { f'8 a'8 d'8 } \t { e'8 g'8 cis'8 } \t { e'8 g'8 cis'8 } | r2 cis'8 e'8 g'8 bes'8 | 
+      bes'2~ bes'16 a'16 g'16 f'16 e'16 d'16 cis'16 b16 | cis'8 a8 cis'8 e'16 g'16 f'4. e'8 | f'1 |`,
+  },
+  {
+    id: "vivaldi-winter-allegro", title: "Mùa đông, chương 1", source: "Antonio Vivaldi, op. 8 số 4, violin độc tấu và đoạn hòa tấu", country: "au-my", kind: "co-dien", key: "Fm", meter: "4/4", tempo: 80, also: "Winter, Bốn mùa, The Four Seasons", film: "Oldboy (2003)", from: 2,
+    chords: "Cm | Cm | Cm | Cm | Cm | Cm | Cm | NC | Fm Bbm/F | Fm/Eb Bbm/Db | Bdim/D C7 | Fm Bbm7 | Eb7 Ab | Db Gm7b5 | C7 Fm",
+    melody: ly`
+      c''32 c'''32 c'''32 g''32 g''32 ees''32 ees''32 c''32 c''32 c'''32 c'''32 g''32 g''32 ees''32 ees''32 c''32 c''32 c'''32 bes''32 aes''32 g''32 f''32 ees''32 d''32 c''32 c'''32 bes''32 aes''32 g''32 f''32 ees''32 d''32 | c''32 g'32 c''32 ees''32 c''32 g'32 c''32 ees''32 c''32 g'32 c''32 ees''32 c''32 g'32 c''32 ees''32 c'2 | g'8 g'8 g'8 g'8 ees''32 ees'''32 ees'''32 c'''32 c'''32 g''32 g''32 ees''32 ees''32 ees'''32 ees'''32 c'''32 c'''32 g''32 g''32 ees''32 | ees''32 ees'''32 d'''32 c'''32 b''32 a''32 g''32 f''32 ees''32 ees'''32 d'''32 c'''32 b''32 a''32 g''32 f''32 ees''32 c''32 ees''32 g''32 ees''32 c''32 ees''32 g''32 ees''32 c''32 ees''32 g''32 ees''32 c''32 ees''32 g''32 | 
+      ees'2 g'8 g'8 g'8 g'8 | g''32 g'''32 g'''32 ees'''32 ees'''32 c'''32 c'''32 g''32 g''32 g'''32 g'''32 ees'''32 ees'''32 c'''32 c'''32 g''32 g''32 g'''32 f'''32 ees'''32 d'''32 c'''32 b''32 a''32 g''32 g'''32 f'''32 ees'''32 d'''32 c'''32 b''32 a''32 | g''32 ees''32 g''32 c'''32 g''32 ees''32 g''32 c'''32 g''32 ees''32 g''32 c'''32 g''32 ees''32 g''32 c'''32 c''4 r4 | des''8 des''8 des''8 des''8 e''8 e''8 e''8 e''8 | 
+      f''16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 | f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 | f'16 f'16 f'16 f'16 f'16 f'16 f'16 f'16 e'16 g''32 g''32 g''32 g''32 g''32 g''32 g''16 g''16 g''16 g''16 | aes''16 c''16 aes''16 c''16 aes''16 c''16 aes''16 c''16 des''16 des''32 des''32 des''32 des''32 des''32 des''32 des''16 des''16 des''16 des''16 | 
+      g''16 des''16 g''16 des''16 g''16 des''16 g''16 des''16 c''16 c''32 c''32 c''32 c''32 c''32 c''32 c''16 c''16 c''16 c''16 | f''16 c''16 f''16 c''16 f''16 c''16 f''16 c''16 bes'16 bes'32 bes'32 bes'32 bes'32 bes'32 bes'32 bes'16 bes'16 bes'16 bes'16 | e''16 bes'16 e''16 bes'16 e''16 bes'16 e''16 bes'16 f''4 r4 |`,
+  },
+  {
+    id: "vivaldi-winter-largo", title: "Mùa đông, chương 2", source: "Antonio Vivaldi, op. 8 số 4, Largo", country: "au-my", kind: "co-dien", key: "Eb", meter: "4/4", tempo: 36, also: "Winter Largo, Bốn mùa, The Four Seasons", borrowed: "River of Dreams (Hayley Westenra, 2003)", cut: 8,
+    chords: "Eb:2 Bb:2 | Bb7:2 Eb:2 | Bb7/D:2 Cm:2 | Bb:1 Eb/Bb:1 Ab:1 F7/A:1 | Bb | Eb:2 F7/Eb:2 | Bb:2 F7sus4:2 | F:2 Bb:2 | Bb:2 F:2 | F7:2 Bb:2 | Bb7:2 Eb:2 | Ab:1 Fm/Ab:1 Bb:1 Gm/Bb:1 | Cm:1 Ab/C:1 Bb:2 | Bb:1 Eb/Bb:1 Bb:2 | Bb:1 Eb/Bb:1 Bb:2 | Eb:1 Bb7:1 Eb:2 | Eb",
+    melody: ly`
+      ees''8 bes''16 aes''16 g''8 f''16 ees''16 f''8 bes'8 r8 bes'8 | aes''16 g''16 f''16 ees''16 d''8 aes''8 aes''8 g''8 r8 g''8 | f''8 g''16 aes''16 bes''8 c'''16 d'''16 ees''8 f''16 g''16 aes''8 bes''16 c'''16 | d''8 ees''16 f''16 g''8 aes''16 bes''16 c''8 d''16 ees''16 f''8 g''16 ees''16 | 
+      d''4~ d''16 bes'16 a'16 bes'16 f''4~ f''16 bes'16 a'16 bes'16 | g''4~ g''16 bes'16 a'16 bes'16 a''4~ a''16 f''16 ees''16 f''16 | bes''8 bes'8 r8 bes''8 bes''16 a''16 g''16 f''16 ees''16 d''16 c''16 bes'16 | c''4. bes'8 bes'4 r4 | 
+      bes'8 f''16 ees''16 d''8 c''16 bes'16 c''8 f'8 r8 f'8 | ees''16 d''16 c''16 bes'16 a'8 ees''8 ees''8 d''8 r8 bes'8 | aes''16 g''16 f''16 ees''16 d''8 aes''8 aes''8 g''8 r8 g''8 | c''8 d''16 ees''16 f''8 g''16 aes''16 d''8 ees''16 f''16 g''8 aes''16 bes''16 | 
+      ees''8 f''16 g''16 aes''8 bes''16 c'''16 d''4 r8 d''16 ees''16 | f''16 d''16 c''16 bes'16 g''16 aes''16 bes''16 g''16 f''8 bes'8 r8 d''16 ees''16 | f''16 d''16 c''16 bes'16 g''16 aes''16 bes''16 g''16 f''8 bes'8 r8 f''16 bes''16 | g''8 f''16 ees''16 d''8. ees''16 ees''2~ | 
+      ees''1 |`,
+  },
+  {
+    id: "beethoven-pathetique-adagio", title: "Sonata Pathétique, chương 2", source: "Ludwig van Beethoven, op. 13, chủ đề chính", country: "au-my", kind: "co-dien", key: "Ab", meter: "2/4", tempo: 60, also: "Pathétique, Adagio cantabile, Bi tráng", film: "The Man Who Wasn't There (2001)", borrowed: "This Night (Billy Joel, 1984)", cut: 8,
+    chords: "Ab Eb7/Db | Ab/C Eb7/G | Ab Bb7/F | Eb | Eb7/Db | Ab/C F7 | Bbm Eb7 | Eb7 Ab | Ab Eb7/Db | Ab/C Eb7/G | Ab Bb7/F | Eb | Eb7/Db | Ab/C F7 | Bbm Eb7 | Eb7 Ab",
+    melody: ly`
+      c'4 bes4 | ees'4. des'8 | c'8 ees'8 aes'8 bes'8 | ees'4. e'8 | 
+      f'4 bes8. c'32 des'32 | ees'4 a4 | des'4 c'16 bes16 aes16 g16 | bes4 aes8 r8 | 
+      c''4 bes'4 | ees''4. des''8 | c''8 ees''8 aes''8 bes''8 | ees''4. e''8 | 
+      f''4 bes'8. c''32 des''32 | ees''4 a'4 | des''4 c''16 bes'16 aes'16 g'16 | bes'4 aes'8 r8 |`,
+  },
+  {
+    id: "clementi-sonatina-op36-5-rondo", title: "Sonatina op. 36 số 5, Rondo", source: "Muzio Clementi, chủ đề chương cuối", country: "au-my", kind: "co-dien", key: "G", meter: "2/4", tempo: 112, pickup: 1, borrowed: "A Groovy Kind of Love (Phil Collins, 1988)", cut: 8, tempo1: 63,
+    chords: "G | D7 | G | D | D7/F# | G | D7 | G | G | D7/A | G | D | D7/F# | G | D7 | G",
+    melody: ly`
+      g''16 a''16 b''16 c'''16 | d'''4 c'''16 b''16 a''16 g''16 | fis''4 g''16 fis''16 e''16 d''16 | g''8 g''8 a''16 g''16 fis''16 g''16 | 
+      a''4 a''16 b''16 c'''16 d'''16 | e'''4 d'''16 c'''16 b''16 a''16 | d'''8 d'''8 c'''16 b''16 a''16 g''16 | c'''8 c'''8 b''16 a''16 g''16 fis''16 | 
+      g''8 r8 g'16 a'16 b'16 c''16 | d''4 c''16 b'16 a'16 g'16 | fis'4 g'16 fis'16 e'16 d'16 | g'8 g'8 a'16 g'16 fis'16 g'16 | 
+      a'4 a'16 b'16 c''16 d''16 | e''4 d''16 c''16 b'16 a'16 | d''8 d''8 c''16 b'16 a'16 g'16 | c''8 c''8 b'16 a'16 g'16 fis'16 | 
+      g'8 g'8 r4 |`,
+  },
+  {
+    id: "brahms-symphony3-allegretto", title: "Giao hưởng số 3, chương 3", source: "Johannes Brahms, op. 90, Poco allegretto, chủ đề", country: "au-my", kind: "co-dien", key: "Cm", meter: "3/4", tempo: 84, pickup: 1, also: "Symphony No. 3", borrowed: "Love of My Life (Santana, 1999)",
+    chords: "Cm | Fm | Cm | Fm | Bdim | Cm | Fm/Ab:2 G:1 | G:1 Cm:1 C7/Bb:1 | Fm/Ab:1 Bb/F:1 Fm/Ab:1 | Bb:1 Ebmaj7:1 Ddim/F:1 | Ab:1 Cm/G:1 D/F#:1 | G7/F:1 Cm/Eb:1 Ddim:1",
+    melody: ly`
+      c'8. d'16 | ees'2. | g'8. f'16 d'4 c'8. d'16 | ees'2. | 
+      bes'8. aes'16 d'4 d'8. ees'16 | f'2 aes'8. g'16 | ees'2 g'8. f'16 | c'4. d'16 c'16 b8 c'8 | 
+      d'4 ees'4 e'4 | f'4 bes'4. aes'8 | d'4 g'4. f'8 | \t { c'16 d'16 c'16 } b16 c'16 ees'4 d'4 | 
+      g'2. |`,
+  },
+  {
+    id: "tchaikovsky-symphony5-horn", title: "Giao hưởng số 5, chương 2", source: "Pyotr Ilyich Tchaikovsky, op. 64, giai điệu kèn cor", country: "au-my", kind: "co-dien", key: "D", meter: "12/8", tempo: 54, pickup: 1.5, also: "Symphony No. 5, Andante cantabile", borrowed: "Annie's Song (John Denver, 1974)", cut: 8,
+    chords: "A7 | D | G | D | A7 | D | E7 | A | Em | A7 | D | D/A | Em | A7 | D | F#m",
+    melody: ly`
+      d'8 cis'8 b8 | d'4. cis'2. a8 b8 cis'8 | e'4. d'2. d'8 e'8 fis'8 | g'4. g'4 g'8 g'4.~ g'4 g'8 | 
+      g'4. fis'4. r4. d'8 cis'8 b8 | d'4. cis'2. a8 b8 cis'8 | e'4. d'2. d'8 e'8 fis'8 | gis'4. gis'4 gis'8 gis'4.~ gis'4 gis'8 | 
+      gis'8 b'8 a'8 a'2. fis'8 g'8 a'8 | a'4. b2. e'8 fis'8 g'8 | g'4. a2. d'8 e'8 fis'8 | fis'4. fis'4 fis'8 fis'4.~ fis'4 e'8 | 
+      b'8. a'8.~ a'8 a8 b8 cis'8 d'8 e'8 fis'8 g'8 a'8 | a'4. b2. e'8 fis'8 g'8 | g'4. a2. d'8 e'8 fis'8 | fis'4. fis'4 fis'8 fis'4.~ fis'4 e'8 | 
+      d'4. cis'4. r2. |`,
+  },
+  {
+    id: "faure-pavane", title: "Pavane", source: "Gabriel Fauré, op. 50, chủ đề", country: "au-my", kind: "co-dien", key: "F#m", meter: "4/4", tempo: 72, borrowed: "Natural (S Club 7, 2000)", cut: 8,
+    chords: "F#m D | E C#m | D Bm | C#7 | F#m | Bm7 E | A D | C#m C#7 | F#m D | E C#m | D Bm | C#7 | A A7 | F#m E | D C#7 | F#m",
+    melody: ly`
+      fis'4~ fis'8. gis'16 a'4~ a'8. b'16 | a'8 gis'8 a'8 fis'8 gis'4~ gis'8. a'16 | gis'8 fis'8 gis'8 e'8 fis'4. eis'8 | cis'1 | 
+      cis''4~ cis''8. d''16 e''4~ e''8. fis''16 | e''8 d''8 e''8 cis''8 d''4~ d''8. e''16 | d''8 cis''8 d''8 b'8 cis''4. bis'8 | cis''2. r4 | 
+      fis'4~ fis'8. gis'16 a'4~ a'8. b'16 | a'8 gis'8 a'8 fis'8 gis'4~ gis'8. a'16 | gis'8 fis'8 gis'8 e'8 fis'4. eis'8 | cis'1 | 
+      a'4~ a'8. b'16 cis''4~ cis''8. d''16 | cis''8 b'8 cis''8 a'8 b'4~ b'8. cis''16 | a'8 gis'8 a'8 fis'8 fis'4 eis'4 | fis'2. r4 |`,
+  },
+  {
+    id: "saint-saens-swan", title: "Thiên nga", source: "Camille Saint-Saëns, Lễ hội muông thú, rút gọn", country: "au-my", kind: "co-dien", key: "G", meter: "3/4", tempo: 80, also: "The Swan, Le Cygne",
+    chords: "G | G | Gdim7 | F#7/G | F#7 | F#7 | Bm | Bm | G | G | Am/G | Am/G | Am/G | D7/G | G7/F | E7 | Am | D7/F# | G/B | Am7 | G/D | G/D | Em7/D | D7 | G | G",
+    melody: ly`
+      g''4 fis''4 b'4 | e''4 d''4 g'4 | ais'2~ ais'8 b'8 | cis''2. | 
+      fis'4. gis'8 ais'8 b'8 | cis''8 d''8 e''8 fis''8 gis''8 ais''8 | d'''2.~ | d'''8 r2 r8 | 
+      g''4 fis''4 b'4 | e''4 d''4 g'4 | a'2~ a'8 b'8 | c''2 r4 | 
+      e'2 fis'8 g'8 | a'8 b'8 c''8 d''8 e''8 fis''8 | b''2.~ | b''2. | 
+      b''4 a''4 e''4 | g''4 fis''4 c''4 | e''4 d''4 g'4 | a'4 b'4 g'4 | 
+      b'2. | c''4 d''4 b'4 | e''2. | e''4 fis''4 d''4 | 
+      g''2.~ | g''2. |`,
+  },
+  {
+    id: "massenet-meditation-thais", title: "Méditation từ Thaïs", source: "Jules Massenet, phần đầu", country: "au-my", kind: "co-dien", key: "D", meter: "4/4", tempo: 60, also: "Meditation",
+    chords: "D | D | D | G | Em | Em A7 | A7 G/B | A7/C# Bbdim/Db | D | D | D | C/E | B7 | Em | D/A Bm | Em/A | Em/A | Em7 A7 | D",
+    melody: ly`
+      fis''2~ fis''8 d''8 \t { a'8 d''8 fis''8 } | b''2 cis'''4 d'''4 | d''4. e''8 fis''16 g''16 fis''16 e''16 a''8 a'8 | b'2. cis''8 d''8 | 
+      fis''8 e''8 g''4~ g''4 dis''8 e''8 | fis''8 g''8 a''8 b''8 b''4 b'4 | cis''2 d''4 e''16 d''16 cis''16 d''16 | e''2 f''2 | 
+      fis''2~ fis''8 d''8 \t { a'8 d''8 fis''8 } | b''2 cis'''4 d'''4 | fis''2~ fis''8 d''8 a'16 d''16 fis''16 a''16 | c'''2 d'''4 e'''4 | 
+      fis'''2~ fis'''8 dis'''8 \t { b''8 fis''8 dis''8 } | \t { a''8~ a''8 g''8 } \t { e''8 b'8 g'8 } \t { fis''8~ fis''8 e''8 } \t { b'8 g'8 e'8 } | \t { d''8~ d''8 a'8 } \t { fis'8 d'8 a8 } b4 cis'8 d'8 | e'2 fis'4 g'4 | 
+      e'4 fis'4 b4 e'4 | d'2 cis'2 | d'1 |`,
+  },
+  {
+    id: "mozart-symphony-40", title: "Giao hưởng số 40, chương 1", source: "Wolfgang Amadeus Mozart, K. 550, chủ đề đầu", country: "au-my", kind: "co-dien", key: "Gm", meter: "4/4", tempo: 200, pickup: 1, also: "Symphony No. 40", borrowed: "不想長大 (S.H.E, 2005)", cut: 8, tempo1: 112,
+    chords: "Gm | Gm | Gm | Gm | Gm | D7/F# | D7 | Gm | D7/C | Gm/Bb | D7/C | Gm/Bb | Em7b5 | Eb7 | D",
+    melody: ly`
+      ees''8 d''8 | d''4 ees''8 d''8 d''4 ees''8 d''8 | d''4 bes''4 r4 bes''8 a''8 | g''4 g''8 f''8 ees''4 ees''8 d''8 | 
+      c''4 c''4 r4 d''8 c''8 | c''4 d''8 c''8 c''4 d''8 c''8 | c''4 a''4 r4 a''8 g''8 | fis''4 fis''8 ees''8 d''4 d''8 c''8 | 
+      bes'4 bes'4 r4 bes''8 a''8 | a''4 c'''4 fis''4 a''4 | g''4 d''4 r4 bes''8 a''8 | a''4 c'''4 fis''4 a''4 | 
+      g''4 bes''4 a''8 g''8 f''8 ees''8 | d''1 | cis''1 | d''2 r4 r4 |`,
+  },
+  {
+    id: "beethoven-symphony-7-allegretto", title: "Giao hưởng số 7, chương 2", source: "Ludwig van Beethoven, op. 92, Allegretto, chủ đề", country: "au-my", kind: "co-dien", key: "Am", meter: "2/4", tempo: 66, also: "Symphony No. 7", film: "The King's Speech (2010)", borrowed: "Figlio perduto (Sarah Brightman, 2000)", cut: 16,
+    chords: "Am | E/G# | E | Am | Am | C/G | G | C | C | B | Bm | A Am | Am | E/G# Am | E | Am | Am | E/G# | E7 | Am | Am | C/G | G7 | C | C | B | Bm | A Am | Am | E/G# Am | E7 | Am",
+    melody: ly`
+      e'4 e'8 e'8 | e'4 e'4 | e'4 e'8 e'8 | e'4 e'4 | 
+      e'4 e'8 fis'8 | g'4 g'4 | g'4 g'8 g'8 | g'4 r4 | 
+      g'4 g'8 a'8 | b'4 b'4 | fis'4 fis'8 gis'8 | a'4 a'4 | 
+      e'4 e'8 e'8 | e'4 e'4 | e'4 fis'8 gis'8 | a'4 r4 | 
+      c''2 | b'2 | d''4. c''16 b'16 | b'8 c''8 c''4 | 
+      c''4. c''16 d''16 | dis''8 e''8 e''8 e''8 | f''4. e''16 d''16 | d''8 e''8 e''4 | 
+      e''2 | dis''2 | d''8 b'16 cis''16 d''8 e''16 d''16 | d''8 cis''8 c''4 | 
+      c''2 | b'4 c''4 | d''4. c''16 b'16 | a'4 r4 |`,
+  },
+  {
+    id: "bach-cello-suite-1-prelude", title: "Cello Suite số 1, Prélude", source: "Johann Sebastian Bach, BWV 1007, 10 ô đầu", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 66, film: "The Pianist (2002), Master and Commander (2003)", from: 2,
+    chords: "G | C/G | D7/G | G | G:1 Em:3 | A7/C# | D | Em | A7 | D",
+    melody: ly`
+      g'16 d''16 b''16 a''16 b''16 d''16 b''16 d''16 g'16 d''16 b''16 a''16 b''16 d''16 b''16 d''16 | g'16 e''16 c'''16 b''16 c'''16 e''16 c'''16 e''16 g'16 e''16 c'''16 b''16 c'''16 e''16 c'''16 e''16 | g'16 fis''16 c'''16 b''16 c'''16 fis''16 c'''16 fis''16 g'16 fis''16 c'''16 b''16 c'''16 fis''16 c'''16 fis''16 | g'16 g''16 b''16 a''16 b''16 g''16 b''16 g''16 g'16 g''16 b''16 a''16 b''16 g''16 b''16 fis''16 | 
+      g'16 e''16 b''16 a''16 b''16 g''16 fis''16 g''16 e''16 g''16 fis''16 g''16 b'16 d''16 cis''16 b'16 | cis''16 g''16 a''16 g''16 a''16 g''16 a''16 g''16 cis''16 g''16 a''16 g''16 a''16 g''16 a''16 g''16 | fis''16 a''16 d'''16 cis'''16 d'''16 a''16 g''16 a''16 fis''16 a''16 g''16 a''16 d''16 fis''16 e''16 d''16 | e'16 b'16 g''16 fis''16 g''16 b'16 g''16 b'16 e'16 b'16 g''16 fis''16 g''16 b'16 g''16 b'16 | 
+      e'16 cis''16 d''16 e''16 d''16 cis''16 b'16 a'16 g''16 fis''16 e''16 d'''16 cis'''16 b''16 a''16 g''16 | fis''16 e''16 d''16 d'''16 a''16 d'''16 fis''16 a''16 d''16 e''16 fis''16 a''16 g''16 fis''16 e''16 d''16 |`,
+  },
+  {
+    id: "delibes-flower-duet", title: "Song ca Hoa", source: "Léo Delibes, Lakmé, giai điệu bè cao", country: "au-my", kind: "co-dien", key: "B", meter: "6/8", tempo: 40, also: "Flower Duet, Lakmé", film: "The Hunger (1983)", cut: 8,
+    chords: "B E | B E | B | G#m F#/A# | B E | B E | B | G#m B | F# | F#6 D#m | F# | F# | E | E | Em | Em | B | F#dim | C#m7 | C#m7/F# | B E | B E | B/F# | G#m F#7sus4 | B",
+    melody: ly`
+      r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''16 e''16 dis''16 e''16 fis''16 gis''16 fis''16 e''16 dis''16 cis''16 | b'16 cis''16 b'16 cis''16 b'16 cis''16 ais'4. | 
+      r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''16 e''16 dis''16 e''16 fis''16 gis''16 fis''16 e''16 dis''16 cis''16 | b'16 cis''16 b'16 cis''16 b'16 cis''16 dis''4. | 
+      r8 cis''4 cis''8 cis''16 fis''16 fis''16 cis''16 | r8 dis''4 dis''8 dis''16 ais'16 ais'16 dis''16 | r8 cis''4 cis''8 cis''16 fis''16 fis''16 cis''16 | r8 cis''16 fis''16 fis''16 cis''16 r8 fis''4 | 
+      gis''4.~ gis''16 e''16 b'16 gis'16 b'16 e''16 | gis''8 b''4 gis''4 e''16 r16 | e''4.~ e''16 b'16 g'16 e'16 g'16 b'16 | e''8 g''4 e''4 b'8 | 
+      dis''4. dis''8 gis''8 dis''8 | fis''4. fis''8 gis''8 dis''8 | fis''8 e''8 gis'8 r8 e''8 gis'8 | r8 e''8 gis'8 e''8 gis'8 e''8 | 
+      r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''4 dis''8 cis''16 dis''16 e''8 | r8 dis''16 e''16 dis''16 e''16 fis''16 gis''16 fis''16 e''16 dis''16 cis''16 | b'16 cis''16 b'16 cis''16 b'16 cis''16 b'8 cis''8 b'8 | 
+      fis''2. |`,
+  },
+  {
+    id: "puccini-o-mio-babbino-caro", title: "O mio babbino caro", source: "Giacomo Puccini, Gianni Schicchi", country: "au-my", kind: "co-dien", key: "Ab", meter: "6/8", tempo: 40, film: "A Room with a View (1985)",
+    chords: "Ab | Fm7/C Ab/C | Ab Fm7 | Ab/C Ab | Eb Bbm7 | Fm7 | Bb7 | Eb Eb7 | Ab Ab/Eb | Fm7/C Ab/C | Ab Fm7 | Ab/C Ab | Db Eb7/Bb | Cm Fm | Db Bbm7 | Fm | Bbm7 Eb7 | Ab/C Db/F | Bbm7 | Bbm7 Eb7 | Ab",
+    melody: ly`
+      aes'8 aes'8 aes'8 c''4 g'8 | f'4. ees'4. | aes'8 bes'8 c''8 aes'4 aes''8 | ees''4. ees''4 c''8 | 
+      ees''4 bes'8 des''4 c''8 | aes'4. aes'4. | aes'8 bes'8 c''8 aes'4 g'8 | bes'4. bes'4 ees'8 | 
+      aes'4. c''8 aes'8 g'8 | f'4. ees'4. | aes'8 bes'8 c''8 aes'4 aes''8 | ees''4. ees''4 f''8 | 
+      aes''4 f''8 ees''4 des''8 | ees''4. c''4. | aes'8 bes'8 c''8 aes'4 f'8 | aes'4. aes'8 r8 f''8 | 
+      aes''4 f''8 ees''4 des''8 | aes''4 ees''8 des''4 c''8 | f''2.~ | f''4 des''8 c''4 bes'8 | 
+      aes'4. r4. |`,
+  },
+  {
+    id: "puccini-nessun-dorma", title: "Nessun dorma", source: "Giacomo Puccini, Turandot, rút gọn", country: "au-my", kind: "co-dien", key: "G", meter: "4/4", tempo: 56, film: "Bend It Like Beckham (2002), The Killing Fields (1984)", borrowed: "A Love So Beautiful (Roy Orbison, 1989)", cut: 9,
+    chords: "G:3 Ebm6:1 | G:3 Ebm6:1 | G | G:3 Ebm6:1 | G:3 Ebm6:1 | G:2 Ebm6:2 | G:3 Ebm6:1 | G:3 Ebm6:1 | G | D:3 D/F#:1 | G | Em7:3 Gmaj7:1 | A:1 Bm7:1 A/C#:2 | D/F# | Em7 | D/A:2 A7sus4:1 A7:1 | G | A:1 Bm7:1 A/C#:2 | D/F# | Em7 | D/A:2 A7sus4:1 A7:1 | G | G | D",
+    melody: ly`
+      r2 r4 d''8. d''16 | d''4 d''4 r4 d'8. d'16 | d'4 d'4 r2 | r4 r8 d''8 d''8 d''8 d''8. c''16 | 
+      b'4 b'4 \t { b'8 b'8 b'8 } bes'8. fis'16 | g'4 g'4 fis''4 fis''8. e''16 | d''4 d''8 d''8 d''8 d''8 d''8. c''16 | b'4 b'4~ b'8 b'8 bes'8. fis'16 | 
+      g'4 g'4~ g'8 r8 r4 | r8 d''8 e''8 fis''8 e''8 d''8 e''8. cis''16 | b'1 | r8 e''8 fis''8 g''8 fis''8 e''8 fis''8. d''16 | 
+      cis''4 d''4 e''8 e''8 fis''8 g''8 | a''2 a''4 a''8. fis''16 | fis''2~ fis''8 fis''8 fis''8. d''16 | a'2 a'4 e''8. cis''16 | 
+      d''4~ d''8 r8 r2 | r2 r8 e''8 fis''8 g''8 | a''4 a''4 a''8 a''8 a''8. fis''16 | fis''4 fis''4 fis''8 fis''8 fis''8. d''16 | 
+      a'4 a'8 a'8 a'8 a'8 e''8. cis''16 | d''2. b'8. d''16 | g''2. d''8. b''16 | a''1 |`,
+  },
+  {
+    id: "offenbach-barcarolle", title: "Barcarolle", source: "Jacques Offenbach, Những câu chuyện của Hoffmann, rút gọn", country: "au-my", kind: "co-dien", key: "D", meter: "6/8", tempo: 50, also: "Belle nuit, ô nuit d'amour", film: "Life Is Beautiful (1997), Titanic (1997)", borrowed: "Tonight Is So Right for Love (Elvis Presley, 1960)", cut: 16,
+    chords: "D | A7 | A7 | D | D | A7 | A7 | D | D | A | A7 D | D | D | A | A7 D | D | D | A7 | A7 | D | D | A7 | A7 | D",
+    melody: ly`
+      fis'4 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'4.~ fis'4 r8 | 
+      fis'4 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'2. | 
+      a'4 b'8 b'4 cis''8 | cis''4 d''8 d''4 cis''8 | cis''4 b'8 b'4 a'8 | a'4.~ a'4 r8 | 
+      a'4 b'8 b'4 cis''8 | cis''4 d''8 d''4 cis''8 | cis''4 b'8 b'4 a'8 | a'4.~ a'4 r8 | 
+      fis'4 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'4.~ fis'4 r8 | 
+      fis'4 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'8 e'8 g'8 g'4 fis'8 | fis'2. |`,
+  },
+  {
+    id: "mozart-sullaria", title: "Sull'aria", source: "Wolfgang Amadeus Mozart, Đám cưới Figaro, giai điệu bè cao, rút gọn", country: "au-my", kind: "co-dien", key: "Bb", meter: "6/8", tempo: 56, also: "Letter Duet, Song ca viết thư", film: "The Shawshank Redemption (1994)", cut: 10,
+    chords: "Bb F7 | Bb F7 | Bb | Bb F7 | Bb F7 | Bb | F7 | Bb | F7 Bb | F | F | C7 | Dm F | G7 C7 | F Gm | F C7 | F F7 | Bb F7 | Bb F7 | Bb F7 | Bb F7 | Bb | F7 Bb | F Cm | Bb F7 | Bb",
+    melody: ly`
+      bes'4. c''4. | d''8 bes'8 f''8 ees''8 c''8 a'8 | bes'8 d''8 bes'8 f'4. | bes'4. c''4. | 
+      d''8 bes'8 f''8 ees''8 c''8 a'8 | bes'8 d''8 bes'8 f'4. | c''8 ees''8 c''8 f'4. | f''8 d''8 f''8 bes''4. | 
+      ees''8 c''8 f''8 d''8 bes'8 f''8 | f''4 c''8 c''4 r8 | c''4.~ c''4 f''8 | f''8 e''8 d''8 d''8 c''8 bes'8 | 
+      a'4. r4. | g'4.~ g'8 a'8 bes'8 | c''8 f''8 a'8 g'8 bes'8 d''8 | c''8 a'8 c''8 bes'8 a'8 g'8 | 
+      f'4.~ f'8 g'8 a'8 | bes'4. c''4. | d''8 bes'8 f''8 ees''8 c''8 a'8 | bes'4. c''4. | 
+      d''8 bes'8 f''8 ees''8 c''8 a'8 | bes'8 d''8 bes'8 f'8 d''8 f''8 | ees''8 c''8 f''8 d''8 bes'8 f''8 | f''4 c''8 c''8 ees''8 g''8 | 
+      f''8 d''8 bes'8 f'8 g'8 a'8 | bes'4 r8 r4. |`,
+  },
+  {
+    id: "mozart-clarinet-concerto-adagio", title: "Clarinet Concerto, chương 2", source: "Wolfgang Amadeus Mozart, K. 622, Adagio, chủ đề", country: "au-my", kind: "co-dien", key: "D", meter: "3/4", tempo: 50, film: "Out of Africa (1985)", cut: 8,
+    chords: "D | A7:1 D:2 | D | A7:1 D:2 | A:2 D/A:1 | A:2 Bm/D:1 | A/E:2 E7:1 | A | D | G | Em7 | A | F#m:1 G:1 A:1 | Bm:1 A7/C#:1 D:1 | Em7/G:1 D/A:1 A7:1 | D",
+    melody: ly`
+      a'4 d''4. fis''8 | fis''8 e''8 d''4 r4 | a'4. d''8 fis''8 a''8 | a''8 g''8 fis''4 r4 | 
+      e''4. a''8 fis''8 a''8 | e''4. a''8 b'8 fis''8 | a'2 b'8. a'16 | a'4 r4 r4 | 
+      fis''4. e''8 d''8 cis''8 | b'4 r4 r4 | g''4. fis''8 e''8 d''8 | cis''4 r4 r4 | 
+      a''4. g''8 fis''8 e''8 | d''8 g''8 g''4. fis''8 | fis''16 e''16 g''16 e''16 d''4 e''8. d''16 | d''4 r4 r4 |`,
+  },
+  {
+    id: "mascagni-intermezzo", title: "Cavalleria rusticana: Intermezzo", source: "Pietro Mascagni, chủ đề chính", country: "au-my", kind: "co-dien", key: "F", meter: "3/4", tempo: 54, film: "The Godfather Part III (1990), Raging Bull (1980)", cut: 8,
+    chords: "F:2 C/E:1 | Dm:2 F/C:1 | Bb:2 Gm7:1 | C7 | Gm:2 Bb:1 | F:2 Dm:1 | F/C:2 C7:1 | F | Bb:2 Gm7:1 | C7 | Bb/D:2 Gm/Bb:1 | C7sus4:2 C7:1 | Dm:1 F/C:1 Bb:1 | F/A:2 Gm7:1 | F/C:2 C7:1 | F:1 F/E:1 Dm:1 | F/C:1 Bb:1 Bb/A:1 | Gm7:2 Gm/Bb:1 | F/C:2 C7:1 | F:1 F/E:1 Dm:1 | F/C:1 Bb:1 Bb/A:1 | Gm7:2 Gm/Bb:1 | F/C:2 C7:1 | F:2 F/E:1 | Dm:2 F/C:1 | Bb:2 Gm7:1 | F",
+    melody: ly`
+      a'2 c''4 | f'2 a'4 | d'4 d''8 c''8 bes'8 f'8 | a'2 g'4 | 
+      bes'2 d'4 | a'4 c''4 f'4 | a'2 g'4 | f'2. | 
+      d''4 d''8 c''8 bes'8 f'8 | a'2 g'4 | bes'4 bes'8 a'8 g'8 d'8 | f'2 e'4 | 
+      f'4 g'8 a'8 bes'16 c''16 d''16 e''16 | f''4. f''8 e''8 d''8 | a'4 c''4 e'4 | f'4. f''8 f''8 f''8 | 
+      f''4. f''8 f''8 f''8 | f''4. f''8 e''8 d''8 | a'4 c''4 e'4 | f'4. f''8 f''8 f''8 | 
+      f''4. f''8 f''8 f''8 | f''4. f''8 e''8 d''8 | a'4 c''4 e'4 | f'4. e'8 f'8 g'8 | 
+      a'4. f'8 a'8 d''8 | d''4. bes'8 d''8 f''8 | a''2. |`,
+  },
+  {
+    id: "handel-sarabande", title: "Sarabande", source: "George Frideric Handel, HWV 437, chủ đề", country: "au-my", kind: "co-dien", key: "Dm", meter: "3/4", tempo: 60, film: "Barry Lyndon (1975)",
+    chords: "Dm | A | F | C:2 D/A:1 | Gm | Dm | Bbmaj7:1 Gm/Bb:2 | A | Dm | A | F | C:2 D/A:1 | Gm:1 C7:2 | F:2 Bb:1 | Em7b5/G:1 Dm/A:1 A7:1 | Dm",
+    melody: ly`
+      f'4 f'4 r8 g'8 | e'4 e'4 r4 | a'4 a'4 r8 bes'8 | g'4 g'4 r8 a'8 | 
+      bes'4 bes'4 r8 c''8 | a'4 a'4 r8 a'8 | d''4 d''4 r8 e''8 | cis''4 cis''4 r4 | 
+      f'4 f'4 r8 g'8 | e'4 e'4 r4 | a'4 a'4 r8 bes'8 | g'4 g'4 r8 a'8 | 
+      bes'4 bes'4 r8 c''8 | a'4. a'8 d''8 cis''8 | d''8 e''8 f''4 e''8. d''16 | d''4 d''4 r4 |`,
+  },
+  {
+    id: "handel-lascia-chio-pianga", title: "Lascia ch'io pianga", source: "George Frideric Handel, Rinaldo, phần đầu", country: "au-my", kind: "co-dien", key: "F", meter: "3/4", tempo: 66, film: "Farinelli (1994)", cut: 8,
+    chords: "F | Gm | C7 | F:2 Dm:1 | Bb:1 Gm:2 | C7/Bb:1 F/A:2 | Bb:1 F/C:1 C7:1 | F | F:1 Dm:2 | G | G:1 C/E:2 | Am:1 F:2 | C/G:2 G7:1 | C | F | Gm | C7 | F:2 Dm:1 | Bb:1 Gm:2 | C7/Bb:1 F/A:2 | Bb:1 F/C:1 C7:1 | F",
+    melody: ly`
+      a'4 a'4 r8 a'8 | bes'4 bes'4 r4 | g'4 c''4. bes'8 | bes'4 a'4 r4 | 
+      d''4 d''4 \t { e''8 f''8 g''8 } | c''4 c''4 r8 f''8 | a'8. g'16 a'4 g'8. f'16 | f'2. | 
+      a'4 f''4. d''8 | b'4 b'4 r4 | d''4 g''4. e''8 | c''8 b'8 c''4 r8 f''8 | 
+      e''8. d''16 e''4 d''8. c''16 | c''2. | a'4 a'4 r8 a'8 | bes'4 bes'4 r4 | 
+      g'4 c''4. bes'8 | bes'4 a'4 r4 | d''4 d''4 \t { e''8 f''8 g''8 } | c''4 c''4 r8 f''8 | 
+      a'8. g'16 a'4 g'8. f'16 | f'2. |`,
+  },
+  {
+    id: "rossini-william-tell", title: "William Tell", source: "Gioachino Rossini, đoạn kết khúc mở màn", country: "au-my", kind: "co-dien", key: "E", meter: "2/4", tempo: 152, pickup: 0.5, also: "William Tell Overture", film: "A Clockwork Orange (1971)", cut: 8, tempo1: 80,
+    chords: "E | E | E | B7 | E | E | B7 | E | C#m | C#m | C#m:1 G#7:1 | C#m | C#m | C#m | C#m:1 F#7:1 | B | C#m | C#m | C#m:1 G#7:1 | C#m | C#m | C#m | C#m:1 F#7:1 | B7 | E | E | E | B7 | E | E | B7 | E",
+    melody: ly`
+      b'16 b'16 | b'8 b'16 b'16 b'8 b'16 b'16 | e''8 fis''8 gis''8 b'16 b'16 | b'8 b'16 b'16 e''8 gis''16 gis''16 | 
+      fis''8 dis''8 b'8 b'16 b'16 | b'8 b'16 b'16 b'8 b'16 b'16 | e''8 fis''8 gis''8 e''16 gis''16 | b''4~ b''16 a''16 gis''16 fis''16 | 
+      e''8 gis''8 e''8 gis''16 gis''16 | gis''8 gis''16 gis''16 gis''8 gis''16 gis''16 | gis''8 cis'''8 gis''8 cis'''8 | gis''8 cis'''8 gis''8 fis''8 | 
+      e''8 dis''8 cis''8 gis''16 gis''16 | gis''8 gis''16 gis''16 gis''8 gis''16 gis''16 | gis''8 cis'''8 gis''8 cis'''8 | gis''8 cis'''8 b''8 ais''8 | 
+      b''8 ais''8 b''8 gis''16 gis''16 | gis''8 gis''16 gis''16 gis''8 gis''16 gis''16 | gis''8 cis'''8 gis''8 cis'''8 | gis''8 cis'''8 gis''8 fis''8 | 
+      e''8 dis''8 cis''8 gis''16 gis''16 | gis''8 gis''16 gis''16 gis''8 gis''16 gis''16 | gis''8 cis'''8 gis''8 cis'''8 | gis''8 cis'''8 b''8 ais''8 | 
+      b''8 r8 r8 b'16 b'16 | b'8 b'16 b'16 b'8 b'16 b'16 | e''8 fis''8 gis''8 b'16 b'16 | b'8 b'16 b'16 e''8 gis''16 gis''16 | 
+      fis''8 dis''8 b'8 b'16 b'16 | b'8 b'16 b'16 b'8 b'16 b'16 | e''8 fis''8 gis''8 e''16 gis''16 | b''4~ b''16 a''16 gis''16 fis''16 | 
+      e''8 gis''8 e''8 r8 |`,
+  },
+  {
+    id: "bizet-habanera", title: "Habanera", source: "Georges Bizet, Carmen", country: "au-my", kind: "co-dien", key: "Dm", meter: "2/4", tempo: 72, pickup: 1, also: "L'amour est un oiseau rebelle", film: "Trainspotting (1996), Up (2009)", cut: 16,
+    chords: "Dm | Dm | Dm | Gm6/D | Gm6/D | Gm/D | A7/D | Dm | Dm | Dm | Dm | Gm6/D | Gm6/D | Gm/D | A7/D | Dm | D | D | D | D | Em7/D | Em7/D | Em7/D | Em/D:1 A7/D:1 | D | D | D | D | Em7/D | Em7/D | Em7/D | A7/D | D",
+    melody: ly`
+      d''8 cis''8 | \t { c''8 c''8 c''8 } b'8 bes'8 | a'8 a'16 a'16 gis'8 g'8 | \t { f'16 g'16 f'16 } e'16 f'16 g'8 f'8 | 
+      e'8 r8 d''8 cis''8 | \t { c''8 c''8 c''8 } b'8 bes'8 | a'16 a'16 r16 a'16 g'8 f'8 | \t { e'16 f'16 e'16 } d'16 e'16 f'8 e'8 | 
+      d'4 d''8 cis''8 | \t { c''8 c''8 c''8 } b'8 bes'8 | a'16 a'16 r16 a'16 gis'8 g'8 | \t { f'16 g'16 f'16 } e'16 f'16 g'8 f'8 | 
+      e'4 d''8 cis''8 | \t { c''8 c''8 c''8 } b'8 bes'8 | a'16 a'16 r16 a'16 g'8 f'8 | \t { e'16 f'16 e'16 } d'16 e'16 f'8 e'8 | 
+      d'4. r8 | d'8. a'16 d'8 e'8 | fis'8. a'16 fis'8 e'8 | d'8. e'16 fis'8 g'8 | 
+      a'16 a'16 a'16 a'16 b'8 a'8 | g'8. b'16 e'8 fis'8 | g'8. b'16 g'8 fis'8 | e'8. fis'16 g'8 a'8 | 
+      b'16 b'16 b'16 b'16 cis''8 b'8 | a'8. a'16 d''8 e''8 | fis''8. a'16 fis'8 e'8 | d'8. e'16 fis'8 g'8 | 
+      a'16 a'16 a'16 a'16 d''8 cis''8 | g'8. b'16 e''8 fis''8 | g''8. b'16 g'8 fis'8 | e'8. fis'16 g'8 a'8 | 
+      cis''16 b'16 gis'16 a'16 fis''8 e''8 | d''4 r4 |`,
+  },
+  {
+    id: "bizet-toreador", title: "Bài ca đấu sĩ", source: "Georges Bizet, Carmen, điệp khúc", country: "au-my", kind: "co-dien", key: "F", meter: "4/4", tempo: 108, also: "Toreador Song",
+    chords: "F | F | Gm:1 C7:1 F:2 | Dm:1 G7:1 C:2 | Gm/Bb | Dm | Am:2 E7:2 | A | Gm7/Bb | F/C | F/C:2 F/C:1 C7:1 | F",
+    melody: ly`
+      c''4 d''8. c''16 a'4 a'4 | a'8. g'16 a'8. bes'16 a'4~ a'8 r8 | bes'4 g'8. c''16 a'4~ a'8 r8 | f'4 d'8. g'16 c'4~ c'8 r8 | 
+      g'2 g'8 d''8 c''8 bes'8 | a'8 g'8 a'8 bes'8 a'4~ a'8 r8 | e'4 a'4 a'4 gis'8 b'8 | e''1~ | 
+      e''8 \t { d''16 e''16 d''16 } cis''8 d''8 g'8 a'8 bes'4 | r8 \t { a'16 bes'16 a'16 } f'8 d''8 c''4~ c''8 r8 | r8 \t { f'16 g'16 f'16 } c'8 bes'8 a'4 g'4 | f'4~ f'8 r8 r2 |`,
+  },
+  {
+    id: "elgar-nimrod", title: "Nimrod", source: "Edward Elgar, Enigma Variations, op. 36, rút gọn", country: "au-my", kind: "co-dien", key: "Eb", meter: "3/4", tempo: 52, film: "Dunkirk (2017)", cut: 8,
+    chords: "Eb Ab/C Fm/C | Eb/G Bbsus4 Bb7 | Eb Cm F/C | Bb Eb/Bb Bb7 | Eb:2 F7/Eb:1 | Dm G7/D F7/C | Cm:1 F7/C:2 | Cm7 F7/C Bb7 | Eb Ab/C Fm/C | Eb/G Bbsus4 Bb7 | Eb Cm F/C | Bb Eb/Bb Bb7 | Eb:2 Ab/Eb:1 | Bb7/D Gm/D Ab/C | Bb7 Fm/Ab Bb7/Ab | Eb/G Cm7b5/Gb Bb7/F | Ab/Eb Bb7/D Bb7/F | Ab/Eb Bb7/D Bb7/F | Abm/Eb Bb7/D Cm7 | Bb Ab/Bb Bb7 | Eb Ab/C Fm/C | Eb/G Bbsus4 Bb7 | Eb | Eb",
+    melody: ly`
+      g'8 ees'8 aes'4 f'4 | bes'4 f'4 f'8 aes'8 | g'8 bes'8 ees''4 f'4 | d''4 ees'4 f'8 aes'8 | 
+      g'8 bes'8 g''4 a'4 | f''4 g'4 a'8 c''8 | ees''8 c''8 a'4. bes'8 | bes'8 g'8 f'4. aes'8 | 
+      g'8 ees'8 aes'4 f'4 | bes'4 f'4 f'8 aes'8 | g'8 bes'8 ees''4 f'4 | d''4 ees'4 f'8 aes'8 | 
+      g'8 bes'8 g''4 aes'4 | f''4 g'4 aes'8 c''8 | d''8 f''8 c'''4 d''4 | bes''4 c''4 d''8 f''8 | 
+      aes''8 c''8 bes'4 d''8 f''8 | aes''8 c''8 bes'4 d''8 f''8 | \t { aes''8 ees''8 ces''8 } bes'4. bes'8 | bes'2. | 
+      g''8 ees''8 aes''4 f''4 | bes''4 f''4. aes''8 | g''2.~ | g''4 r4 r4 |`,
+  },
+  {
+    id: "verdi-brindisi", title: "Brindisi", source: "Giuseppe Verdi, La traviata", country: "au-my", kind: "co-dien", key: "Bb", meter: "3/4", tempo: 180, pickup: 1, also: "Libiamo ne' lieti calici, Bài ca nâng cốc", cut: 20,
+    chords: "Bb | Bb | Bb | Bb | Bb | Bb | F7 | F7 | Bb | Bb | Bb | Bb | Bb | Bb | Bb | Bb | F7 | F7 | Bb | Bb | Eb | Eb | Bb | Bb | F7 | F7 | Bb | Bb | Eb/G | Eb/G | F7/A | Dm/A | A | A | Dm | F7/C | Bb | Bb | Bb | Bb | Bb/F | Bb/F | Bb/F | F7 | Bb | Bb7/Ab:1 Bb/D:1 Eb:1 | Bb/F | F7 | Bb | Bb7/Ab:1 Bb/D:1 Eb:1 | Bb/F | F7 | Bb",
+    melody: ly`
+      f'4 | d''2.~ | d''4 f'4 d''4 | d''4 f'4 d''4 | 
+      d''4 cis''4 d''4 | f''2.~ | f''4 ees''4 d''4 | c''4 c''8 b'8 c''8 d''8 | 
+      c''4 c''8 b'8 c''8 d''8 | c''2 bes'4 | f'4 r4 f'4 | d''2.~ | 
+      d''4 f'4 d''4 | d''4 f'4 d''4 | d''4 cis''4 d''4 | f''2.~ | 
+      f''4 ees''4 d''4 | c''4 c''8 b'8 c''8 d''8 | c''4 c''8 b'8 c''8 d''8 | bes'2 r4 | 
+      r2 bes'4 | ees''2 ees''4 | ees''4 ees''8 d''8 ees''8 f''8 | ees''2 d''4 | 
+      d''2 f'4 | c''2 c''4 | c''4 c''8 b'8 c''8 d''8 | c''2. | 
+      bes'4 r4 bes'4 | ees''2 ees''4 | ees''4 ees''8 d''8 ees''8 f''8 | ees''2. | 
+      d''2 f''4 | a'2 a'4 | a'4 a'8 gis'8 a'8 bes'8 | a'2.~ | 
+      a'4 c''4 f'4 | d''2.~ | d''4 f'4 d''4 | d''4 f'4 d''4 | 
+      d''4 cis''4 d''4 | g''2.~ | g''4 f''4 ees''4 | d''4 d''8 cis''8 d''8 ees''8 | 
+      c''4 c''8 b'8 c''8 d''8 | bes'4 d''2~ | d''4 f''4 ees''4 | d''4 d''8 cis''8 d''8 ees''8 | 
+      c''4 c''8 b'8 c''8 d''8 | bes'4 d''2~ | d''4 f''4 ees''4 | d''4 d''8 cis''8 d''8 ees''8 | 
+      c''4 c''8 b'8 c''8 d''8 | bes'2 r4 |`,
+  },
+  {
+    id: "verdi-va-pensiero", title: "Va, pensiero", source: "Giuseppe Verdi, Nabucco, 16 ô đầu", country: "au-my", kind: "co-dien", key: "F#", meter: "4/4", tempo: 48, pickup: 1, also: "Hợp xướng nô lệ Do Thái", cut: 8,
+    chords: "F# | C#7 | F#:2 G#m:1 G#7:1 | C#:3 C#7:1 | F# | C#7 | F# G#m F#/C# C#7 | F# | C#:2 G#:2 | C#:2 F#:2 | C#:2 G#7:2 | C#:3 C#7:1 | F# | C#7 | F# G#m F#/C# C#7 | F#",
+    melody: ly`
+      ais'8. gis'16 | fis'4 cis'8 r16 cis''16 cis''4 ais'8. fis'16 | \t { fis'8 eis'8 gis'8 } b'4 r4 cis'8. cis'16 | cis'4 fis'8. ais'16 ais'8. gis'16 ais'8. gis'16 | 
+      fis'4 eis'4 r4 ais'8. gis'16 | fis'4 cis'8 r16 cis''16 cis''4 ais'8. fis'16 | \t { fis'8 eis'8 gis'8 } b'4 r4 cis'8. cis'16 | \t { cis'8 fis'8 ais'8 } \t { cis''8 b'8 gis'8 } fis'4 \t { eis'8 ais'8 gis'8 } | 
+      fis'2 r4 ais'8. ais'16 | gis'4 \t { bis'8 ais'8 gis'8 } fis'4 \t { ais'8 gis'8 fis'8 } | eis'8. fis'16 gis'4 r4 ais'8. bis'16 | cis''4 bis'8. ais'16 \t { ais'8 gis'8 fisis'8 } \t { ais'8 gis'8 fis'8 } | 
+      eis'8. dis'16 cis'2 ais'8. gis'16 | fis'4 cis'8 r16 cis''16 cis''4 ais'8. fis'16 | \t { fis'8 eis'8 gis'8 } b'4 r4 cis'8. cis'16 | \t { cis'8 fis'8 ais'8 } \t { cis''8 b'8 gis'8 } fis'4 \t { eis'8 ais'8 gis'8 } | 
+      fis'2 r4 r4 |`,
+  },
+  {
+    id: "boccherini-minuet", title: "Minuet", source: "Luigi Boccherini, ngũ tấu dây op. 11 số 5, không có trio", country: "au-my", kind: "co-dien", key: "A", meter: "3/4", tempo: 90, pickup: 1, also: "Menuet Boccherini", cut: 8,
+    chords: "A | E7 | E7 | A | B7 | B7 | E:1 A:1 B7:1 | E:2 Am/E:1 | E7:2 Am:1 | E:2 Am/E:1 | E7:2 Am:1 | E:2 A/E:1 | A | E7 | E7 | A:2 D:1 | E7 | E7 | A:1 D:1 E7:1 | A",
+    melody: ly`
+      a''16 gis''16 a''16 b''16 | a''8 a'4 cis''4 e''8 | e''8 d''8 d''4 d''16 cis''16 d''16 e''16 | d''8 e'4 b'4 d''8 | 
+      d''8 cis''8 cis''4 a''8. fis''16 | e''8 dis''8 dis''8 dis''8 a''8. fis''16 | e''8 dis''8 dis''8 dis''8 a''8. fis''16 | gis''8 e''8 cis''8 a''8 fis''4 | 
+      e''4 e'8 r8 c''8. e'16 | b'8 e'8 e'8 e'8 a'8. e'16 | gis'8 e'8 e'8 e'8 c''8. e'16 | b'8 e'8 e'8 e'8 a'8. e'16 | 
+      gis'8 e'8 e'8 e'8 a''16 gis''16 a''16 b''16 | a''8 a'4 cis''4 e''8 | e''8 d''8 d''4 d''16 cis''16 d''16 e''16 | d''8 e'4 b'4 d''8 | 
+      d''8 cis''8 cis''4 d''8. b'16 | a'8 gis'8 gis'8 gis'8 d''8. b'16 | a'8 gis'8 gis'8 gis'8 d''8. b'16 | cis''8 a'8 fis'8 d''8 b'4 | 
+      a'4 a'8 r8 r4 |`,
+  },
+  {
+    id: "macleod-heartbreaking", title: "Heartbreaking", source: "Kevin MacLeod, theo bản chép của Kaesi Green", country: "au-my", kind: "piano-moi", key: "Am", meter: "4/4", tempo: 75, licence: {"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/","by":"Kevin MacLeod","page":"https://incompetech.com/music/royalty-free/faq.html"}, cut: 8,
+    chords: "Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Am/E | E7sus4 | Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Esus4 | Am/E | Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Fmaj7 | E7sus4 | Am | Am",
+    melody: ly`
+      a''8 e'8 a'8 e'8 e''8 e'8 d''8 e'8 | c''4 r2. | a''8 e'8 a'8 e'8 e''8 e'8 d''8 e'8 | c''4 r2. | 
+      a''8 e'8 a'8 e'8 e''8 e'8 d''8 e'8 | c''4 r2. | a''8 e'8 a'8 e'8 e''8 e'8 d''8 e'8 | c''8 e'8 d''8 e'8 b'8 e'8 c''8 e'8 | 
+      e''8 e'8 a'8 e'8 d''8 e'8 c''8 e'8 | b'8 e'8 r2 e'4 | e''8 e'8 a'8 e'8 d''8 e'8 c''8 e'8 | b'8 e'8 r2. | 
+      e''8 e'8 a'8 e'8 d''8 e'8 c''8 e'8 | b'8 e'8 r2. | e''8 e'8 a'8 e'8 e''8 e'8 a'8 r8 | a''8 r8 e''8 r8 c'''8 r8 a''8 r8 | 
+      e''8 e'8 a'8 e'8 b'8 e'8 c''8 e'8 | e''8 r8 r2. | e''8 d'8 e'8 a'8 b'8 e'8 c''8 e'8 | e''8 r8 r2. | 
+      e''8 d'8 e'8 a'8 b'8 e'8 c''8 e'8 | e''8 r8 d''8 r8 a'8 r8 b'8 r8 | c''8 d'8 e'8 a'8 b'8 c''8 d''8 r8 | b'8 r8 r2. | 
+      a'8 r8 a'8 b'8 c''8 e''8 c''8 b'8 | a'1 |`,
+  },
+  {
+    id: "iliev-a-childs-wish", title: "A Child's Wish", source: "Grigor Iliev", country: "au-my", kind: "piano-moi", key: "Em", meter: "6/8", tempo: 46, licence: {"name":"CC BY 3.0","url":"https://creativecommons.org/licenses/by/3.0/","by":"Grigor Iliev","page":"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=727"}, also: "Điều ước của một đứa trẻ", cut: 12,
+    chords: "Em | F#m7b5 | D6 | B7 Am | B7 Em | B7 Em | Em | B7 | Am C | B7 | Em B7 | Em | E7 | E7 Am | D7 | D7 G | B7 | Em | B7 | Em",
+    melody: ly`
+      b''4.~ b''4 c'''8 | b''4.~ b''4 c'''8 | b''4.~ b''8 a''8 c'''8 | b''8 a''4~ a''4. | 
+      fis''8 g''8 a''8 g''8 fis''8 g''8 | fis''4. e''4. | b''4.~ b''4 c'''8 | fis''4.~ fis''4 b''8 | 
+      e''4.~ e''4 g''8 | fis''4 g''8 a''8 fis''8 b''8 | g''4 a''8 fis''4 g''8 | e''2. | 
+      d'''4.~ d'''8 dis''8 e''8 | gis''8 a''8 ais''8 b''4 c'''8 | c'''4.~ c'''8 cis''8 d''8 | fis''8 g''8 a''8 ais''4 b''8 | 
+      a''4.~ a''8 ais'8 b'8 | g''8 g''8 fis''8 g''4. | fis''8 fis''8 e''8 fis''4. | g''8 g''8 fis''8 e''4. |`,
+  },
+  {
+    id: "macleod-music-box-theme", title: "Music Box Theme", source: "Kevin MacLeod, theo bản chép của Kaesi Green", country: "au-my", kind: "piano-moi", key: "C", meter: "3/4", tempo: 136, licence: {"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/","by":"Kevin MacLeod","page":"https://incompetech.com/music/royalty-free/faq.html"}, also: "Hộp nhạc",
+    chords: "C | C | G | G | Eb | Eb | Eb | D | C | C | G | G | Eb | Eb | G | G | Eb | Eb | G | G",
+    melody: ly`
+      e''4 f''4 g''4 | g''4 f''4 e''4 | d''4 r4 b''4 | g''4 r2 | 
+      g''4 fis''4 g''4 | ais''4 a''4 g''4 | g''4 r4 e''4 | fis''4 r2 | 
+      e''4 f''4 g''4 | g''4 f''4 e''4 | d''4 r4 b''4 | g''4 r2 | 
+      g''4 r2 | g''4 r2 | g'4 r2 | d'''4 r2 | 
+      g''4 r2 | g''4 r2 | g''4 g'4 g'4 | d''2. |`,
+  },
+  {
+    id: "macleod-monkeys-spinning-monkeys", title: "Monkeys Spinning Monkeys", source: "Kevin MacLeod", country: "au-my", kind: "piano-moi", key: "C", meter: "4/4", tempo: 144, licence: {"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/","by":"Kevin MacLeod","page":"https://incompetech.com/music/royalty-free/faq.html"}, also: "Nhạc nền video quen tai", cut: 8, tempo1: 96,
+    chords: "C | C | C | C | C | C | C | C | F | F | C | C | D7 | D7 | G7 | C",
+    melody: ly`
+      g'4 aes'8 a'8 r8 aes'8 r8 fis'8 | g'4 ees'8 e'8 r8 g'8 a'8 e''8 | g'4 aes'8 a'8 r8 aes'8 r8 g'8 | e''4 b'8 c''8 r8 g''8 e''8 d''8 | 
+      g'4 aes'8 a'8 r8 aes'8 r8 e'8 | fis'8 g'8 ees'8 e'8 r8 g'8 a'8 e''8 | g'4 aes'8 a'8 r8 aes'8 r8 g'8 | f'8 e'8 d'8 c'8 r2 | 
+      r4 a'4 a'4 r8 aes'8 | a'8 aes'8 a'8 c''8 c'''8 b''8 a''8 g''8 | e''4 g'4 g'4 r8 fis'8 | g'8 fis'8 g'8 c''8 c'''8 b''8 a''8 g''8 | 
+      fis''4 a'4 a'4 r8 aes'8 | a'8 aes'8 a'8 d''8 d'''8 c'''8 b''8 a''8 | b8 c'8 cis'8 d'8 e'8 f'8 g'8 b'8 | c''8 b'8 a'8 g'8 f'8 e'8 d'8 c'8 |`,
+  },
+  {
+    id: "macleod-sneaky-snitch", title: "Sneaky Snitch", source: "Kevin MacLeod", country: "au-my", kind: "piano-moi", key: "Dm", meter: "4/4", tempo: 87, licence: {"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/","by":"Kevin MacLeod","page":"https://incompetech.com/music/royalty-free/faq.html"}, also: "Nhạc nền video quen tai", cut: 8, tempo1: 63,
+    chords: "Dm Em7b5 | Gm A7 | Dm Em7b5 | Gm A7 | Dm Em7b5 | Gm A7 | Dm Em7b5 | A7 Dm | Dm Em7b5 | Gm A7 | Dm Em7b5 | Gm A7 | Dm Em7b5 | Gm A7 | Dm Em7b5 | A7 Dm",
+    melody: ly`
+      r8 a''16 aes''16 a''8 f''8 e''8. f''16 g''4 | r4 r8 f''8 g''8. aes''16 a''8 e''8 | d''8 a''16 aes''16 a''8 f''8 e''8. f''16 g''8 aes''8 | aes''2 a''2 | 
+      d''8 a''16 aes''16 a''8 f''8 e''8. f''16 g''4 | r4 r8 g''8 f''8 e''8 d''8 des''8 | r8 a''16 aes''16 a''8 f''8 d''8 bes''16 a''16 bes''8 a''8 | g''8 f''8 e''8 des''8 d''2 | 
+      r8 a''16 aes''16 a''8 f''8 e''8. f''16 g''4 | r4 r8 f''8 g''8. aes''16 a''8 e''8 | d''8 a''16 aes''16 a''8 f''8 e''8. f''16 g''8 aes''8 | aes''2 a''2 | 
+      d''8 a''16 aes''16 a''8 f''8 e''8. f''16 g''4 | r4 r8 g''8 f''8 e''8 d''8 des''8 | r8 a''16 aes''16 a''8 f''8 d''8 bes''16 a''16 bes''8 a''8 | g''8 f''8 e''8 des''8 d''2 |`,
   },
 ];
