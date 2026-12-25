@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "ac52d5d";
+const VERSION = "a888292";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -73,7 +73,7 @@ const FILES = {
   "js/library/songs-nhat.js": "4d338922cc6da697",
   "js/library/songs-viet.js": "65de5f834993a3e9",
   "js/library/tune.js": "2c22c6522fe0b1b6",
-  "js/library/tunes.js": "762dcdde8aaf734f",
+  "js/library/tunes.js": "e538fa211e319888",
   "js/main.js": "34604b71076e5fe9",
   "js/offline.js": "a49078095099ab61",
   "js/practice/fingering.js": "78156f1abf1f09dc",

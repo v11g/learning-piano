@@ -1170,6 +1170,105 @@ export const TUNES = [
       a'4 a'8 r8 r4 |`,
   },
   {
+    id: "handel-halvorsen-passacaglia", title: "Passacaglia", source: "George Frideric Handel, HWV 432, theo bản của Johan Halvorsen, chủ đề và hai biến tấu", country: "au-my", kind: "co-dien", key: "Gm", meter: "4/4", tempo: 116, also: "Passacaille, Handel Halvorsen",
+    chords: "Gm | Cm | F | Bb | Eb | Am7b5/C | D | Gm | Gm | Cm | F | Bb | Eb | Am7b5/C | D | Gm | Gm | Cm | F | Bb | Eb | Am7b5/C | D | Gm | Gm | Cm | F | Bb | Eb | Am7b5/C | D | Gm",
+    melody: ly`
+      d''4. ees''8 c''4. d''8 | ees''4. ees''8 d''4. ees''8 | c''4. f''8 ees''4. f''8 | d''4. d''8 c''4. d''8 | 
+      bes'4. bes'8 a'4. bes'8 | c''4. c''8 bes'4. c''8 | a'4. d''8 c''4. d''8 | bes'4. a'8 g'2 | 
+      bes'4 d''4 g''4 f''4 | ees''4 d''4 c''4 bes'4 | a'4 c''4 f''4 ees''4 | d''4 c''4 bes'4 a'4 | 
+      g'4 bes'4 ees''4 d''4 | c''4 bes'4 a'4 g'4 | fis'4 a'4 d''4 c''4 | bes'4 a'4 g'2 | 
+      r8 bes''8 a''8 bes''8 g''8 bes''8 f''8 bes''8 | ees''8 bes''8 d''8 bes''8 c''8 bes''8 bes'8 bes''8 | a'8 a''8 g''8 a''8 f''8 a''8 ees''8 a''8 | d''8 a''8 c''8 a''8 bes'8 a''8 a'8 a''8 | 
+      g'8 g''8 f''8 g''8 ees''8 g''8 d''8 g''8 | c''8 g''8 bes'8 g''8 a'8 g''8 g'8 g''8 | a'8 g''8 fis''8 e''8 fis''8 g''8 e''8 fis''8 | g''2 r2 | 
+      d''4. ees''8 c''4. d''8 | ees''4. ees''8 d''4. ees''8 | c''4. f''8 ees''4. f''8 | d''4. d''8 c''4. d''8 | 
+      bes'4. bes'8 a'4. bes'8 | c''4. c''8 bes'4. c''8 | a'4. d''8 c''4. d''8 | bes'4. a'8 g'2 |`,
+  },
+  {
+    id: "liszt-liebestraum-3", title: "Liebestraum số 3", source: "Franz Liszt, chủ đề chính", country: "au-my", kind: "co-dien", key: "Ab", meter: "3/4", tempo: 100, pickup: 1, also: "Giấc mơ tình yêu, Love Dream",
+    chords: "Ab | Ab | C7/G | C7 | F7 | F7 | Bbm7b5 | Bb7 | Eb7 | Eb7 | Ab | Ab | Ab | Ab | C7/G | C7/Gb | F7 | F7 | Bb7 | Bb7 | Eb7 | Eb7 | Ab | Ab",
+    melody: ly`
+      ees'4 | c''2. | c''2. | c''2.~ | 
+      c''2 c''4 | c''2 c''4 | des''2 c''4 | c''2. | 
+      f'4 r4 f'4 | f'4 g'4 aes'4 | c''2 bes'4 | aes'2. | 
+      r4 r4 ees'4 | c''2. | c''2. | c''2.~ | 
+      c''2 c''4 | c''2 c''4 | des''2 c''4 | f''2. | 
+      r4 r4 f'4 | f'4 g'4 aes'4 | c''2 bes'4 | aes'4 r4 r4 | 
+      r4 r4 r4 |`,
+  },
+  {
+    id: "schubert-serenade", title: "Serenade", source: "Franz Schubert, Ständchen, D. 957 số 4", country: "au-my", kind: "co-dien", key: "Dm", meter: "3/4", tempo: 66, also: "Dạ khúc, Ständchen",
+    chords: "Dm | Gm6/Bb | A7 | Dm | Dm | Gm6/Bb | C7 | F | A7 | Dm | Bb | F | C7 | F | A7 | D | G | D | A7 | D",
+    melody: ly`
+      \t { a'8 bes'8 a'8 } d''4. a'8 | \t { g'8 a'8 g'8 } d''4 g'8 r8 | a'4. g'8 \t { g'8 f'8 e'8 } | f'2 r4 | 
+      \t { a'8 bes'8 a'8 } f''4. a'8 | \t { g'8 a'8 g'8 } e''4. d''8 | c''4. bes'8 \t { bes'8 a'8 g'8 } | a'2 r4 | 
+      a'8. cis''16 f''4. e''8 | d''8. a'16 f'4. d'8 | \t { bes'8 a'8 bes'8 } d''4. bes'8 | a'2. | 
+      \t { g'8 fis'8 g'8 } bes'4. g'8 | f'2. | a'8. cis''16 f''4. e''8 | d''8. a'16 fis'4. d'8 | 
+      \t { b'8 ais'8 b'8 } d''4. b'8 | a'2. | \t { e''8 dis''8 e''8 } g''4. cis''8 | d''2. |`,
+  },
+  {
+    id: "schubert-ave-maria", title: "Ave Maria", source: "Franz Schubert, D. 839", country: "au-my", kind: "co-dien", key: "Bb", meter: "4/4", tempo: 40, film: "Fantasia (1940)", cut: 4,
+    chords: "Bb Gm Bb/F F7 | Gm Gm Cm/Eb F7 | Bb Bb D/Bb Gm/Bb | A7 A7 D7 D7 | Gm Em7b5/G F/A G7/D | F/C C7 F F | F7 F7 Bb/F Bb/F | F7 F7 Gm Gm | F D7 Cm Cm | Cm/Eb Gdim7 F F7 | Bb Gm Bb/F F7 | Bb",
+    melody: ly`
+      bes'4. a'16 bes'16 d''4.~ d''16 c''16 | bes'4 r4 c''4 bes'16 a'16 g'16 a'16 | bes'4 r8 d''8 d''8. c''32 bes'32 a'16 g'16 d''16 e''16 | d''4 cis''8. a'16 c''8. bes'16 \t { a'16 c''16 d''16 } \t { ees''16 c''16 a'16 } | 
+      bes'4. d''16 c''16 c''8. a'16 \t { g'16 b'16 d''16 } \t { f''16 d''16 b'16 } | c''4~ \t { c''16 g'16 a'16 } \t { bes'16 a'16 g'16 } f'4 r8 f'8 | c''8. c''16 c''16. b'32 c''16. d''32 c''16. d''32 bes'8 r8 bes'8 | c''8. c''16 \t { c''16 b'16 c''16 } \t { ees''16 d''16 c''16 } bes'4 r8 bes'8 | 
+      c''8. c''16 d''16. d''32 \t { d''16 c''16 d''16 } ees''8 ees''8 r8. g'16 | c''8 c''8 \t { bes'16 a'16 bes'16 } \t { des''16 c''16 bes'16 } c''4. r8 | bes'4. a'16 bes'16 d''4.~ d''16 c''16 | bes'4 r2. |`,
+  },
+  {
+    id: "chopin-etude-tristesse", title: "Étude Tristesse", source: "Frédéric Chopin, op. 10 số 3, chủ đề", country: "au-my", kind: "co-dien", key: "E", meter: "2/4", tempo: 50, pickup: 0.5, also: "Khúc luyện Buồn", borrowed: "Lemon Incest (Serge Gainsbourg, 1985)", cut: 8,
+    chords: "E B7 | B7 E | E B7 | E B7 | B7 E | A | F#m7/A B7 | F#7/C# B7 | E B7 | B7 E | E B7 | E B7 | B7 E | E7 A | G#7 C#m | F#7/C# F#7 | E/B | B7 | G#m A | E | E",
+    melody: ly`
+      b8 | e'8 dis'16 e'16 fis'4~ | fis'16 gis'16 gis'16 fis'16 gis'4~ | gis'16 a'16 a'16 gis'16 cis''8. b'16 | 
+      a'16 gis'16 dis'16 e'16 fis'4~ | fis'16 gis'16 gis'16 fis'16 e'4 | gis'16 a'16 fis'16 gis'16 a'16 b'16 gis'16 a'16 | cis''8 fis'4 gis'16 fis'16~ | 
+      fis'8 gis'16 fis'16 b'4 | gis'8 dis'16 e'16 fis'4~ | fis'16 gis'16 gis'16 fis'16 gis'4~ | gis'16 a'16 a'16 gis'16 cis''8. b'16 | 
+      a'16 gis'16 dis'16 e'16 fis'4~ | fis'16 gis'16 gis'16 fis'16 e'4 | b'16 cis''16 cis''16 b'16 a'16 b'16 gis'16 a'16 | dis''16 e''16 e''16 dis''16 cis''16 dis''16 bis'16 cis''16 | 
+      e''16 fis''16 dis''16 e''16 fis''16 gis''16 e''16 fis''16 | gis''4~ gis''16 fis''16 e''16 cis''16 | dis''4 e''16 dis''16 cis''16 gis'16 | b'4 cis''16 b'16 a'16 e'16 | 
+      gis'2 | e'4 r4 |`,
+  },
+  {
+    id: "chopin-fantaisie-impromptu-theme", title: "Fantaisie-Impromptu, đoạn giữa", source: "Frédéric Chopin, op. 66", country: "au-my", kind: "co-dien", key: "Db", meter: "4/4", tempo: 80, borrowed: "I'm Always Chasing Rainbows (Perry Como, 1945)", cut: 8,
+    chords: "Ab7 | Db | Ab7 Db/F | Ab Gb | Bb Bb7 | Ebm7 Gb | Db Eb7 | Ab Ab7 | Ab7 | Db | Ab7 Db/F | Ab Gb | Bb Bb7 | Ebm7 Gb | Db | Ab7/Db Db",
+    melody: ly`
+      aes'2 bes'8 aes'8 des''8 ees''8 | f''2 aes''2 | ges''4 f''4 ees''4 f''8. des''16 | aes'2 bes'2~ | 
+      bes'2 ces''8 bes'8 ees''8 f''8 | ges''4 f''4 ees''4 f''4 | des''2 f''4. ees''8 | ees''1 | 
+      aes'2 bes'8 aes'8 des''8 ees''8 | f''2 aes''2 | ges''4 f''4 ees''4 f''8. des''16 | aes'2 bes'2~ | 
+      bes'2 ces''8 bes'8 ees''8 f''8 | ges''4 f''4 ees''4 f''4 | des''2 f''4. ees''8 | ees''2 des''4 r4 |`,
+  },
+  {
+    id: "chopin-waltz-op64-2", title: "Waltz giọng Đô thăng thứ", source: "Frédéric Chopin, op. 64 số 2, chủ đề đầu", country: "au-my", kind: "co-dien", key: "C#m", meter: "3/4", tempo: 150, pickup: 1, also: "Waltz in C-sharp minor", cut: 16, tempo1: 96,
+    chords: "C#m | D#7 | G#7 | C#m | A/E | Cdim7/E | E | A | G#7 | C#m:2 F#m/C#:1 | B7 | E:2 A#dim/E:1 | G#m/D# | D#7 | G#7 | G#7 | C#m | D#7 | G#7 | C#m | A/E | Cdim7/E | E | A | G#7 | C#7 | F#7 | B7 | E7:2 Fdim7:1 | F#m6 | C#m/G#:2 G#7:1 | C#m",
+    melody: ly`
+      gis'4 | e''2. | dis''2. | r8 gis'8 a'8 r16 gis'16 dis''4 | 
+      r8 gis'8 a'8 r16 gis'16 cis''4 | cis''2. | bis'2. | r8 e'8 fis'8 r16 e'16 b'4 | 
+      r8 e'8 fis'8 r16 e'16 a'4 | a'2 gis'4~ | gis'8 gis'8 gis'8 a'8 a'8 ais'8 | cis''2 b'4~ | 
+      b'8 b'8 b'8 cis''8 cis''8 cisis''8 | cisis''8 dis''8 dis''8 gis''8 gis''8 fisis''8 | fisis''8 fis''8 fis''8 eis''8 eis''8 e''8 | e''8 dis''8 dis''8 cisis''8 cisis''8 cis''8 | 
+      cis''8 bis'8 bis'8 b'8 b'8 a'8 | e''2. | dis''2. | r8 gis'8 a'8 r16 gis'16 dis''4 | 
+      r8 gis'8 a'8 r16 gis'16 cis''4 | cis''2. | bis'2. | r8 e'8 fis'8 r16 e'16 b'4 | 
+      r8 e'8 fis'8 r16 e'16 a'4 | a'2 gis'4~ | gis'8 ais'8 ais'8 b'8 b'8 bis'8 | dis''2 cis''4~ | 
+      cis''8 fis'8 fis'8 gis'8 gis'8 a'8 | cis''2 b'4~ | b'8 a'8 gis'8 fis'8 e'8 fis'8 | fisis'8 gis'8 gis8 e'8 e'8 dis'8 | 
+      cis'4 r2 |`,
+  },
+  {
+    id: "brahms-hungarian-dance-5", title: "Vũ khúc Hungary số 5", source: "Johannes Brahms, chủ đề đầu", country: "au-my", kind: "co-dien", key: "Gm", meter: "2/4", tempo: 108, also: "Hungarian Dance No. 5", film: "The Great Dictator (1940)", tempo1: 66,
+    chords: "Gm | Gm | D7 | Gm | Cm | Gm | D7 | Gm | Gm | Gm | D7 | Gm | Eb Bb/D | Cm Bb | D7 | Gm",
+    melody: ly`
+      d'4. g'8 | bes'4. g'8 | fis'4. g'16 a'16 | g'2 | 
+      ees'4. f'16 g'16 | d'2 | c'16 bes16 bes16 a16 a8. d'16 | g2 | 
+      d'4. g'16 bes'16 | d''4. bes'8 | a'4. bes'16 c''16 | bes'2 | 
+      ees''16 f''16 g''16 ees''16 d''16 ees''16 f''16 d''16 | c''16 d''16 ees''16 c''16 bes'16 c''16 d''16 bes'16 | c''16 bes'16 bes'16 a'16 a'8. d''16 | g'4. r8 |`,
+  },
+  {
+    id: "vivaldi-summer-presto", title: "Mùa hè, chương 3", source: "Antonio Vivaldi, op. 8 số 2, Presto", country: "au-my", kind: "co-dien", key: "Gm", meter: "3/4", tempo: 132, also: "Summer, Bốn mùa, The Four Seasons, Storm", from: 2,
+    chords: "NC | NC | NC | NC | NC | NC | NC | NC | NC | D7 | Gm | Gm | Cm | Cm | Eb | Eb | Gm | D7 | Gm | Gm | D7 | D7 | Gm/D | D7 | D7 | D7 | Gm/D | D7 | Gm | Gm | Gm",
+    melody: ly`
+      g'16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 | f'16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 | ees'16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 | d'16 g16 g16 g16 g16 g16 g16 g16 g8 r8 | 
+      r2. | d''16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 | c''16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 | bes'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 | 
+      a'16 d'16 d'16 d'16 d'16 d'16 d'16 d'16 d'8 r8 | r16 d''16 c''16 bes'16 a'16 g'16 fis'16 e'16 d'16 c'16 bes16 a16 | g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 g16 | g16 g''16 f''16 ees''16 d''16 c''16 bes'16 a'16 g'16 f'16 ees'16 d'16 | 
+      c'16 c'16 c'16 c'16 c'16 c'16 c'16 c'16 c'16 c'16 c'16 c'16 | c'16 bes''16 a''16 g''16 f''16 ees''16 d''16 c''16 bes'16 a'16 g'16 f'16 | ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 ees'16 | ees'16 d'''16 c'''16 bes''16 a''16 g''16 fis''16 e''16 d''16 c''16 bes'16 a'16 | 
+      g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 | g'16 d'''16 c'''16 bes''16 a''16 g''16 fis''16 e''16 d''16 c''16 bes'16 a'16 | g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 g'16 | d''16 g'16 g'16 g'16 d''16 g'16 g'16 g'16 d''16 g'16 g'16 g'16 | 
+      d'16 a'16 bes'16 c''16 d''16 e''16 fis''16 g''16 a''8 r8 | r16 a'16 bes'16 c''16 d''16 e''16 fis''16 g''16 a''8 r8 | r16 bes'16 c''16 d''16 ees''16 fis''16 g''16 a''16 bes''8 r8 | r16 d''16 e''16 fis''16 g''16 a''16 bes''16 c'''16 d'''8 r8 | 
+      r16 d''16 e''16 fis''16 g''16 a''16 bes''16 c'''16 d'''8 r8 | r16 a'16 bes'16 c''16 d''16 e''16 fis''16 g''16 a''8 r8 | r16 bes'16 c''16 d''16 ees''16 fis''16 g''16 a''16 bes''8 r8 | r16 d''16 e''16 fis''16 g''16 a''16 bes''16 c'''16 d'''8 r8 | 
+      bes''16 g''16 d''16 bes'16 bes''16 g''16 d''16 bes'16 bes''16 g''16 d''16 bes'16 | d''16 bes'16 g'16 d'16 d''16 bes'16 g'16 d'16 d''16 bes'16 g'16 d'16 | g'16 d'16 bes16 g16 g'16 d'16 bes16 g16 g'4 |`,
+  },
+  {
     id: "macleod-heartbreaking", title: "Heartbreaking", source: "Kevin MacLeod, theo bản chép của Kaesi Green", country: "au-my", kind: "piano-moi", key: "Am", meter: "4/4", tempo: 75, licence: {"name":"CC BY 4.0","url":"https://creativecommons.org/licenses/by/4.0/","by":"Kevin MacLeod","page":"https://incompetech.com/music/royalty-free/faq.html"}, cut: 8,
     chords: "Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Am/E | E7sus4 | Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Esus4 | Am/E | Am | Am | Am/G | Am/G | F#m7b5 | F#m7b5 | Fmaj7 | E7sus4 | Am | Am",
     melody: ly`
