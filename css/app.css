@@ -290,6 +290,7 @@ button.danger { color: var(--bad); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 44px; padding: 8px 16px; border-radius: 22px; }
 .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: none; }
+.more-filters { display: none; }
 .sheet-tools { display: grid; gap: 10px; margin-bottom: 10px; }
 .search { width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
 .search::placeholder { color: var(--muted); opacity: 1; }
@@ -504,7 +505,14 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   h1 { font-size: 27px; }
   .home, .lesson, .listen, .path-page, .drills-page, .sheets-page, .settings-page, .sheet-view { padding: max(16px, env(safe-area-inset-top)) 16px 28px; }
   .sheet-filters { grid-template-columns: 1fr 1fr; }
-  .own-open { grid-template-columns: 1fr; }
+  .own-open { grid-template-columns: 1fr; margin-bottom: 14px; }
+  .sheets-page .page-top p, .sheet-about { display: none; }
+  .segments.two { margin-bottom: 12px; }
+  .chips { flex-wrap: nowrap; margin-inline: -16px; padding: 3px 16px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; }
+  .more-filters { display: block; justify-self: start; }
+  .sheet-filters:not(.open) { display: none; }
   .sheet-options .choice { flex: 1 1 100%; }
   .sheet-options .choice button { padding: 8px 6px; }
   .sheet-paper { margin-inline: -16px; border-radius: 0; padding: 14px 8px 4px; }

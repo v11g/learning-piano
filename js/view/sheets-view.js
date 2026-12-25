@@ -75,6 +75,8 @@ export function sheetsView(root, { query, rewrite }) {
       if (tab.id !== part && matches) there = { ...tab, matches, href: addressOf(target) };
     }
     for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.value === (filter.kieu ?? "")));
+    const picked = selects.filter(([select]) => select.value).length;
+    more.textContent = `Lọc theo ${selects.map(([, label]) => label.toLowerCase()).join(", ")}${picked ? ` (${picked} đang chọn)` : ""}`;
     list.replaceChildren(...(found.length
       ? groups(found, filter).map(([title, items]) => h("section.sheet-group", h("h2", title, h("small", ` ${items.length}`)), h("ul.sheets", items.map((item) => row(item, filter)))))
       : [h("p.none", "Không có bài nào khớp. Thử tên ngắn hơn, hoặc bỏ bớt một ô lọc."), there && h("p", h("a", { href: there.href }, `Xem ${there.matches} bài khớp ở ${there.name}`))].filter(Boolean)));
@@ -119,14 +121,18 @@ export function sheetsView(root, { query, rewrite }) {
     }
   } });
   const own = h("div.own-open", h("button", { type: "button", onclick: () => input.click() }, icon("open"), h("span", "Mở bản nhạc của bạn")), input,
-    h("p", `Tệp MusicXML hoặc MIDI. Tệp chỉ được đọc trong trình duyệt này, không gửi đi đâu.${isLasting() ? "" : " Trình duyệt đang không cho lưu, nên bản nhạc sẽ mất khi đóng trang."}`), answer);
+    h("p", `Tệp MusicXML hoặc MIDI, chỉ nằm trên máy bạn.${isLasting() ? "" : " Trình duyệt đang không cho lưu, nên bản nhạc sẽ mất khi đóng trang."}`), answer);
+  const filters = h("div.sheet-filters", selects.map(([select, label]) => h("label", h("span", label), select)));
+  // Khung hẹp: các ô chọn nằm sau một nút, để bài đầu tiên hiện ngay trong màn hình.
+  const more = h("button.more-filters", { type: "button", "aria-expanded": "false", onclick: () => more.setAttribute("aria-expanded", String(filters.classList.toggle("open"))) });
+  if (selects.some(([select]) => select.value)) more.click();
   const book = h("p.sheet-book", h("a", { href: SHEETS, target: "_blank", rel: "noopener" }, "Bản nhạc của cả lộ trình trong một tệp PDF"));
   root.replaceChildren(h("main.sheets-page",
     h("header.page-top", h("h1", "Bản nhạc"), h("p", "Chọn bài nào cũng được, không cần qua cấp. Xem, in, hoặc tập có chấm từng nốt.")),
     h("nav.segments.two", { "aria-label": "Phần của kho bản nhạc" }, tabs.map((tab) => tab.link)),
     h("p.sheet-about", ABOUT[part]),
     lesson ? book : own,
-    h("div.sheet-tools", field, h("div.chips", { role: "group", "aria-label": "Kiểu chơi" }, chips), h("div.sheet-filters", selects.map(([select, label]) => h("label", h("span", label), select)))),
+    h("div.sheet-tools", field, h("div.chips", { role: "group", "aria-label": "Kiểu chơi" }, chips), more, filters),
     h("div.sheet-status", count, reset),
     list));
   update();
