@@ -93,44 +93,76 @@ const loaded = async () => {
   for (let i = 0; i < 50 && /Đang mở kho/.test(app.textContent); i++) await new Promise((done) => setTimeout(done, 20));
 };
 
-test("kho bản nhạc: đủ mọi mục, tìm không cần gõ dấu, lọc và chia sẻ được bằng địa chỉ", async () => {
+test("kho bản nhạc: hai phần đủ mọi mục, tìm không cần gõ dấu, lọc và chia sẻ được bằng địa chỉ", async () => {
   await go("#/ban-nhac");
   await loaded();
   const rows = () => [...app.querySelectorAll(".sheets li")];
+  const ids = () => new Set(rows().map((r) => r.querySelector("a").getAttribute("href").split("/")[2]));
+  const tab = (name) => [...app.querySelectorAll(".segments a")].find((a) => a.textContent.startsWith(name));
+  const here = () => app.querySelector(".segments [aria-current]").textContent;
+  const chip = (name) => [...app.querySelectorAll(".chips button")].find((b) => b.textContent === name);
   const all = rows().length;
   const inPath = new Set(LESSONS.flatMap((l) => l.play.map(([id]) => id)));
-  const shown = new Set(rows().map((r) => r.querySelector("a").getAttribute("href").split("/")[2]));
-  for (const id of inPath) assert.ok(shown.has(id), id);
-  assert.ok(all > inPath.size);
-  const search = app.querySelector(".search");
-  const find = (text) => {
+  assert.match(here(), /^Nhạc mở rộng/);
+  for (const id of ids()) assert.ok(!inPath.has(id), id);
+  const type = (text) => {
+    const search = app.querySelector(".search");
     search.value = text;
     search.dispatchEvent(new window.Event("input"));
     return rows().length;
   };
-  assert.ok(find("beethoven") >= 1 && find("beethoven") < 20);
-  assert.equal(find("noi nay co anh"), 1);
-  assert.equal(find("weathering with you"), 1); // tìm theo phim
-  assert.ok(find("さくら") >= 1);
-  assert.equal(find("zzz"), 0);
+  assert.ok(type("beethoven") >= 1 && type("beethoven") < 20);
+  assert.equal(type("noi nay co anh"), 1);
+  assert.equal(type("weathering with you"), 1); // tìm theo phim
+  assert.ok(type("さくら") >= 1);
+  assert.equal(type("invention"), 0); // chỉ có ở phần kia thì chỉ sang đó
+  assert.match(app.querySelector(".sheet-list").textContent, /Xem 1 bài khớp ở Nhạc trong bài học/);
+  assert.equal(app.querySelector(".sheet-list a").getAttribute("href"), "#/ban-nhac?phan=bai-hoc&tim=invention");
+  assert.equal(type("zzz"), 0);
   assert.match(app.querySelector(".none").textContent, /Thử tên ngắn hơn/);
-  assert.equal(find(""), all);
-  const [level, country, kind] = app.querySelectorAll(".sheet-filters select");
-  const set = (select, value) => {
-    select.value = value;
-    select.dispatchEvent(new window.Event("change"));
-  };
-  set(country, "viet");
-  set(kind, "dan-ca");
-  assert.equal(rows().length, 8);
-  assert.equal(window.location.hash, "#/ban-nhac?nuoc=viet&loai=dan-ca");
-  set(level, "cao-cap");
-  assert.match(rows()[0].querySelector("a").getAttribute("href"), /\/3$/);
-  const [first] = rows();
-  await go(first.querySelector("a").getAttribute("href"));
-  assert.equal(app.querySelector(".lesson-top a").getAttribute("href"), "#/ban-nhac?cap=cao-cap&nuoc=viet&loai=dan-ca");
+  assert.equal(type(""), all);
+
+  // Kiểu chơi: ba nhóm cộng lại đủ, không bài nào bị bỏ sót
+  let sum = 0;
+  for (const name of ["Đệm hát", "Cổ điển", "Dân ca, bài hát xưa"]) {
+    chip(name).click();
+    assert.equal(chip(name).getAttribute("aria-pressed"), "true");
+    sum += rows().length;
+  }
+  assert.equal(sum, all);
+  chip("Đệm hát").click();
+  assert.equal(window.location.hash, "#/ban-nhac?kieu=dem-hat");
+  assert.ok(ids().has("lemon"));
+
+  await go(tab("Nhạc trong bài học").getAttribute("href"));
+  assert.equal(window.location.hash, "#/ban-nhac?phan=bai-hoc&kieu=dem-hat");
+  sum = 0;
+  for (const name of ["Đệm hát", "Cổ điển", "Dân ca, bài tập chung"]) {
+    chip(name).click();
+    sum += rows().length;
+  }
+  assert.equal(sum, inPath.size);
+  chip("Tất cả").click();
+  assert.deepEqual([...ids()].sort(), [...inPath].sort());
+  assert.match(rows()[0].textContent, /Bài \d/);
+  await go(rows()[0].querySelector("a").getAttribute("href"));
+  assert.equal(app.querySelector(".lesson-top a").getAttribute("href"), "#/ban-nhac?phan=bai-hoc");
+
+  // Địa chỉ cũ vẫn ra đúng bài
+  for (const [hash, name, size] of [["#/ban-nhac?nuoc=viet&loai=dan-ca", /^Nhạc mở rộng/, 8], ["#/ban-nhac?loai=nhac-moi&tim=lemon", /^Nhạc mở rộng/, 1], ["#/ban-nhac?loai=bai-tap&tim=nam not tay phai", /^Nhạc trong bài học/, 1]]) {
+    await go(hash);
+    assert.match(here(), name, hash);
+    assert.equal(rows().length, size, hash);
+  }
   await go("#/ban-nhac?nuoc=viet&loai=dan-ca");
-  assert.equal(rows().length, 8);
+  assert.equal(window.location.hash, "#/ban-nhac?nuoc=viet&kieu=khac");
+  const [level] = app.querySelectorAll(".sheet-filters select");
+  level.value = "cao-cap";
+  level.dispatchEvent(new window.Event("change"));
+  assert.match(rows()[0].querySelector("a").getAttribute("href"), /\/3$/);
+  await go(rows()[0].querySelector("a").getAttribute("href"));
+  assert.equal(app.querySelector(".lesson-top a").getAttribute("href"), "#/ban-nhac?cap=cao-cap&nuoc=viet&kieu=khac");
+  await go("#/ban-nhac?nuoc=viet&kieu=khac");
   [...app.querySelectorAll("button")].find((b) => b.textContent === "Xóa bộ lọc").click();
   assert.equal(rows().length, all);
 });
@@ -347,7 +379,7 @@ test("mỗi bài có trang trong tệp PDF, trang Bản nhạc và bài học d�
   const { SHEETS, SHEET_PAGES } = await import("../js/course/sheet-pages.js");
   assert.ok(existsSync(new URL(`../${SHEETS}`, import.meta.url)));
   assert.deepEqual(Object.keys(SHEET_PAGES).sort(), PIECES.map((p) => p.id).sort());
-  await go("#/ban-nhac");
+  await go("#/ban-nhac?phan=bai-hoc");
   await loaded();
   assert.ok(document.querySelector(`a[href="${SHEETS}"]`));
   await go("#/bai/elise");

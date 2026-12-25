@@ -285,6 +285,11 @@ button[aria-pressed="true"] { border-color: var(--right); color: var(--right); b
 .own-remove { margin-top: 10px; }
 .own-remove[hidden] { display: none; }
 button.danger { color: var(--bad); }
+.segments.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
+.sheet-about { margin-bottom: 14px; font-size: 15px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 44px; padding: 8px 16px; border-radius: 22px; }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: none; }
 .sheet-tools { display: grid; gap: 10px; margin-bottom: 10px; }
 .search { width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
 .search::placeholder { color: var(--muted); opacity: 1; }
@@ -306,7 +311,7 @@ button.text { border-color: transparent; background: none; text-decoration: unde
 .sheet-levels { flex: none; display: flex; gap: 4px; }
 .sheet-levels a { display: grid; place-items: center; min-width: 46px; min-height: 44px; padding: 0 6px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .sheet-levels a:hover { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
-.sheet-book { margin-top: 28px; }
+.sheet-book { margin-bottom: 18px; }
 
 /* ---------- Trang một bản nhạc ---------- */
 .sheet-view { max-width: 1160px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 56px max(24px, env(safe-area-inset-left)); }

@@ -13,7 +13,11 @@ import { TUNE_ABOUT, arrange } from "./tune.js";
 import { TUNES } from "./tunes.js";
 
 export const COUNTRIES = [["viet", "Việt Nam"], ["hoa", "Trung Quốc"], ["han", "Hàn Quốc"], ["nhat", "Nhật Bản"], ["au-my", "Âu Mỹ"]];
-export const KINDS = [["nhac-moi", "Nhạc mới"], ["nhac-phim", "Nhạc phim"], ["dan-ca", "Dân ca, bài hát xưa"], ["giang-sinh", "Giáng sinh"], ["co-dien", "Cổ điển"], ["bai-tap", "Bài tập và gam"], ["cua-ban", "Của bạn"]];
+export const KINDS = [["nhac-moi", "Nhạc mới"], ["nhac-phim", "Nhạc phim"], ["dan-ca", "Dân ca, bài hát xưa"], ["giang-sinh", "Giáng sinh"], ["co-dien", "Tác phẩm cổ điển"], ["bai-tap", "Bài tập và gam"], ["cua-ban", "Của bạn"]];
+/** Hai phần của kho: nhạc nằm trong bài học, và nhạc ngoài bài học. */
+export const PARTS = [["mo-rong", "Nhạc mở rộng"], ["bai-hoc", "Nhạc trong bài học"]];
+/** Kiểu chơi. Mỗi bài đúng một kiểu; "khac" gom phần còn lại, tên gọi tùy phần của kho. */
+export const STYLES = { "mo-rong": [["dem-hat", "Đệm hát"], ["co-dien", "Cổ điển"], ["khac", "Dân ca, bài hát xưa"]], "bai-hoc": [["dem-hat", "Đệm hát"], ["co-dien", "Cổ điển"], ["khac", "Dân ca, bài tập chung"]] };
 export const YEARS = [["2020", "Từ 2020"], ["2010", "2010 tới 2019"], ["2000", "2000 tới 2009"], ["1990", "1990 tới 1999"], ["truoc", "Trước 1990"]];
 export const LEVEL_IDS = LEVELS.map((l) => l.id);
 const FOLK = /Dân ca|Đồng dao|Giai điệu|Pierpont|Foster|Bayly|Mason|Gruber|Liliʻuokalani/;
@@ -29,7 +33,7 @@ const songs = [["viet", VIET], ["hoa", HOA], ["han", HAN], ["nhat", NHAT], ["au-
 })));
 const tunes = TUNES.map((tune) => ({
   type: "tune", id: tune.id, title: tune.title, also: tune.also, credit: tune.source, film: tune.film,
-  country: tune.country, kinds: [tune.kind, ...(tune.id === "shchedryk" ? ["giang-sinh"] : []), ...(tune.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: tune,
+  country: tune.country, kinds: [tune.kind, ...(tune.kind === "giang-sinh" ? ["dan-ca"] : []), ...(tune.id === "shchedryk" ? ["giang-sinh"] : []), ...(tune.film ? ["nhac-phim"] : [])], levels: LEVEL_IDS, data: tune,
 }));
 const lessonOf = new Map();
 for (const lesson of LESSONS) for (const [id] of lesson.play) if (!lessonOf.has(id)) lessonOf.set(id, lesson);
@@ -38,11 +42,14 @@ const pieces = PIECES.filter((piece) => lessonOf.has(piece.id)).map((piece) => (
   country: piece.source ? "au-my" : null, kinds: [!piece.source ? "bai-tap" : FOLK.test(piece.source) ? "dan-ca" : "co-dien", ...(/^(Silent Night|Jingle Bells)/.test(piece.title) ? ["giang-sinh"] : [])], levels: [lessonOf.get(piece.id).level], data: piece,
 }));
 
+/** Nhạc mới là phần đệm. Bài trong lộ trình theo nhánh của bài học; bài ở phần chung thì theo tác phẩm. */
+const styleOf = (item) => (item.type === "song" ? "dem-hat" : item.lesson?.branch ?? (item.kinds.includes("co-dien") ? "co-dien" : "khac"));
+const partOf = (item) => (item.type === "piece" ? "bai-hoc" : "mo-rong");
+
 /** Thứ tự: bài quen trước, bài tập sau cùng. */
-export const ITEMS = [...songs, ...tunes, ...pieces.filter((p) => p.credit), ...pieces.filter((p) => !p.credit)].map((item) => ({ ...item, era: yearOf(item.year ?? item.decade), key: keyOf(item) }));
+export const ITEMS = [...songs, ...tunes, ...pieces.filter((p) => p.credit), ...pieces.filter((p) => !p.credit)].map((item) => ({ ...item, part: partOf(item), style: styleOf(item), era: yearOf(item.year ?? item.decade), key: keyOf(item) }));
 const byId = new Map(ITEMS.map((item) => [item.id, item]));
 export const itemById = (id) => byId.get(id) ?? ownItem(id);
-export const countAll = () => ITEMS.length + ownItems().length;
 
 /** Bản mở đầu tiên của một bài ở một cấp. Bài chỉ có một vòng hợp âm ngắn thì mở luôn cả bài. */
 const isShort = (item) => item.type === "song" && new Set(Object.values(item.data.sections).map((s) => s.bars.join())).size < 3 && Object.values(item.data.sections).every((s) => s.bars.length < 9);
@@ -64,9 +71,19 @@ export function pieceOf(item, variant) {
 export const aboutOf = (item, { level }) => (item.type === "song" ? LEVEL_ABOUT : TUNE_ABOUT)[level];
 export { easyKey };
 
-/** @param {{tim?:string, cap?:string, nuoc?:string, loai?:string, nam?:string}} filter */
+/** @param {{phan?:string, tim?:string, kieu?:string, cap?:string, nuoc?:string, loai?:string, nam?:string}} filter */
 export function search(filter) {
   const words = plain(filter.tim ?? "").split(/\s+/).filter(Boolean);
-  return [...ownItems(), ...ITEMS].filter((item) => (!filter.cap || item.levels.includes(filter.cap)) && (!filter.nuoc || item.country === filter.nuoc)
+  return [...ownItems(), ...ITEMS].filter((item) => (!filter.phan || partOf(item) === filter.phan) && (!filter.kieu || item.style === filter.kieu) && (!filter.cap || item.levels.includes(filter.cap)) && (!filter.nuoc || item.country === filter.nuoc)
     && (!filter.loai || item.kinds.includes(filter.loai)) && (!filter.nam || item.era === filter.nam) && words.every((w) => item.key.includes(w)));
 }
+const STYLE_OF_KIND = { "nhac-moi": "dem-hat", "dan-ca": "khac", "co-dien": "co-dien" }; // trong nhạc mở rộng, ba loại này trùng với kiểu chơi
+/** Bộ lọc khi sang phần kia: bỏ những ô mà phần đó không có. Nhạc trong bài học không chia theo nước và năm. */
+export function filterFor(part, filter) {
+  const lesson = part === "bai-hoc";
+  if (!lesson && STYLE_OF_KIND[filter.loai]) filter = { ...filter, loai: undefined, kieu: STYLE_OF_KIND[filter.loai] }; // địa chỉ cũ: loai=nhac-moi, dan-ca, co-dien
+  return { ...filter, phan: part, nuoc: lesson ? undefined : filter.nuoc, nam: lesson ? undefined : filter.nam, loai: kindsOf(part).some(([id]) => id === filter.loai) ? filter.loai : undefined };
+}
+export const kindsOf = (part) => KINDS.filter(([id]) => (part === "bai-hoc" ? ["dan-ca", "giang-sinh", "co-dien", "bai-tap"] : ["nhac-phim", "giang-sinh", "cua-ban"]).includes(id));
+/** Địa chỉ không ghi phần (kể cả địa chỉ cũ) thì mở Nhạc mở rộng, trừ khi chỉ phần kia có bài khớp. */
+export const partFor = (filter) => (PARTS.some(([id]) => id === filter.phan) ? filter.phan : !search({ ...filter, phan: "mo-rong" }).length && search({ ...filter, phan: "bai-hoc" }).length ? "bai-hoc" : "mo-rong");

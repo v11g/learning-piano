@@ -141,7 +141,7 @@ Sau khi thêm hoặc sửa bài, tạo lại tệp PDF để in bằng `python3 
 
 ## Kho bản nhạc
 
-`#/ban-nhac` mở mọi bài, không khóa theo cấp, và chỉ được nạp khi vào trang. Bộ lọc nằm trong địa chỉ, ví dụ `#/ban-nhac?nuoc=viet&loai=nhac-moi`. Mỗi bài có trang riêng: `#/ban-nhac/lemon/3g` là bài Lemon, mức 3, giọng gốc; thêm `d` là đủ cả bài. Tập một bài trong kho không làm qua cấp nào.
+`#/ban-nhac` mở mọi bài, không khóa theo cấp, và chỉ được nạp khi vào trang. Kho chia hai phần: **Nhạc mở rộng** (`#/ban-nhac`) và **Nhạc trong bài học** (`#/ban-nhac?phan=bai-hoc`). Trong mỗi phần lọc được theo kiểu chơi: `kieu=dem-hat`, `kieu=co-dien`, hoặc `kieu=khac` cho dân ca, bài hát xưa và bài tập của phần chung. Bộ lọc nằm trong địa chỉ, ví dụ `#/ban-nhac?nuoc=viet&kieu=dem-hat`; địa chỉ cũ dùng `loai` vẫn mở đúng. Mỗi bài có trang riêng: `#/ban-nhac/lemon/3g` là bài Lemon, mức 3, giọng gốc; thêm `d` là đủ cả bài. Tập một bài trong kho không làm qua cấp nào.
 
 - `js/library/songs-*.js`: nhạc mới, chỉ có **vòng hợp âm từng đoạn**. `accompany.js` dựng phần đệm hai tay ba mức từ ba mẫu chung. Không chép giai điệu, lời, câu dạo hay bè trầm của bài hát còn bản quyền. Nguồn: [docs/nguon-hop-am.md](docs/nguon-hop-am.md).
 - `js/library/tunes.js`: giai điệu thuộc phạm vi công cộng. `tune.js` soạn hai tay ba mức. Nguồn và lý do được dùng: [docs/nguon-giai-dieu.md](docs/nguon-giai-dieu.md).
