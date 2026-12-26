@@ -392,13 +392,15 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .taps .tap { width: 18px; height: 18px; background: var(--good); box-shadow: 0 0 0 2px var(--paper); transition: opacity 0.3s; }
 .taps .early, .taps .late { background: #d9a300; }
 .taps .past { opacity: 0.25; }
-.beat-coach { min-height: 48px; margin-top: 12px; font-weight: 600; }
+.beat-coach { min-height: 48px; margin: 12px 0 10px; font-weight: 600; }
 .beat-coach[data-tone="good"] { color: var(--good); }
 .beat-coach[data-tone="wrong"] { color: var(--bad); }
 .beat-visual[data-mode="tap"] .beats, .beat-visual[data-mode="tap"] .beat-row { cursor: pointer; }
 .beat-input { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .beat-input > p { flex: 1 1 220px; font-size: 14px; color: var(--muted); }
 .beat-input .button, .beat-input button.primary { background: var(--paper); border-color: var(--line); color: var(--ink); }
+/* Điện thoại hẹp: thanh một phách chỉ vừa hình nốt và con số. */
+@media (max-width: 460px) { .block > small span { display: none; } }
 .playhead { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ink); opacity: 0; }
 .pieces { margin-top: 32px; }
 .pieces li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 10px; padding: 14px 20px; background: var(--paper); border-radius: 12px; }

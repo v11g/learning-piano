@@ -64,7 +64,7 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     const blocks = lengths.map((d) => {
       const size = Math.abs(d);
       const fill = h("i");
-      const node = h(`span.block${d < 0 ? ".rest" : ""}`, { style: `left:${place(at)};width:${place(size)}` }, fill, d > 0 && noteShape(d), h("small", `${size} phách`));
+      const node = h(`span.block${d < 0 ? ".rest" : ""}`, { style: `left:${place(at)};width:${place(size)}` }, fill, d > 0 && noteShape(d), h("small", String(size), h("span", " phách")));
       const block = { node, fill, start: at, size, sounds: d > 0 };
       at += size;
       return block;
@@ -77,7 +77,7 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     h("div.beat-line", h("span"), h("div.sky", { style: `height:${HIGH}px` }, arcs, next, ball)),
     h("div.beat-line", h("span"), h("div.numbers", numbers)),
     lines.map((l) => l.root),
-    h("div.beat-line", h("span.beat-name", "Bạn gõ"), taps));
+    h("div.beat-line", h("span.beat-name", "Bạn"), taps));
   const coach = h("p.beat-coach", { role: "status", "aria-live": "polite" });
   const listenButton = h("button", { type: "button", onclick: () => (mode === "listen" ? stop() : listen(chosen)) });
   const tapButton = h("button.primary", { type: "button", onclick: () => (mode === "tap" ? stop() : tapAlong()) });
@@ -213,7 +213,7 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     const result = verdict(offset);
     const at = (starts[hit.step] - zero) / BEAT;
     const bar = Math.floor(at / beats + 1e-6);
-    const node = h(`i.tap.${result}`, { style: `left:${place(at - bar * beats + offset / BEAT)}` });
+    const node = h(`i.tap.${result}`, { style: `left:max(-12px, ${place(at - bar * beats + offset / BEAT)})` }); // sớm ở phách 1 thì không đè lên tên hàng
     dots.push({ node, bar });
     taps.append(node);
     say({ good: "Đúng lúc", early: "Hơi sớm", late: "Hơi trễ" }[result], result === "good" ? "good" : "partial");
