@@ -1,5 +1,5 @@
 /** Các chặng của Trung cấp: phần chung, rồi hai nhánh. Cách viết giống course.js. */
-import { BOTH, LEFT, RIGHT, demo, ly, rhythm } from "./course-parts.js";
+import { BOTH, LEFT, RIGHT, beat, demo, ly } from "./course-parts.js";
 
 export const TRUNG_CAP_STAGES = [
   {
@@ -36,7 +36,7 @@ export const TRUNG_CAP_STAGES = [
         id: "pedal-noi", title: "Pedal nối",
         goal: "Tay xuống hợp âm mới, chân nhấc rồi nhấn lại ngay sau đó, tiếng không đứt và không đục.",
         look: [
-          rhythm("Chân luôn đi sau tay một chút: hợp âm mới vang lên rồi mới đổi pedal.", 8, [["Tay", [4, 4]], ["Pedal", [-0.35, 3.65, -0.35, 3.65]]]),
+          beat("Chân luôn đi sau tay một chút: hợp âm mới vang lên rồi mới đổi pedal.", 8, [["Tay", [4, 4]], ["Pedal", [-0.35, 3.65, -0.35, 3.65], "pedal"]], { bar: 4 }),
           demo("Nét gạch dưới khuông là lúc giữ pedal. Chỗ đứt là lúc nhấc chân.", { absolute: true, pedal: "2 2", R: ly`<e' g' c''>2 <f' a' c''> | <d' g' b'> <e' g' c''> |`, L: ly`c2 f, | g, c |` }),
         ],
         play: [["pedal-noi", BOTH], ["pedal-giai-dieu", BOTH]],
@@ -62,8 +62,8 @@ export const TRUNG_CAP_STAGES = [
         id: "dao-phach", title: "Móc đơn chấm và đảo phách",
         goal: "Giữ phách đều ở tay trái trong khi tay phải vào trước hoặc sau phách.",
         look: [
-          rhythm("Móc đơn chấm và móc kép: nốt ngắn vào sát phách kế, không kéo thành chùm ba.", 2, [["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]], ["Chấm, kép", [0.75, 0.25, 0.75, 0.25]]]),
-          rhythm("Đảo phách: nốt dài bắt đầu ở chữ “và”, giữ qua phách sau.", 4, [["Phách", [1, 1, 1, 1]], ["Đảo phách", [0.5, 1, 1, 0.5, 1]]]),
+          beat("Móc đơn chấm và móc kép: nốt ngắn vào sát phách kế, không kéo thành chùm ba.", 2, [["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]], ["Chấm, kép", [0.75, 0.25, 0.75, 0.25]]]),
+          beat("Đảo phách: nốt dài bắt đầu ở chữ “và”, giữ qua phách sau.", 4, [["Phách", [1, 1, 1, 1]], ["Đảo phách", [0.5, 1, 1, 0.5, 1]]]),
         ],
         play: [["cham-doi-kep", BOTH], ["dao-phach", BOTH]],
       },
@@ -121,7 +121,7 @@ export const TRUNG_CAP_STAGES = [
       {
         id: "nhip-day", title: "Nhịp đẩy và bossa nova",
         goal: "Hợp âm vào sớm nửa phách mà phách vẫn đứng yên.",
-        look: [rhythm("Bossa nova: tay trái chấm dôi đều, tay phải xen vào giữa.", 4, [["Tay phải", [1, -0.5, 0.5, -1, 0.5, -0.5]], ["Tay trái", [1.5, 0.5, 1.5, 0.5]]])],
+        look: [beat("Bossa nova: tay trái chấm dôi đều, tay phải xen vào giữa.", 4, [["Tay phải", [1, -0.5, 0.5, -1, 0.5, -0.5]], ["Tay trái", [1.5, 0.5, 1.5, 0.5]]], { together: true })],
         play: [["dem-don-nhip", BOTH], ["bossa", BOTH]],
       },
       {

@@ -1,5 +1,5 @@
 /** Các chặng của Cao cấp: phần chung, rồi hai nhánh. Cách viết giống course.js. */
-import { BOTH, LEFT, RIGHT, demo, ly, rhythm } from "./course-parts.js";
+import { BOTH, LEFT, RIGHT, beat, demo, ly } from "./course-parts.js";
 
 export const CAO_CAP_STAGES = [
   {
@@ -39,8 +39,8 @@ export const CAO_CAP_STAGES = [
         id: "da-nhip", title: "Hai chọi ba, bốn chọi ba",
         goal: "Mỗi tay chia phách một kiểu mà cả hai vẫn gặp nhau ở đầu phách.",
         look: [
-          rhythm("Hai chọi ba: nốt móc đơn thứ hai rơi đúng giữa nốt hai và nốt ba của chùm ba.", 2, [["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]]]),
-          rhythm("Bốn chọi ba: chỉ nốt đầu trùng nhau. Tập từng tay cho đều rồi mới ghép.", 2, [["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]], ["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]]]),
+          beat("Hai chọi ba: nốt móc đơn thứ hai rơi đúng giữa nốt hai và nốt ba của chùm ba.", 2, [["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]]], { together: true }),
+          beat("Bốn chọi ba: chỉ nốt đầu trùng nhau. Tập từng tay cho đều rồi mới ghép.", 2, [["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]], ["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]]], { together: true }),
         ],
         play: [["ba-choi-hai", BOTH], ["hai-choi-ba", BOTH], ["bon-choi-ba", BOTH]],
       },
@@ -162,7 +162,7 @@ export const CAO_CAP_STAGES = [
         look: [demo("Tay trái nhảy từ nốt trầm lên hai hợp âm, pedal giữ cả ba.", { absolute: true, key: "Eb", time: "12/8", tempo: 40, pedal: "4. 4. 4. 4.", L: ly`es,8 <g es'> <bes es' g'> es <as d'> <ces' d' as'> es, <g es'> <bes es' g'> d, <g es'> <bes es' g'> |` })],
         play: [["nocturne", BOTH]],
       },
-      { id: "debussy", title: "Debussy: Clair de lune, phần mở đầu", goal: "Rất nhẹ, không vội. Số 2 trên nhóm nốt là hai nốt chia đều ba móc đơn.", look: [rhythm("Chùm hai trong nhịp 9/8: hai nốt chiếm chỗ của ba.", 9, [["Móc đơn", [1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Chùm hai", [1.5, 1.5, 1.5, 1.5, 1.5, 1.5]]])], play: [["clair-de-lune", BOTH]] },
+      { id: "debussy", title: "Debussy: Clair de lune, phần mở đầu", goal: "Rất nhẹ, không vội. Số 2 trên nhóm nốt là hai nốt chia đều ba móc đơn.", look: [beat("Chùm hai trong nhịp 9/8: hai nốt chiếm chỗ của ba.", 9, [["Móc đơn", [1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Chùm hai", [1.5, 1.5, 1.5, 1.5, 1.5, 1.5]]], { unit: 8, group: 3 })], play: [["clair-de-lune", BOTH]] },
     ],
   },
 ];

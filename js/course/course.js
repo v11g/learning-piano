@@ -1,13 +1,13 @@
 /**
  * Lộ trình học. Mỗi bài có:
- *   look  hình minh họa có tiếng: demo (khuông nhạc + phím đàn), rhythm (độ dài nốt) hoặc beat (độ dài nốt, bóng nảy, gõ theo)
+ *   look  hình minh họa có tiếng: demo (khuông nhạc + phím đàn), beat (độ dài nốt, bóng nảy, gõ theo)
  *   play  các mục tập, theo id trong pieces.js; `hands` là cách tập đề nghị theo thứ tự
  *   ears  các bài luyện nghe, theo id trong EARS
  *   also  bài của nhánh kia nên xem kèm: [id, lý do]
  * Chặng có `branch` thuộc một trong hai nhánh, không có thì thuộc phần chung. `level` là cấp, mặc định Sơ cấp. Số bài tính theo thứ tự trong tệp này,
  * nên chặng mới thêm vào cuối để số bài đã in ra giấy không đổi.
  */
-import { BOTH, LEFT, RIGHT, beat, demo, ly, rhythm } from "./course-parts.js";
+import { BOTH, LEFT, RIGHT, beat, demo, ly } from "./course-parts.js";
 import { TRUNG_CAP_STAGES } from "./course-trung-cap.js";
 import { CAO_CAP_STAGES } from "./course-cao-cap.js";
 
@@ -46,7 +46,7 @@ export const STAGES = [
       {
         id: "do-dai-not", title: "Nốt đen, nốt trắng, nốt tròn", names: true,
         goal: "Giữ đúng 1, 2 và 4 phách.",
-        look: [beat("Nốt tròn dài bằng hai nốt trắng, bằng bốn nốt đen.", 4, [["Tròn", [4]], ["Trắng", [2, 2]], ["Đen", [1, 1, 1, 1]]])],
+        look: [beat("Nốt tròn dài bằng hai nốt trắng, bằng bốn nốt đen.", 4, [["Tròn", [4]], ["Trắng", [2, 2]], ["Đen", [1, 1, 1, 1]]], { first: 2 })],
         play: [["ba-truong-do", RIGHT], ["mary-phai", RIGHT]],
       },
       {
@@ -58,7 +58,7 @@ export const STAGES = [
       {
         id: "nhip-ba", title: "Nhịp 3/4 và dấu lặng", names: true,
         goal: "Đếm ba phách một ô, nhấc tay ở dấu lặng.",
-        look: [rhythm("Một ô 3/4 có ba phách. Dấu chấm cộng thêm nửa độ dài: trắng chấm là 3 phách.", 3, [["Trắng chấm", [3]], ["Trắng, lặng", [2, -1]], ["Đen", [1, 1, 1]]])],
+        look: [beat("Một ô 3/4 có ba phách. Dấu chấm cộng thêm nửa độ dài: trắng chấm là 3 phách.", 3, [["Trắng chấm", [3]], ["Trắng, lặng", [2, -1]], ["Đen", [1, 1, 1]]], { first: 2 })],
         play: [["nhip-ba-phai", RIGHT], ["nhip-ba-trai", LEFT]],
       },
     ],
@@ -81,13 +81,13 @@ export const STAGES = [
       {
         id: "moc-don", title: "Nốt móc đơn",
         goal: "Chia đều một phách thành hai.",
-        look: [rhythm("Đếm: 1 và 2 và 3 và 4 và. Phách không nhanh lên, chỉ có nhiều nốt hơn.", 4, [["Đen", [1, 1, 1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]]])],
+        look: [beat("Đếm: 1 và 2 và 3 và 4 và. Phách không nhanh lên, chỉ có nhiều nốt hơn.", 4, [["Đen", [1, 1, 1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]]])],
         play: [["moc-don", RIGHT], ["chay-moc-don", BOTH]],
       },
       {
         id: "cham-doi", title: "Nốt đen chấm dôi",
         goal: "Chơi mẫu dài, ngắn: một phách rưỡi rồi nửa phách.",
-        look: [rhythm("Móc đơn vào đúng chữ “và” của phách 2.", 4, [["Đếm", [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], ["Đen chấm, móc", [1.5, 0.5, 2]]])],
+        look: [beat("Móc đơn vào đúng chữ “và” của phách 2.", 4, [["Đếm", [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], ["Đen chấm, móc", [1.5, 0.5, 2]]])],
         play: [["cham-doi", RIGHT], ["ode-du", BOTH]],
       },
       {
@@ -188,7 +188,7 @@ export const STAGES = [
       {
         id: "nhip-sau-tam", title: "Nhịp 6/8",
         goal: "Cảm hai phách lớn, mỗi phách ba móc đơn.",
-        look: [rhythm("Đếm 1 2 3 4 5 6, nhấn vào 1 và 4.", 6, [["Móc đơn", [1, 1, 1, 1, 1, 1]], ["Đen, móc", [2, 1, 2, 1]], ["Đen chấm", [3, 3]]])],
+        look: [beat("Đếm 1 2 3 4 5 6, nhấn vào 1 và 4.", 6, [["Móc đơn", [1, 1, 1, 1, 1, 1]], ["Đen, móc", [2, 1, 2, 1]], ["Đen chấm", [3, 3]]], { unit: 8, group: 3 })],
         play: [["sau-tam", RIGHT], ["row", BOTH]],
       },
     ],
@@ -205,7 +205,7 @@ export const STAGES = [
       {
         id: "pedal", title: "Pedal vang",
         goal: "Thay pedal ngay sau khi hợp âm mới vang lên.",
-        look: [rhythm("Tay bấm hợp âm trước, chân nhả rồi nhấn lại liền sau đó.", 8, [["Tay", [2, 2, 2, 2]], ["Pedal", [-0.25, 1.85, -0.15, 1.85, -0.15, 1.85, -0.15, 1.75]]])],
+        look: [beat("Tay bấm hợp âm trước, chân nhả rồi nhấn lại liền sau đó.", 8, [["Tay", [2, 2, 2, 2]], ["Pedal", [-0.25, 1.85, -0.15, 1.85, -0.15, 1.85, -0.15, 1.75], "pedal"]], { bar: 4 })],
         play: [["pedal", BOTH], ["silent-night", BOTH]],
         also: [["the-dao", "Bài tập pedal dùng hợp âm ở thể đảo."]],
       },
@@ -223,7 +223,7 @@ export const STAGES = [
       {
         id: "moc-kep", title: "Nốt móc kép",
         goal: "Bốn nốt đều nhau trong một phách.",
-        look: [rhythm("Bốn móc kép bằng hai móc đơn, bằng một nốt đen.", 2, [["Đen", [1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]], ["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]]])],
+        look: [beat("Bốn móc kép bằng hai móc đơn, bằng một nốt đen.", 2, [["Đen", [1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]], ["Móc kép", [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]]])],
         play: [["moc-kep", BOTH]],
       },
       {
@@ -234,7 +234,7 @@ export const STAGES = [
       {
         id: "chum-ba", title: "Chùm ba và hợp âm rải",
         goal: "Ba nốt đều nhau trong một phách.",
-        look: [rhythm("Chùm ba chia một phách làm ba, có số 3 trên nhóm nốt.", 2, [["Đen", [1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]], ["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]]])],
+        look: [beat("Chùm ba chia một phách làm ba, có số 3 trên nhóm nốt.", 2, [["Đen", [1, 1]], ["Móc đơn", [0.5, 0.5, 0.5, 0.5]], ["Chùm ba", [1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3, 1 / 3]]])],
         play: [["chum-ba", BOTH]],
         also: [["the-dao", "Hợp âm G ở đây bắt đầu từ Si."]],
       },

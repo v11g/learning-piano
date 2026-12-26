@@ -10,10 +10,9 @@ import { h, icon } from "./dom.js";
 import { inputBar } from "./input-bar.js";
 import { release, takeOver } from "./visuals.js";
 
-const BEAT = 0.8; // giây một phách
-const BARS = 2; // số ô nhịp mỗi lượt
-const LOW = 50, HIGH = 84; // độ cao của cú nảy, điểm ảnh; cú rơi vào phách 1 cao hơn
-const NEAR = 0.45; // một cái gõ thuộc về nốt gần nhất trong khoảng này (phách)
+const LOW = 50, HIGH = 84; // độ cao của cú nảy, điểm ảnh; cú rơi vào phách mạnh cao hơn
+const REACH = 0.45; // một cái gõ thuộc về nốt gần nhất trong khoảng này (phách)
+const ROOM = 0.22; // hai nốt sát nhau nhất cách nhau ít nhất chừng này giây, không thì chậm lại
 
 const SVG = "http://www.w3.org/2000/svg";
 function shape(tag, attributes, ...children) {
@@ -22,71 +21,155 @@ function shape(tag, attributes, ...children) {
   node.append(...children);
   return node;
 }
-/** Hình nốt nhạc theo số phách: đen đặc, trắng rỗng có đuôi, tròn rỗng không đuôi. */
-function noteShape(beats) {
-  const whole = beats >= 4;
-  const head = shape("ellipse", { cx: 9, cy: 25, rx: whole ? 7.2 : 6, ry: whole ? 4.8 : 4.4, transform: whole ? "" : "rotate(-22 9 25)", class: beats >= 2 ? "hollow" : "solid" });
-  return shape("svg", { viewBox: whole ? "0 9 18 32" : "0 0 18 32", class: "note-shape", "aria-hidden": "true" }, head, ...(whole ? [] : [shape("path", { d: "M14.6 23V3" })]));
+/** Hình nốt theo độ dài tính bằng nốt đen: đầu rỗng hay đặc, đuôi, móc, chấm. */
+function noteShape(length) {
+  const plain = [4, 2, 1, 0.5, 0.25].find((v) => length >= v - 1e-6) ?? 0.25;
+  const dotted = length > plain * 1.4;
+  const whole = plain === 4;
+  const flags = plain === 0.5 ? 1 : plain === 0.25 ? 2 : 0;
+  const wide = dotted || flags;
+  return shape("svg", { viewBox: `0 ${whole ? 9 : 0} ${wide ? 23 : 18} 32`, class: `note-shape${wide ? " wide" : ""}`, "aria-hidden": "true" },
+    shape("ellipse", { cx: 9, cy: 25, rx: whole ? 7.2 : 6, ry: whole ? 4.8 : 4.4, transform: whole ? "" : "rotate(-22 9 25)", class: plain >= 2 ? "hollow" : "solid" }),
+    ...(whole ? [] : [shape("path", { d: "M14.6 23V3" })]),
+    ...Array.from({ length: flags }, (_, i) => shape("path", { d: `M14.6 ${3 + i * 6}c1 4.500 6 5 4.600 11` })),
+    ...(dotted ? [shape("circle", { cx: 19.5, cy: 25, r: 2.2, class: "solid" })] : []));
 }
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+const whole = (value) => near(value, Math.round(value));
+const FRACTIONS = [[1 / 4, "¼"], [1 / 3, "⅓"], [1 / 2, "½"], [3 / 4, "¾"], [3 / 2, "1½"]];
+const sizeText = (size) => FRACTIONS.find(([v]) => near(v, size))?.[1] ?? String(size);
 
-/** Lệch chừng này giây vẫn là đúng lúc. */
-export const onTime = (beat) => Math.min(0.13, Math.max(0.08, beat * 0.15));
+/** Lệch chừng này giây vẫn là đúng lúc; `gap` là khoảng cách hai nốt sát nhau nhất. */
+export const onTime = (gap) => Math.min(0.13, Math.max(0.06, gap * 0.3));
 
 /**
  * Xếp mỗi cái gõ vào nốt gần nhất.
  * @param {number[]} starts lúc các nốt bắt đầu (giây)
+ * @param {number} reach xa hơn chừng này giây thì không thuộc nốt nào
  * @returns {{step:number, offset:number}|null} null là gõ thừa
  */
-export function placeTap(starts, taken, time, beat) {
+export function placeTap(starts, taken, time, reach) {
   let best = null;
   starts.forEach((start, step) => {
     const offset = time - start;
-    if (!taken.has(step) && Math.abs(offset) <= beat * NEAR && (!best || Math.abs(offset) < Math.abs(best.offset))) best = { step, offset };
+    if (!taken.has(step) && Math.abs(offset) <= reach && (!best || Math.abs(offset) < Math.abs(best.offset))) best = { step, offset };
   });
   return best;
 }
 
-/** @param {{caption:string, beats:number, rows:[string, number[]][], first?:number}} spec */
-export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
+/** Ghép hai hàng thành một: mỗi chỗ có nốt là một thanh, `hands` cho biết hàng nào đánh. */
+export function mixRows(rows, beats) {
+  const hits = [];
+  rows.forEach((lengths, hand) => {
+    let at = 0;
+    for (const d of lengths) {
+      if (d > 0) {
+        const same = hits.find((hit) => near(hit.start, at));
+        if (same) same.hands.push(hand);
+        else hits.push({ start: at, hands: [hand] });
+      }
+      at += Math.abs(d);
+    }
+  });
+  hits.sort((a, b) => a.start - b.start);
+  return hits.map((hit, i) => ({ ...hit, size: (hits[i + 1]?.start ?? beats) - hit.start }));
+}
+
+/**
+ * @param {object} spec
+ * @param {number} spec.beats số đếm trong hình
+ * @param {[string, number[], string?][]} spec.rows tên, độ dài từng nốt (số âm là lặng); "pedal" là hàng của chân, chỉ để xem
+ * @param {number} [spec.unit] nốt ứng với một số đếm: 4 là nốt đen, 8 là móc đơn (nhịp 6/8, 9/8)
+ * @param {number} [spec.bar] số đếm trong một ô nhịp
+ * @param {number} [spec.group] cứ bấy nhiêu số đếm lại có một phách mạnh
+ * @param {boolean} [spec.together] hai hàng là hai tay: thêm hàng Ghép
+ * @param {number} [spec.first] hàng được chọn sẵn
+ * @param {{input?:boolean}} [options] có kèm nút micro và đàn điện không
+ */
+export function beatVisual({ caption, beats, rows, unit = 4, bar = beats, group = bar, together = false, first = 0 }, { input: withInput = true } = {}) {
   const controller = new AbortController();
   const { signal } = controller;
   const place = (at) => `${(100 * at) / beats}%`;
+  const strong = (i) => i % group === 0;
 
   // ---------- hình ----------
 
   const arcs = shape("svg", { class: "arcs", viewBox: `0 0 ${beats * 100} ${HIGH}`, preserveAspectRatio: "none", "aria-hidden": "true" },
-    ...Array.from({ length: beats }, (_, i) => shape("path", { d: `M${i * 100} ${HIGH}Q${i * 100 + 50} ${HIGH - 2 * (i === beats - 1 ? HIGH - 4 : LOW)} ${i * 100 + 100} ${HIGH}` })));
+    ...Array.from({ length: beats }, (_, i) => shape("path", { d: `M${i * 100} ${HIGH}Q${i * 100 + 50} ${HIGH - 2 * (strong(i + 1) ? HIGH - 4 : LOW)} ${i * 100 + 100} ${HIGH}` })));
   const ball = h("i.ball");
   const next = h("i.ball"); // bóng của ô sau, vào từ mép trái khi bóng này ra ở mép phải
-  const numbers = Array.from({ length: beats }, (_, i) => h(`b${i === 0 ? ".first" : ""}`, { style: `left:${place(i)}` }, String(i + 1)));
-  const lines = rows.map(([name, lengths], r) => {
+  const numbers = Array.from({ length: beats }, (_, i) => h(`b${strong(i) ? ".first" : ""}`, { style: `left:${place(i)}` }, String((i % bar) + 1)));
+  const axis = h("div.numbers", numbers);
+
+  let index = 0;
+  const lines = rows.map(([name, lengths, kind], r) => {
+    const pedal = kind === "pedal";
     let at = 0;
+    const tuplets = []; // chùm ba, hoặc chùm hai trong nhịp ba móc đơn
     const blocks = lengths.map((d) => {
       const size = Math.abs(d);
+      const count = unit === 4 && whole(size * 3) && !whole(size) ? 3 : unit === 8 && near(size, 1.5) ? 2 : 0;
+      if (count && d > 0) {
+        const last = tuplets[tuplets.length - 1];
+        if (last && last.notes < count) {
+          last.notes++;
+          last.size += size;
+        } else tuplets.push({ start: at, size, notes: 1, count });
+      }
       const fill = h("i");
-      const node = h(`span.block${d < 0 ? ".rest" : ""}`, { style: `left:${place(at)};width:${place(size)}` }, fill, d > 0 && noteShape(d), h("small", String(size), h("span", " phách")));
-      const block = { node, fill, start: at, size, sounds: d > 0 };
+      const text = pedal ? (d > 0 ? "nhấn giữ" : "") : d < 0 ? "lặng" : [sizeText(size), unit === 4 && h("span", " phách")];
+      const node = h(`span.block${d < 0 ? ".rest" : ""}`, { style: `left:${place(at)};width:${place(size)}` }, fill,
+        d > 0 && !pedal && noteShape(count ? 0.5 : (size * 4) / unit), h("small", {}, ...[text].flat()));
+      const block = { node, fill, start: at, size, sounds: d > 0, hands: [r] };
       at += size;
       return block;
     });
-    const root = h("button.beat-row", { type: "button", "aria-label": `Nghe hàng ${name}`, onclick: () => mode !== "tap" && listen(r) }, h("span.beat-name", name), h("span.lane", blocks.map((b) => b.node)));
-    return { root, blocks, name };
+    return line(name, blocks, { pedal, hand: together ? r : null, tuplets });
   });
+  if (together) {
+    const blocks = mixRows(rows.map((row) => row[1]), beats).map((hit) => {
+      const fill = h("i");
+      const node = h(`span.block.${hit.hands.length > 1 ? "both" : hit.hands[0] ? "left" : "right"}`, { style: `left:${place(hit.start)};width:${place(hit.size)}` }, fill);
+      return { ...hit, node, fill, sounds: true };
+    });
+    lines.push(line("Ghép", blocks, { mix: true, hand: null, tuplets: [] }));
+  }
+  function line(name, blocks, { pedal = false, mix = false, hand, tuplets }) {
+    const r = index++;
+    const lane = h("span.lane", blocks.map((b) => b.node),
+      tuplets.map((t) => h("span.tuplet", { style: `left:${place(t.start)};width:${place(t.size)}` }, h("b", String(t.count)))));
+    const classes = `${pedal ? ".pedal" : ""}${hand === 0 ? ".right" : hand === 1 ? ".left" : ""}${tuplets.length ? ".has-tuplets" : ""}`;
+    const root = pedal ? h(`div.beat-row${classes}`, h("span.beat-name", name), lane)
+      : h(`button.beat-row${classes}`, { type: "button", "aria-label": `Nghe hàng ${name}`, onclick: () => mode !== "tap" && listen(r) }, h("span.beat-name", name), lane);
+    return { root, blocks, name, pedal, mix, gap: gapOf(blocks) };
+  }
+  function gapOf(blocks) {
+    const at = blocks.filter((b) => b.sounds).map((b) => b.start);
+    return Math.min(...at.map((start, i) => (at[i + 1] ?? beats + at[0]) - start));
+  }
+
+  // Cả hình chung một tốc độ để thấy phách không nhanh lên; riêng hàng Ghép dày nốt hơn nên được chậm lại.
+  const foot = lines.some((l) => l.pedal);
+  const played = lines.filter((l) => !l.pedal && !l.mix);
+  const base = Math.max(unit === 8 ? 0.5 : beats > 4 ? 0.6 : 0.8, ROOM / Math.min(...played.map((l) => l.gap)));
+  const seconds = (l) => (l.mix ? Math.max(base, ROOM / l.gap) : base);
+
   const taps = h("div.lane.taps");
   const stage = h("div.beats", { tabindex: "-1" },
     h("div.beat-line", h("span"), h("div.sky", { style: `height:${HIGH}px` }, arcs, next, ball)),
-    h("div.beat-line", h("span"), h("div.numbers", numbers)),
+    h("div.beat-line", h("span"), axis),
     lines.map((l) => l.root),
     h("div.beat-line", h("span.beat-name", "Bạn"), taps));
   const coach = h("p.beat-coach", { role: "status", "aria-live": "polite" });
   const listenButton = h("button", { type: "button", onclick: () => (mode === "listen" ? stop() : listen(chosen)) });
   const tapButton = h("button.primary", { type: "button", onclick: () => (mode === "tap" ? stop() : tapAlong()) });
-  const input = inputBar({ compact: true });
+  const input = withInput ? inputBar({ compact: true }) : null;
   const root = h("figure.visual.beat-visual", h("figcaption", caption), stage, coach, h("div.row", tapButton, listenButton),
-    h("div.beat-input", h("p", "Muốn gõ bằng đàn thật thì bật micro hoặc nối đàn điện."), input));
+    input && h("div.beat-input", h("p", "Muốn gõ bằng đàn thật thì bật micro hoặc nối đàn điện."), input));
 
   let mode = null; // null | "listen" | "tap"
   let chosen = first;
+  let beat = base, loops = 2, reach = 0; // giây một phách, số lượt, và tầm của một nốt khi gõ theo
   let zero = 0, frame = 0, starts = [], taken = new Map(), extra = 0, lastTap = -1, dots = [];
 
   const say = (text, tone = "") => {
@@ -97,23 +180,37 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     tapButton.replaceChildren(icon(mode === "tap" ? "stop" : "play"), h("span", mode === "tap" ? "Dừng" : "Gõ theo"));
     listenButton.replaceChildren(icon(mode === "listen" ? "stop" : "ear"), h("span", mode === "listen" ? "Dừng" : "Nghe mẫu"));
   }
+  /** Những hàng chuyển động cùng hàng được chọn: hàng của chân, và cả hai tay khi đang ghép. */
+  const active = () => lines.filter((l, i) => i === chosen || l.pedal || lines[chosen].mix);
   function choose(row) {
     chosen = row;
-    lines.forEach((l, i) => {
-      l.root.classList.toggle("chosen", i === row);
+    beat = seconds(lines[row]);
+    loops = Math.max(2, Math.round(7 / (beats * beat)));
+    reach = Math.min(beat * REACH, (beat * lines[row].gap) / 2);
+    const moving = active();
+    lines.forEach((l) => {
+      l.root.classList.toggle("chosen", moving.includes(l));
       l.blocks.forEach((b) => (b.fill.style.transform = "scaleX(0)"));
     });
     dots = [];
     taps.replaceChildren(...lines[row].blocks.filter((b) => b.sounds).map((b) => h("i.target", { style: `left:${place(b.start)}` })));
+    // Giữa hai số đếm: chữ “và” ở nửa phách, vạch nhỏ ở những chỗ chia khác.
+    const parts = moving.filter((l) => !l.pedal).flatMap((l) => l.blocks.map((b) => b.start % 1)).filter((p) => !whole(p));
+    const splits = new Set();
+    if (parts.some((p) => whole(p * 2) || whole(p * 4))) splits.add(1 / 2);
+    if (parts.some((p) => whole(p * 4) && !whole(p * 2))) splits.add(1 / 4).add(3 / 4);
+    if (parts.some((p) => whole(p * 3))) splits.add(1 / 3).add(2 / 3);
+    axis.querySelectorAll(".part").forEach((node) => node.remove());
+    for (let i = 0; i < beats; i++) for (const part of splits) axis.append(h(`span.part${part === 1 / 2 && unit === 4 ? "" : ".tick"}`, { style: `left:${place(i + part)}` }, part === 1 / 2 && unit === 4 ? "và" : ""));
   }
 
   /** Vẽ thời điểm `at` (phách, tính từ nốt đầu; âm là đang đếm vào). */
   function draw(at, playing) {
-    const beat = Math.floor(at);
-    const part = at - beat;
-    const here = ((beat % beats) + beats) % beats;
+    const count = Math.floor(at);
+    const part = at - count;
+    const here = ((count % beats) + beats) % beats;
     const last = here === beats - 1;
-    const y = -(last ? HIGH - 4 : LOW) * 4 * part * (1 - part);
+    const y = -(strong(here + 1) ? HIGH - 4 : LOW) * 4 * part * (1 - part);
     const squash = playing ? 1 - 0.28 * Math.exp(-part * 14) : 1;
     ball.style.left = place(here + part);
     next.style.left = place(part - 1);
@@ -124,7 +221,7 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     next.style.opacity = turn;
     numbers.forEach((n, i) => n.classList.toggle("on", playing && i === here));
     const inBar = here + part;
-    for (const b of lines[chosen].blocks) {
+    for (const b of active().flatMap((l) => l.blocks)) {
       const done = !playing || at < 0 ? 0 : Math.min(1, Math.max(0, (inBar - b.start) / b.size));
       b.fill.style.transform = `scaleX(${done.toFixed(3)})`;
     }
@@ -137,14 +234,14 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     takeOver(stop);
     mode = kind;
     root.dataset.mode = kind;
-    zero = now() + 0.15 + lead * BEAT;
-    for (let i = -lead; i < BARS * beats; i++) playClick(zero + i * BEAT, i % beats === 0);
+    zero = now() + 0.15 + lead * beat;
+    for (let i = -lead; i < loops * beats; i++) playClick(zero + i * beat, strong(i));
     buttons();
     const run = () => {
-      const at = (now() - zero) / BEAT;
+      const at = (now() - zero) / beat;
       if (kind === "tap") tick(at);
-      if (at >= BARS * beats + (kind === "tap" ? NEAR : 0)) return finish(kind);
-      draw(Math.min(at, BARS * beats - 0.001), true);
+      if (at >= loops * beats + (kind === "tap" ? reach / beat : 0)) return finish(kind);
+      draw(Math.min(at, loops * beats - 0.001), true);
       frame = requestAnimationFrame(run);
     };
     frame = requestAnimationFrame(run);
@@ -162,9 +259,17 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     }
     if (signal.aborted || mode) return;
     begin("listen", 0);
-    for (let bar = 0; bar < BARS; bar++) for (const b of lines[row].blocks) if (b.sounds) playNote({ midi: 67, at: zero + (bar * beats + b.start) * BEAT, duration: b.size * BEAT * 0.92 });
-    hub.mute(zero, zero + BARS * beats * BEAT);
-    say("Bóng chạm đất là một phách. Nốt giữ tới khi thanh đầy.");
+    const { blocks, mix } = lines[row];
+    for (let loop = 0; loop < loops; loop++) {
+      for (const b of blocks.filter((x) => x.sounds)) {
+        const at = zero + (loop * beats + b.start) * beat;
+        // Có pedal thì tiếng ngân tới khi chân nhả, tức là sang hợp âm sau một chút.
+        const duration = b.size * beat * 0.92 + (foot ? 0.2 : 0);
+        for (const hand of mix ? b.hands : [2]) playNote({ midi: [76, 60, 67][hand], at, duration });
+      }
+    }
+    hub.mute(zero, zero + loops * beats * beat);
+    say(foot ? "Nhìn chỗ thanh của chân hở ra: nhả rồi nhấn lại ngay sau khi tay bấm." : mix ? "Tay phải là tiếng cao, tay trái là tiếng trầm." : "Bóng chạm đất là một phách. Nốt giữ tới khi thanh đầy.");
   }
   function tapAlong() {
     stop();
@@ -173,48 +278,51 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     taken = new Map();
     extra = 0;
     lastTap = -1;
-    begin("tap", beats);
+    begin("tap", bar < 3 ? bar * 2 : bar);
     const blocks = lines[chosen].blocks.filter((b) => b.sounds);
-    starts = Array.from({ length: BARS }, (_, bar) => blocks.map((b) => zero + (bar * beats + b.start) * BEAT)).flat();
-    say("Nghe đếm một ô, rồi gõ mỗi khi có nốt mới.");
+    starts = Array.from({ length: loops }, (_, loop) => blocks.map((b) => zero + (loop * beats + b.start) * beat)).flat();
+    say(`Nghe đếm ${bar < 3 ? "hai" : "một"} ô, rồi gõ ${lines[chosen].mix ? "mọi nốt của cả hai tay" : foot ? "mỗi khi tay bấm hợp âm mới" : "mỗi khi có nốt mới"}.`);
     stage.focus({ preventScroll: true });
   }
   /** Hết ô đầu thì các dấu cũ mờ đi; nốt trôi qua mà không ai gõ thì đánh dấu là lỡ. */
   function tick(at) {
-    dots.forEach((d) => d.node.classList.toggle("past", at > (d.bar + 1) * beats - 0.4));
-    const per = starts.length / BARS;
+    dots.forEach((d) => d.node.classList.toggle("past", at > (d.loop + 1) * beats - 0.4));
+    const per = starts.length / loops;
     const targets = taps.querySelectorAll(".target");
     targets.forEach((node, i) => {
-      const bar = Math.max(0, Math.floor((at - NEAR) / beats));
-      const step = bar * per + i;
-      const late = at - (starts[step] - zero) / BEAT > NEAR;
+      const loop = Math.max(0, Math.floor((at - reach / beat) / beats));
+      const step = loop * per + i;
+      const late = at * beat - (starts[step] - zero) > reach;
       node.classList.toggle("missed", late && step < starts.length && !taken.has(step));
     });
   }
-  /** Lệch đều một phía khi nghe bằng micro là độ trễ của máy, không phải lỗi của người gõ. */
+  /** Lệch đều một phía khi nghe bằng micro là độ trễ của máy, không phải lỗi của người gõ (phần trễ đã đo được thì trừ ngay lúc gõ). */
   function delay() {
     if (hub.source !== "mic") return 0;
-    const known = settings.inputDelay ?? 0;
     const offsets = [...taken.values()].sort((a, b) => a - b);
-    return offsets.length < 3 ? known : Math.min(0.2, Math.max(-0.05, offsets[offsets.length >> 1]));
+    return offsets.length < 3 ? 0 : Math.min(0.2, Math.max(-0.05, offsets[offsets.length >> 1]));
   }
-  const verdict = (offset) => (Math.abs(offset) <= onTime(BEAT) ? "good" : offset < 0 ? "early" : "late");
+  const verdict = (offset) => (Math.abs(offset) <= onTime(lines[chosen].gap * beat) ? "good" : offset < 0 ? "early" : "late");
   function tap(time, mic = false) {
-    if (mode !== "tap" || time < zero - BEAT * NEAR || time - lastTap < 0.12) return;
+    if (mic) time -= settings.inputDelay ?? 0;
+    // Hai tay bấm cùng lúc ở hàng Ghép chỉ tính là một cái gõ.
+    if (mode !== "tap" || time < zero - reach || time - lastTap < Math.min(0.12, reach)) return;
     lastTap = time;
-    const hit = placeTap(starts, taken, time, BEAT);
+    const hit = placeTap(starts, taken, time, reach);
     if (!hit) {
       extra++;
-      say("Nốt này còn đang ngân, chưa cần gõ lại.", "partial");
+      const at = ((time - zero) / beat) % beats;
+      const silent = lines[chosen].blocks.some((b) => !b.sounds && at > b.start && at < b.start + b.size);
+      say(silent ? "Chỗ này là dấu lặng, không gõ." : "Nốt này còn đang ngân, chưa cần gõ lại.", "partial");
       return;
     }
     taken.set(hit.step, hit.offset);
     const offset = hit.offset - (mic ? delay() : 0);
     const result = verdict(offset);
-    const at = (starts[hit.step] - zero) / BEAT;
-    const bar = Math.floor(at / beats + 1e-6);
-    const node = h(`i.tap.${result}`, { style: `left:max(-12px, ${place(at - bar * beats + offset / BEAT)})` }); // sớm ở phách 1 thì không đè lên tên hàng
-    dots.push({ node, bar });
+    const at = (starts[hit.step] - zero) / beat;
+    const loop = Math.floor(at / beats + 1e-6);
+    const node = h(`i.tap.${result}`, { style: `left:max(-12px, ${place(at - loop * beats + offset / beat)})` }); // sớm ở phách 1 thì không đè lên tên hàng
+    dots.push({ node, loop });
     taps.append(node);
     say({ good: "Đúng lúc", early: "Hơi sớm", late: "Hơi trễ" }[result], result === "good" ? "good" : "partial");
   }
@@ -230,7 +338,7 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     const late = results.length - good - early;
     const missed = total - results.length;
     if (!results.length) return say("Chưa thấy bạn gõ. Chạm vào hình, bấm phím cách, hoặc bật micro rồi gõ một phím đàn.", "partial");
-    const advice = good === total && !extra ? (chosen === 0 ? "" : " Thử hàng khác nhé.")
+    const advice = good === total && !extra ? (played.length < 2 ? "" : " Thử hàng khác nhé.")
       : extra > total / 2 ? " Chỉ gõ khi có nốt mới, không phải mỗi phách."
         : missed > early + late ? ` Còn ${missed} nốt chưa gõ.`
         : early > late ? " Bạn hay vào sớm, chờ bóng chạm đất hãy gõ." : late > early ? " Bạn hay vào trễ, gõ đúng lúc bóng chạm đất." : " Nhìn bóng và đếm thành tiếng rồi thử lại.";
@@ -267,11 +375,15 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
   choose(chosen);
   buttons();
   rest();
-  say("Mỗi phách bóng chạm đất một lần, phách 1 rơi từ cao hơn. Bấm một hàng để nghe.");
+  const heavy = numbers.slice(0, bar).flatMap((_, i) => (strong(i) ? [i + 1] : []));
+  say(foot ? "Bấm Nghe mẫu để thấy tay và chân lệch nhau. Gõ theo chỉ chấm phần tay."
+    : heavy.length > 1 ? `Bóng chạm đất ở mỗi số đếm, rơi vào ${heavy.slice(0, -1).join(", ")} và ${heavy[heavy.length - 1]} từ cao hơn. Bấm một hàng để nghe.`
+      : unit === 4 && played.some((l) => l.blocks.some((b) => near(b.start % 1, 0.5))) ? "Bóng chạm đất là phách, lên cao nhất là chữ “và”. Bấm một hàng để nghe."
+        : "Mỗi phách bóng chạm đất một lần, phách 1 rơi từ cao hơn. Bấm một hàng để nghe.");
   root.dispose = () => {
     stop();
     controller.abort();
-    input.dispose();
+    input?.dispose();
   };
   return root;
 }

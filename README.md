@@ -78,7 +78,14 @@ Bài đọc nốt và bài kiểm tra đầu vào dùng chung chế độ này; 
 
 ## Nhịp và phách
 
-Bài 2 dùng `js/view/beat-visual.js` (trong bài học: `beat(chú thích, số phách, hàng)`): bóng chạm đất đúng từng phách, cú rơi vào phách 1 cao hơn, thanh của mỗi nốt đầy dần theo thời gian, và phần Gõ theo chấm sớm hay trễ. Gõ bằng phím đàn (micro, USB MIDI), phím máy tính hoặc chạm vào hình. Lúc gõ theo trang chỉ phát tiếng nhịp để micro không nghe nhầm. Trễ đều qua micro được trừ đi. Các bài khác vẫn dùng `rhythm`. Kiểm thử: `tests/beat.test.mjs`.
+Mọi bài dạy nhịp dùng `js/view/beat-visual.js` (trong bài học: `beat(chú thích, số đếm, hàng, thêm)`): bóng chạm đất đúng từng số đếm, cú rơi vào phách mạnh cao hơn, thanh của mỗi nốt đầy dần theo thời gian, và phần Gõ theo chấm sớm hay trễ. Gõ bằng phím đàn (micro, USB MIDI), phím máy tính hoặc chạm vào hình. Lúc gõ theo trang chỉ phát tiếng nhịp để micro không nghe nhầm. Trễ đều qua micro được trừ đi.
+
+- `unit: 8, group: 3` cho nhịp 6/8, 9/8: mỗi số đếm là một móc đơn, nhấn vào 1, 4, 7.
+- `bar: 4` khi hình dài hơn một ô nhịp.
+- `together: true` khi hai hàng là hai tay: thêm hàng Ghép, hai cao độ, chậm lại cho kịp gõ.
+- Hàng có phần tử thứ ba là `"pedal"` chạy cùng hàng của tay, chỉ để xem, không chấm.
+
+Kiểm thử: `tests/beat.test.mjs`.
 
 ## Tự đi tiếp
 

@@ -352,16 +352,8 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .flat-keyboard [data-hand="R"] rect { fill: #3b82f6; }
 .flat-keyboard [data-hand="L"] rect { fill: #e07222; }
 .flat-keyboard [data-hand="R"] .middle-c, .flat-keyboard [data-hand="L"] .middle-c { fill: #fff; }
-.rhythm { position: relative; }
-.rhythm-row { display: grid; grid-template-columns: 44px 104px minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 8px; }
-.rhythm-row button { min-height: 44px; width: 44px; padding: 0; }
-.rhythm-name { font-weight: 600; font-size: 15px; }
-.rhythm-bars { display: flex; }
-.rhythm-bars i { display: block; height: 40px; border-radius: 8px; background: #3b82f6; border: 2px solid var(--paper); }
-.rhythm-bars i.rest { background: none; border: 2px dashed var(--line); }
-.rhythm-bars b { font-size: 14px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 5px; }
-.rhythm-track { position: absolute; left: 168px; right: 0; top: 0; bottom: 0; pointer-events: none; }
-.beats { --name: 72px; outline: 0; touch-action: manipulation; }
+.beat-visual { grid-column: 1 / -1; }
+.beats { --name: 78px; outline: 0; touch-action: manipulation; }
 .beat-line, .beat-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; gap: 10px; }
 .sky { position: relative; margin-top: 18px; border-bottom: 3px solid var(--ink); }
 .arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
@@ -370,6 +362,8 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .numbers { position: relative; height: 34px; margin-top: 6px; }
 .numbers b { position: absolute; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; font-size: 16px; color: var(--muted); }
 .numbers .first { font-size: 19px; font-weight: 800; color: var(--ink); }
+.numbers .part { position: absolute; top: 7px; width: 24px; margin-left: -12px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.numbers .tick { width: 2px; height: 10px; margin-left: -1px; background: var(--line); }
 .numbers .on { background: var(--ink); color: var(--paper); }
 .numbers .first.on { background: #e07222; color: #fff; }
 .visual .beat-row { width: 100%; min-height: 0; margin-top: 8px; padding: 0; border: 0; border-radius: 10px; background: none; text-align: left; opacity: 0.4; }
@@ -377,13 +371,33 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .visual .beat-row.chosen { opacity: 1; }
 .beat-name { font-weight: 600; font-size: 15px; }
 .lane { position: relative; display: block; height: 48px; }
-.block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; border: 2px solid var(--paper); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #3b82f6 24%, var(--paper)); color: var(--ink); background-clip: padding-box; }
+.block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 5px; container-type: inline-size; border: 2px solid var(--paper); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #3b82f6 24%, var(--paper)); color: var(--ink); background-clip: padding-box; }
 .block > i { position: absolute; inset: 0; background: color-mix(in srgb, #3b82f6 62%, var(--paper)); transform: scaleX(0); transform-origin: left; }
 .block > small, .note-shape { position: relative; }
 .block > small { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.block > .note-shape, .block > small:nth-child(2) { margin-left: 10px; }
+/* Thanh hẹp: bỏ chữ “phách”, rồi bỏ cả con số, chỉ còn hình nốt. */
+@container (max-width: 92px) { .block > small span { display: none; } .block > .note-shape { margin-left: 6px; } }
+@container (max-width: 46px) { .block > small { display: none; } .block > .note-shape { margin: auto; } }
+.right .block, .block.right { background-color: color-mix(in srgb, var(--right) 22%, var(--paper)); }
+.right .block > i, .block.right > i { background: color-mix(in srgb, var(--right) 58%, var(--paper)); }
+.left .block, .block.left { background-color: color-mix(in srgb, var(--left) 22%, var(--paper)); }
+.left .block > i, .block.left > i { background: color-mix(in srgb, var(--left) 58%, var(--paper)); }
+.block.both { background: linear-gradient(color-mix(in srgb, var(--right) 22%, var(--paper)) 50%, color-mix(in srgb, var(--left) 22%, var(--paper)) 50%); }
+.block.both > i { background: linear-gradient(color-mix(in srgb, var(--right) 58%, var(--paper)) 50%, color-mix(in srgb, var(--left) 58%, var(--paper)) 50%); }
+.beat-visual .has-tuplets { margin-top: 24px; }
+.tuplet { position: absolute; top: -17px; display: flex; align-items: center; gap: 4px; height: 14px; padding: 0 4px; }
+.tuplet::before, .tuplet::after { content: ""; flex: 1; align-self: flex-end; height: 7px; border-top: 1.5px solid var(--muted); }
+.tuplet::before { border-left: 1.5px solid var(--muted); }
+.tuplet::after { border-right: 1.5px solid var(--muted); }
+.tuplet b { font-size: 13px; line-height: 1; }
+.pedal .lane { height: 34px; }
+.pedal .block.rest { border-color: transparent; }
 .block.rest { background: none; border: 2px dashed var(--line); }
 .note-shape { flex: none; width: 17px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.note-shape.wide { width: 22px; }
 .note-shape .solid { fill: currentColor; }
+.note-shape circle.solid { stroke: none; }
 .beats > :last-child { margin-top: 10px; }
 .taps { height: 34px; border-radius: 10px; background: var(--ground); }
 .taps i { position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
@@ -399,9 +413,6 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .beat-input { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .beat-input > p { flex: 1 1 220px; font-size: 14px; color: var(--muted); }
 .beat-input .button, .beat-input button.primary { background: var(--paper); border-color: var(--line); color: var(--ink); }
-/* Điện thoại hẹp: thanh một phách chỉ vừa hình nốt và con số. */
-@media (max-width: 460px) { .block > small span { display: none; } }
-.playhead { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ink); opacity: 0; }
 .pieces { margin-top: 32px; }
 .pieces li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 10px; padding: 14px 20px; background: var(--paper); border-radius: 12px; }
 .piece-name { flex: 1 1 260px; }
@@ -590,13 +601,9 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .keys li:not(:last-child):not(:nth-child(7n + 3)):not(:nth-child(7n))::after { width: 46px; }
   .visual { padding: 16px; }
   .demo-notation { height: 180px; }
-  .rhythm-row { grid-template-columns: 44px 76px minmax(0, 1fr); gap: 8px; }
-  .rhythm-track { left: 136px; }
-  .beats { --name: 52px; }
+  .beats { --name: 62px; }
   .beat-line, .beat-row { gap: 12px; }
   .beat-name { font-size: 14px; }
-  .block { padding: 0 6px 0 8px; gap: 4px; }
-  .block > small { font-size: 13px; }
   .practice-top { flex-wrap: wrap; }
   .practice-top .input-bar { flex: 1 1 100%; padding: 0 0 4px 8px; }
   .practice-top .input-row { justify-content: flex-start; }

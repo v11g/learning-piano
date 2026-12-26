@@ -7,15 +7,15 @@ import { advance } from "./advance.js";
 import { beatVisual } from "./beat-visual.js";
 import { h, icon } from "./dom.js";
 import { keepAwake } from "./focus.js";
-import { demoVisual, keysVisual, rhythmVisual } from "./visuals.js";
+import { demoVisual, keysVisual } from "./visuals.js";
 
-const VISUALS = { demo: demoVisual, rhythm: rhythmVisual, beat: beatVisual, keys: keysVisual };
+const VISUALS = { demo: demoVisual, beat: beatVisual, keys: keysVisual };
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
 /** @param {{next:object, seconds:number, go:function}} [start] vừa tự sang bài này: đếm ngược rồi vào tập */
 export function lessonView(root, lesson, start = null) {
   const controller = new AbortController();
-  const visuals = lesson.look.map((v) => VISUALS[v.type](v));
+  const visuals = lesson.look.map((v, i) => VISUALS[v.type](v, { input: lesson.look.findIndex((x) => x.type === "beat") === i })); // một trang chỉ cần một hàng nút micro
   const next = nextStep(lesson);
   const branch = branchById(lesson.branch);
   const items = lesson.play.map(([id, hands]) => {

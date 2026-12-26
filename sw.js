@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "6401f1a";
+const VERSION = "836e417";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "825320b4edaaca9e",
+  "css/app.css": "2151e5a1bc52692a",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -45,10 +45,10 @@ const FILES = {
   "js/audio/note-model.js": "4fc7b0a5aba0f39f",
   "js/audio/player.js": "5cb646181bef03a4",
   "js/audio/recording.js": "9a1a6919ddffe485",
-  "js/course/course-cao-cap.js": "a7ac0985242b8eab",
-  "js/course/course-parts.js": "3375d8bb28c1fe7b",
-  "js/course/course-trung-cap.js": "b52ac2ff31fe4190",
-  "js/course/course.js": "865f05831207d234",
+  "js/course/course-cao-cap.js": "5cf6f367f4b74046",
+  "js/course/course-parts.js": "3e36d0a632791fc9",
+  "js/course/course-trung-cap.js": "8995b9f7cb981ad0",
+  "js/course/course.js": "77eb941bd2be1a3f",
   "js/course/gam.js": "6cbcde095c650fd8",
   "js/course/level-tests.js": "2e091df6221fff8a",
   "js/course/path.js": "864859d1f2768f99",
@@ -82,7 +82,7 @@ const FILES = {
   "js/store.js": "7c147675f2a7b5ec",
   "js/view/advance.js": "ff8e9a1f03b7127b",
   "js/view/app-section.js": "cfc5c92d3f36146e",
-  "js/view/beat-visual.js": "209f9adeb31d9ffd",
+  "js/view/beat-visual.js": "56b3975f6379e221",
   "js/view/branch-view.js": "e9825c75ea35eb60",
   "js/view/check.js": "3c47776e98821874",
   "js/view/dom.js": "71177cd27ba79655",
@@ -94,7 +94,7 @@ const FILES = {
   "js/view/install.js": "bc9f8fdbf1ce50c0",
   "js/view/instrument.js": "6f3bf39bd8b65616",
   "js/view/keyboard-layout.js": "c8ff70c604869d65",
-  "js/view/lesson-view.js": "9b1155d1986e8094",
+  "js/view/lesson-view.js": "404c54ca5f499bb2",
   "js/view/level-view.js": "de0c5477b31960b3",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",
   "js/view/notation.js": "c89ea44808cc19bb",
@@ -109,7 +109,7 @@ const FILES = {
   "js/view/stage2d.js": "3f1c477be8a7d158",
   "js/view/stage3d.js": "047a5265c0a96cd9",
   "js/view/test-view.js": "21de5c7781a95d85",
-  "js/view/visuals.js": "9c0037a32344f845",
+  "js/view/visuals.js": "c4bee4dd17df5c31",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",
   "sheets/ban-nhac-tap-piano.pdf": "49f5d84af41d185e",

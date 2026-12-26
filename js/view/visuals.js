@@ -1,6 +1,6 @@
 /** Hình minh họa trong bài học: khuông nhạc + phím đàn chạy cùng nhau, và thanh độ dài nốt. */
 import { audio, now } from "../audio/engine.js";
-import { loadPiano, playClick, playNote, stopPlaying } from "../audio/player.js";
+import { loadPiano, playNote, stopPlaying } from "../audio/player.js";
 import { hub } from "../input/hub.js";
 import { buildScore, midiName } from "../practice/score.js";
 import { choice, h, icon } from "./dom.js";
@@ -135,58 +135,6 @@ export function demoVisual({ caption, piece }) {
   return root;
 }
 
-/** Các hàng thanh dài ngắn trên cùng một trục phách. Số âm là chỗ im. */
-export function rhythmVisual({ caption, beats, rows }) {
-  const playhead = h("i.playhead");
-  const lines = rows.map(([name, lengths], r) => {
-    const button = h("button", { type: "button", "aria-label": `Nghe hàng ${name}`, onclick: () => play(r) }, icon("play"));
-    return h("div.rhythm-row", button, h("span.rhythm-name", name),
-      h("div.rhythm-bars", lengths.map((d) => h(`i${d < 0 ? ".rest" : ""}`, { style: `width:${(100 * Math.abs(d)) / beats}%` }))));
-  });
-  const axis = h("div.rhythm-row.rhythm-axis", h("span"), h("span"), h("div.rhythm-bars", Array.from({ length: beats }, (_, i) => h("b", { style: `width:${100 / beats}%` }, String(i + 1)))));
-  const chart = h("div.rhythm", axis, lines, h("div.rhythm-track", playhead));
-  const root = h("figure.visual", h("figcaption", caption), chart);
-  let frame = 0;
-
-  async function play(row) {
-    stopCurrent?.();
-    audio();
-    try {
-      await loadPiano();
-    } catch {
-      return;
-    }
-    stopCurrent = stop;
-    const beat = beats > 4 ? 0.42 : 0.75;
-    const zero = now() + 0.12;
-    let t = 0;
-    for (const d of rows[row][1]) {
-      if (d > 0) playNote({ midi: 67, at: zero + t * beat, duration: d * beat * 0.92 });
-      t += Math.abs(d);
-    }
-    for (let i = 0; i < beats; i++) playClick(zero + i * beat, i === 0);
-    hub.mute(zero, zero + beats * beat);
-    lines.forEach((l, i) => l.classList.toggle("is-playing", i === row));
-    const run = () => {
-      const at = (now() - zero) / beat / beats;
-      playhead.style.left = `${Math.max(0, Math.min(1, at)) * 100}%`;
-      playhead.style.opacity = 1;
-      if (at < 1) frame = requestAnimationFrame(run);
-      else stop();
-    };
-    frame = requestAnimationFrame(run);
-  }
-  function stop() {
-    cancelAnimationFrame(frame);
-    stopPlaying();
-    hub.unmute();
-    lines.forEach((l) => l.classList.remove("is-playing"));
-    playhead.style.opacity = 0;
-    stopCurrent = null;
-  }
-  root.dispose = () => stopCurrent === stop && stop();
-  return root;
-}
 const TONICS = [["C", 0], ["D", 2], ["E", 4], ["F", 5], ["G", 7], ["A", 9], ["Bb", 10]];
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const DEGREES = { I: 0, ii: 1, iii: 2, IV: 3, V: 4, vi: 5 };

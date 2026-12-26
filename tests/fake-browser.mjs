@@ -30,7 +30,7 @@ export function fakeBrowser({ width = 1200, height = 760 } = {}) {
     #param() { return { value: 0, setValueAtTime() {}, setTargetAtTime() {}, linearRampToValueAtTime() {} }; }
     createGain() { return { gain: this.#param(), connect: (x) => x }; }
     createOscillator() { return { frequency: this.#param(), connect: (x) => x, start: (at) => sounds.push({ kind: "click", at }), stop() {} }; }
-    createBufferSource() { const rate = this.#param(); return { playbackRate: rate, connect: (x) => x, start: (at) => sounds.push({ kind: "note", at }), stop() {} }; }
+    createBufferSource() { const rate = this.#param(); return { playbackRate: rate, connect: (x) => x, start: (at) => sounds.push({ kind: "note", at, rate: rate.value }), stop() {} }; }
     decodeAudioData() { return Promise.resolve({}); }
   }
   window.AudioContext = FakeAudioContext;
