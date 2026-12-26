@@ -361,6 +361,44 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .rhythm-bars i.rest { background: none; border: 2px dashed var(--line); }
 .rhythm-bars b { font-size: 14px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 5px; }
 .rhythm-track { position: absolute; left: 168px; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.beats { --name: 72px; outline: 0; touch-action: manipulation; }
+.beat-line, .beat-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; gap: 10px; }
+.sky { position: relative; margin-top: 18px; border-bottom: 3px solid var(--ink); }
+.arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.arcs path { vector-effect: non-scaling-stroke; }
+.ball { position: absolute; bottom: 0; width: 24px; height: 24px; border-radius: 50%; background: #e07222; transform-origin: 50% 100%; }
+.numbers { position: relative; height: 34px; margin-top: 6px; }
+.numbers b { position: absolute; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; font-size: 16px; color: var(--muted); }
+.numbers .first { font-size: 19px; font-weight: 800; color: var(--ink); }
+.numbers .on { background: var(--ink); color: var(--paper); }
+.numbers .first.on { background: #e07222; color: #fff; }
+.visual .beat-row { width: 100%; min-height: 0; margin-top: 8px; padding: 0; border: 0; border-radius: 10px; background: none; text-align: left; opacity: 0.4; }
+.visual .beat-row:hover { opacity: 0.7; }
+.visual .beat-row.chosen { opacity: 1; }
+.beat-name { font-weight: 600; font-size: 15px; }
+.lane { position: relative; display: block; height: 48px; }
+.block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; border: 2px solid var(--paper); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #3b82f6 24%, var(--paper)); color: var(--ink); background-clip: padding-box; }
+.block > i { position: absolute; inset: 0; background: #2f6fe0; transform: scaleX(0); transform-origin: left; }
+.block > small, .note-shape { position: relative; }
+.block > small { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.block.on { color: #fff; }
+.block.rest { background: none; border: 2px dashed var(--line); }
+.note-shape { flex: none; width: 17px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.note-shape .solid { fill: currentColor; }
+.taps { height: 34px; margin-top: 10px; border-radius: 10px; background: var(--ground); }
+.taps i { position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
+.taps .target { width: 4px; height: 100%; border-radius: 2px; background: var(--line); }
+.taps .target.missed { background: var(--bad); }
+.taps .tap { width: 18px; height: 18px; background: var(--good); box-shadow: 0 0 0 2px var(--paper); transition: opacity 0.3s; }
+.taps .early, .taps .late { background: #d9a300; }
+.taps .past { opacity: 0.25; }
+.beat-coach { min-height: 48px; margin-top: 12px; font-weight: 600; }
+.beat-coach[data-tone="good"] { color: var(--good); }
+.beat-coach[data-tone="wrong"] { color: var(--bad); }
+.beat-visual[data-mode="tap"] .beats, .beat-visual[data-mode="tap"] .beat-row { cursor: pointer; }
+.beat-input { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.beat-input > p { flex: 1 1 220px; font-size: 14px; color: var(--muted); }
+.beat-input .button, .beat-input button.primary { background: var(--paper); border-color: var(--line); color: var(--ink); }
 .playhead { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ink); opacity: 0; }
 .pieces { margin-top: 32px; }
 .pieces li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 10px; padding: 14px 20px; background: var(--paper); border-radius: 12px; }
@@ -552,6 +590,11 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .demo-notation { height: 180px; }
   .rhythm-row { grid-template-columns: 44px 76px minmax(0, 1fr); gap: 8px; }
   .rhythm-track { left: 136px; }
+  .beats { --name: 52px; }
+  .beat-line, .beat-row { gap: 12px; }
+  .beat-name { font-size: 14px; }
+  .block { padding: 0 6px 0 8px; gap: 4px; }
+  .block > small { font-size: 13px; }
   .practice-top { flex-wrap: wrap; }
   .practice-top .input-bar { flex: 1 1 100%; padding: 0 0 4px 8px; }
   .practice-top .input-row { justify-content: flex-start; }

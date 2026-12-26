@@ -9,6 +9,13 @@ import { Notation } from "./notation.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 let stopCurrent = null; // chỉ một hình được phát tại một lúc
+export function takeOver(stop) {
+  if (stopCurrent !== stop) stopCurrent?.();
+  stopCurrent = stop;
+}
+export function release(stop) {
+  if (stopCurrent === stop) stopCurrent = null;
+}
 
 function svg(tag, attributes, parent) {
   const node = document.createElementNS(SVG, tag);

@@ -4,11 +4,12 @@ import { pieceById } from "../course/pieces.js";
 import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
 import { earDone, earRecord, pieceDone, pieceRecord } from "../store.js";
 import { advance } from "./advance.js";
+import { beatVisual } from "./beat-visual.js";
 import { h, icon } from "./dom.js";
 import { keepAwake } from "./focus.js";
 import { demoVisual, keysVisual, rhythmVisual } from "./visuals.js";
 
-const VISUALS = { demo: demoVisual, rhythm: rhythmVisual, keys: keysVisual };
+const VISUALS = { demo: demoVisual, rhythm: rhythmVisual, beat: beatVisual, keys: keysVisual };
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
 /** @param {{next:object, seconds:number, go:function}} [start] vừa tự sang bài này: đếm ngược rồi vào tập */

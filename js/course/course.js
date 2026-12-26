@@ -1,13 +1,13 @@
 /**
  * Lộ trình học. Mỗi bài có:
- *   look  hình minh họa có tiếng: demo (khuông nhạc + phím đàn) hoặc rhythm (độ dài nốt)
+ *   look  hình minh họa có tiếng: demo (khuông nhạc + phím đàn), rhythm (độ dài nốt) hoặc beat (độ dài nốt, bóng nảy, gõ theo)
  *   play  các mục tập, theo id trong pieces.js; `hands` là cách tập đề nghị theo thứ tự
  *   ears  các bài luyện nghe, theo id trong EARS
  *   also  bài của nhánh kia nên xem kèm: [id, lý do]
  * Chặng có `branch` thuộc một trong hai nhánh, không có thì thuộc phần chung. `level` là cấp, mặc định Sơ cấp. Số bài tính theo thứ tự trong tệp này,
  * nên chặng mới thêm vào cuối để số bài đã in ra giấy không đổi.
  */
-import { BOTH, LEFT, RIGHT, demo, ly, rhythm } from "./course-parts.js";
+import { BOTH, LEFT, RIGHT, beat, demo, ly, rhythm } from "./course-parts.js";
 import { TRUNG_CAP_STAGES } from "./course-trung-cap.js";
 import { CAO_CAP_STAGES } from "./course-cao-cap.js";
 
@@ -46,7 +46,7 @@ export const STAGES = [
       {
         id: "do-dai-not", title: "Nốt đen, nốt trắng, nốt tròn", names: true,
         goal: "Giữ đúng 1, 2 và 4 phách.",
-        look: [rhythm("Nốt tròn dài bằng hai nốt trắng, bằng bốn nốt đen.", 4, [["Tròn", [4]], ["Trắng", [2, 2]], ["Đen", [1, 1, 1, 1]]])],
+        look: [beat("Nốt tròn dài bằng hai nốt trắng, bằng bốn nốt đen.", 4, [["Tròn", [4]], ["Trắng", [2, 2]], ["Đen", [1, 1, 1, 1]]])],
         play: [["ba-truong-do", RIGHT], ["mary-phai", RIGHT]],
       },
       {
