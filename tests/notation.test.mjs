@@ -71,8 +71,8 @@ test("đứng ở nốt đầu thì thấy cả khóa nhạc, và con trỏ luô
   const left = (el) => Number(/translate3d\((-?[\d.]+)px/.exec(el.style.transform)[1]);
   for (const id of ["petzold", "joy", "clair-de-lune", "ba-hop-am"]) {
     const { notation, score } = draw(id, { width: 390, height: 300 });
-    notation.follow(0);
-    if (notation.anchors[0].x * notation.scale < 290) assert.ok(left(notation.scroller) >= 0, id);
+    notation.follow(notation.opening);
+    if (notation.xAt(notation.opening) * notation.scale < 290) assert.ok(left(notation.scroller) >= 0, id);
     let before = Infinity;
     for (const { tick } of notation.anchors) {
       notation.follow(tick);

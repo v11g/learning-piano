@@ -133,6 +133,7 @@ export class Notation {
       const fit = this.#fit(score);
       if (Math.abs(fit - 112) > 4) return this.render(score, view, fit);
     }
+    this.opening = Math.min(...shown.flatMap((h) => voicesOf(score.hands[h])).flatMap((v) => v.events).filter((e) => !e.rest).map((e) => e.start)); // nốt đầu, bỏ qua dấu lặng mở bài
     this.#headings(score, shown[0]);
     this.#expression(score, shown);
     const last = shown.at(-1);
@@ -485,7 +486,7 @@ export class Notation {
     const x = this.xAt(tick) * this.scale;
     const total = this.width * this.scale;
     // Nốt đầu thì còn thấy trọn khóa nhạc và số chỉ nhịp, rồi con trỏ lùi dần về một phần ba bên trái để thấy trước
-    const first = this.anchors[0].x * this.scale;
+    const first = this.xAt(this.opening) * this.scale;
     const start = Math.max(0, first - width * 0.75);
     const wanted = Math.max(start, Math.min(x - width * 0.34, start + (x - first) * 1.6));
     const shift = total <= width ? (total - width) / 2 : Math.min(wanted, total - width);
