@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "ca45b56";
+const VERSION = "90c3324";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "a1bf96d37158ddff",
+  "css/app.css": "438e75618173219c",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -80,13 +80,13 @@ const FILES = {
   "js/practice/match.js": "74f7b6e8b5a6d372",
   "js/practice/score.js": "dd04b15ab8f6d409",
   "js/store.js": "7c147675f2a7b5ec",
-  "js/theory/topics.js": "158b4e9efd40230a",
+  "js/theory/topics.js": "b19f31626bf457cf",
   "js/view/advance.js": "ff8e9a1f03b7127b",
   "js/view/app-section.js": "cfc5c92d3f36146e",
   "js/view/beat-visual.js": "f298c3aa1fcd499c",
   "js/view/branch-view.js": "e9825c75ea35eb60",
   "js/view/check.js": "3c47776e98821874",
-  "js/view/dom.js": "71177cd27ba79655",
+  "js/view/dom.js": "41587ca5b7e587a3",
   "js/view/drills-view.js": "9a16928e1183c43c",
   "js/view/ear-view.js": "39d75c92821b7cc1",
   "js/view/focus.js": "4d1faed24d823561",
@@ -106,14 +106,14 @@ const FILES = {
   "js/view/sheet-lines.js": "70a18f26ed75c8b8",
   "js/view/sheet-view.js": "5fdae4706ff8bab9",
   "js/view/sheets-view.js": "d4527aa8101c0be0",
-  "js/view/shell.js": "96029d7493decb58",
+  "js/view/shell.js": "539a8b7e59615846",
   "js/view/stage2d.js": "3f1c477be8a7d158",
   "js/view/stage3d.js": "047a5265c0a96cd9",
   "js/view/test-view.js": "21de5c7781a95d85",
   "js/view/theory-view.js": "55f3dfafbca65e46",
-  "js/view/theory-visuals.js": "451b184157592847",
+  "js/view/theory-visuals.js": "82eee82cd1c2db65",
   "js/view/try-keys.js": "cef11c647679c9a6",
-  "js/view/visuals.js": "93d398edbb6c77f4",
+  "js/view/visuals.js": "9a1260163ac36b32",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",
   "sheets/ban-nhac-tap-piano.pdf": "49f5d84af41d185e",

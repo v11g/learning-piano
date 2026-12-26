@@ -52,7 +52,7 @@ Biểu tượng do `node tools/make-icons.mjs` vẽ (cần `npm install`): bản
 
 ## Điều hướng
 
-Năm nơi: **Trang đầu** (`#/`), **Bài học** (`#/lo-trinh`, `#/lo-trinh/dem-hat`, `#/lo-trinh/co-dien`), **Luyện tập** (`#/luyen`), **Bản nhạc** (`#/ban-nhac`), **Cài đặt** (`#/cai-dat`). Các địa chỉ cũ của bài học và mục tập giữ nguyên. `js/view/shell.js` chọn cách bày theo khung hình:
+Sáu nơi: **Trang đầu** (`#/`), **Bài học** (`#/lo-trinh`, `#/lo-trinh/dem-hat`, `#/lo-trinh/co-dien`), **Nhạc lý** (`#/nhac-ly`), **Luyện tập** (`#/luyen`), **Bản nhạc** (`#/ban-nhac`), **Cài đặt** (`#/cai-dat`). Các địa chỉ cũ của bài học và mục tập giữ nguyên. `js/view/shell.js` chọn cách bày theo khung hình:
 
 | Khung hình | Kiểu |
 | --- | --- |
@@ -87,6 +87,14 @@ Mọi bài dạy nhịp dùng `js/view/beat-visual.js` (trong bài học: `beat(
 
 Kiểm thử: `tests/beat.test.mjs`.
 
+## Nhạc lý
+
+Phần tra cứu mở cho mọi người, không khóa theo cấp, không tính tiến độ. Toàn bộ nội dung nằm trong `js/theory/topics.js`: `GROUPS` là các nhóm, mỗi nhóm có danh sách chủ đề. Số thứ tự tính theo chỗ đứng, nên đổi thứ tự chỉ là dời dòng; `id` nằm trong địa chỉ `#/nhac-ly/<id>` thì giữ nguyên.
+
+Mỗi chủ đề có một ý (`idea`), hình có tiếng (`look`), điều nên biết thêm (`more`), câu đố bấm phím (`ask`) và bài học để tập (`lessons`, ít nhất một bài sơ cấp vì sơ cấp không khóa). Đầu tệp ghi rõ các loại hình và cách viết câu đố. `js/view/theory-visuals.js` vẽ hình, `js/view/try-keys.js` lo phần bấm thử.
+
+Kiểm thử: `tests/theory.test.mjs`.
+
 ## Tự đi tiếp
 
 Đạt một bước (đúng từ 90%, chơi theo nhịp thì còn phải đều nhịp) là trang đếm 5 giây rồi tự mở bước kế, tay không phải rời phím đàn. `js/view/advance.js` lo phần đếm, `stepAfter` trong `js/course/path.js` chọn bước kế:
@@ -119,6 +127,7 @@ sheets/                 mọi bản nhạc trong một tệp PDF để in
 js/practice/score.js    đọc nốt nhạc, chia ô nhịp, gộp hai tay thành từng bước
 js/practice/fingering.js  điền số ngón còn thiếu
 js/practice/match.js    so nốt nghe được với bản nhạc, chấm nhịp
+js/theory/topics.js     nội dung phần nhạc lý
 js/view/shell.js        khung điều hướng
 js/view/                khuông nhạc (VexFlow), phím 3D (three.js), bản 2D dự phòng, các màn hình
 js/store.js             tiến độ trong localStorage

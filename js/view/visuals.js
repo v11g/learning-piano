@@ -138,7 +138,7 @@ export function demoVisual({ caption, piece, names = false }) {
 
 const TONICS = [["C", 0], ["D", 2], ["E", 4], ["F", 5], ["G", 7], ["A", 9], ["Bb", 10]];
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
-const DEGREES = { I: 0, ii: 1, iii: 2, IV: 3, V: 4, vi: 5 };
+const DEGREES = { I: 0, ii: 1, iii: 2, IV: 3, V: 4, vi: 5, "vii°": 6 };
 
 /** Tên hợp âm ở một bậc của gam trưởng, viết đúng bậc chữ cái: IV của F là Bb chứ không phải A#. */
 export function chordAt([name, pitch], degree) {
@@ -147,7 +147,8 @@ export function chordAt([name, pitch], degree) {
   const target = pitch + MAJOR[at];
   const alter = ((target - MAJOR["CDEFGAB".indexOf(letter)] + 18) % 12) - 6;
   const minor = degree === degree.toLowerCase();
-  return { name: letter + (alter > 0 ? "#" : alter < 0 ? "b" : "") + (minor ? "m" : ""), semitones: target % 12, minor };
+  const dim = degree.endsWith("°");
+  return { name: letter + (alter > 0 ? "#" : alter < 0 ? "b" : "") + (dim ? "dim" : minor ? "m" : ""), semitones: target % 12, minor, dim };
 }
 
 /**
@@ -192,7 +193,7 @@ export function keysVisual({ caption, degrees, song, all = "Nghe cả vòng" }) 
     list.forEach((d, i) => {
       const chord = chordAt(tonic, d);
       const low = 60 + (chord.semitones > 7 ? chord.semitones - 12 : chord.semitones);
-      const midis = [low, low + (chord.minor ? 3 : 4), low + 7];
+      const midis = [low, low + (chord.minor ? 3 : 4), low + (chord.dim ? 6 : 7)];
       for (const midi of [low - 12, ...midis]) playNote({ midi, at: zero + i * length, duration: length * 0.95, gain: 0.55 });
       later(zero + i * length, () => keyboard.show(new Map(midis.map((m) => [m, { hand: "R" }]))));
     });

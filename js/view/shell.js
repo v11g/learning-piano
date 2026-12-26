@@ -1,5 +1,5 @@
 /**
- * Khung của ứng dụng: năm nơi chính và lộ trình. Cùng một khối điều hướng, ba cách bày:
+ * Khung của ứng dụng: sáu nơi chính và lộ trình. Cùng một khối điều hướng, ba cách bày:
  * - full: thanh bên trên máy tính, có cả lộ trình; thu gọn được
  * - rail: dải hẹp bên trái cho máy tính bảng, điện thoại nằm ngang và khi đã thu gọn
  * - tabs: hàng phím ở cạnh dưới cho điện thoại cầm dọc
@@ -16,6 +16,7 @@ import { levelHref } from "./level-view.js";
 export const PLACES = [
   { id: "trang-dau", href: "#/", title: "Trang đầu", icon: "home" },
   { id: "bai-hoc", href: "#/lo-trinh", title: "Bài học", icon: "path" },
+  { id: "nhac-ly", href: "#/nhac-ly", title: "Nhạc lý", icon: "book" },
   { id: "luyen", href: "#/luyen", title: "Luyện tập", icon: "drill" },
   { id: "ban-nhac", href: "#/ban-nhac", title: "Bản nhạc", icon: "music" },
   { id: "cai-dat", href: "#/cai-dat", title: "Cài đặt", icon: "settings" },

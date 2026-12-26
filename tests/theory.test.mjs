@@ -58,7 +58,7 @@ test("mọi chủ đề mở được; mọi lựa chọn vẽ được và phá
     assert.ok($(".visuals").children.length, topic.id);
     for (const spec of topic.look.filter((l) => l.type === "keys")) {
       const sizes = [];
-      const visual = $(".theory-visual");
+      const visual = $$(".theory-visual").find((v) => v.querySelector("figcaption").textContent === spec.caption);
       for (const [i, o] of spec.options.entries()) {
         if (i > 0) visual.querySelectorAll(".choice button")[i].click();
         await wait(6);
@@ -68,8 +68,8 @@ test("mọi chủ đề mở được; mọi lựa chọn vẽ được và phá
         await wait(6);
         const count = o.notes.length * (o.together ? 2 : 1);
         assert.equal(sounds.filter((s) => s.kind === "note").length, count, `${topic.id} ${o.label}`);
-        assert.equal($$(".note-key.chosen").length, o.notes.length, `${topic.id} ${o.label}`);
-        sizes.push($$(".step text").map((t) => t.textContent).join(" "));
+        assert.equal(visual.querySelectorAll(".note-key.chosen").length, o.notes.length, `${topic.id} ${o.label}`);
+        sizes.push([...visual.querySelectorAll(".step text")].map((t) => t.textContent).join(" "));
       }
       if (topic.id === "gam-truong") sizes.forEach((s) => assert.equal(s, "1 1 ½ 1 1 1 ½"));
       if (topic.id === "gam-thu") assert.deepEqual(sizes.slice(0, 2), ["1 ½ 1 1 ½ 1 1", "1 ½ 1 1 ½ 1½ ½"]);
@@ -96,6 +96,12 @@ test("nốt đố trên khuông đúng là phím phải bấm", () => {
       assert.deepEqual(midis, [goal.midi], t.id);
     }
   }
+});
+
+test("bậc vii° là hợp âm giảm", async () => {
+  const { chordAt } = await import("../js/view/visuals.js");
+  assert.deepEqual(["I", "V", "vi", "vii°"].map((d) => chordAt(["C", 0], d).name), ["C", "G", "Am", "Bdim"]);
+  assert.equal(chordAt(["G", 7], "vii°").name, "F#dim");
 });
 
 test("đích: quãng tám nào cũng được, bước tương đối, hoặc đúng một phím", () => {

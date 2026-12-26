@@ -69,9 +69,9 @@ const UNIT = 40, HEIGHT = 150, SKY = 58;
 
 /**
  * Phím đàn có tên nốt. Phần trên ghi khoảng cách giữa các nốt được chọn.
- * @param {{steps?:"cung"|"semi", pairs?:boolean, from?:number, to?:number, options:{label:string, notes:number[], note?:string, flats?:boolean, together?:boolean}[]}} spec
+ * @param {{steps?:"cung"|"semi", words?:boolean, pairs?:boolean, from?:number, to?:number, options:{label:string, notes:number[], note?:string, flats?:boolean, together?:boolean}[]}} spec
  */
-export function noteKeysVisual({ caption, steps, pairs = false, from, to, options }) {
+export function noteKeysVisual({ caption, steps, words = false, pairs = false, from, to, options }) {
   let option = options[0];
   const host = h("div.note-keys");
   const note = h("p.theory-note", { role: "status" });
@@ -114,7 +114,7 @@ export function noteKeysVisual({ caption, steps, pairs = false, from, to, option
         const mid = (a + b) / 2, size = midi - option.notes[i];
         const lift = Math.min(38, 20 + (b - a) * 0.12);
         const arc = shape("g", { class: "step" }, shape("path", { d: `M${a} ${sky - 4}Q${mid} ${sky - 4 - lift * 1.4} ${b} ${sky - 4}` }),
-          text(mid, sky - 12 - lift * 0.7, steps === "cung" ? inTones(size) : size, "size"));
+          text(mid, sky - 12 - lift * 0.7, steps === "cung" ? inTones(size) : words ? `${size} nửa cung` : size, "size"));
         picture.append(arc);
         arcs.push({ arc, step: i });
       });
@@ -164,8 +164,8 @@ function timeVisual({ top, bottom, means, beat }, options) {
 }
 
 const TEMPOS = [["60", "Chậm, 60 BPM"], ["90", "Vừa, 90 BPM"], ["140", "Nhanh, 140 BPM"]];
-const LEVELS = { p: 0.18, mf: 0.45, f: 1 };
-const WORDS = { p: "p (piano): nhẹ.", mf: "mf (mezzo forte): mạnh vừa.", f: "f (forte): mạnh.", cresc: "cresc. (crescendo): lớn dần từ nhẹ tới mạnh.", dim: "dim. (diminuendo): nhỏ dần từ mạnh tới nhẹ." };
+const LEVELS = { pp: 0.1, p: 0.24, mf: 0.45, f: 0.72, ff: 1 };
+const WORDS = { pp: "pp (pianissimo): rất nhẹ.", ff: "ff (fortissimo): rất mạnh.", p: "p (piano): nhẹ.", mf: "mf (mezzo forte): mạnh vừa.", f: "f (forte): mạnh.", cresc: "cresc. (crescendo): lớn dần từ nhẹ tới mạnh.", dim: "dim. (diminuendo): nhỏ dần từ mạnh tới nhẹ." };
 const PHRASE = [60, 62, 64, 65, 67, 65, 64, 60];
 const SPAN = 8; // số giây của trục ngang
 
@@ -184,7 +184,7 @@ export function phraseVisual({ caption }) {
   };
   const root = h("figure.visual.theory-visual", h("figcaption", caption),
     choice("Tốc độ", TEMPOS, tempo, change((v) => (tempo = v))),
-    choice("Độ mạnh", [["p", "p"], ["mf", "mf"], ["f", "f"], ["cresc", "cresc."], ["dim", "dim."]], level, change((v) => (level = v))),
+    choice("Độ mạnh", [["pp", "pp"], ["p", "p"], ["mf", "mf"], ["f", "f"], ["ff", "ff"], ["cresc", "cresc."], ["dim", "dim."]], level, change((v) => (level = v))),
     stage, note, h("div.row", sound.button));
   root.querySelectorAll(".choice")[1].classList.add("dynamics");
   const loud = (i) => (level === "cresc" ? 0.15 + (0.85 * i) / 7 : level === "dim" ? 1 - (0.85 * i) / 7 : LEVELS[level]);
@@ -192,7 +192,7 @@ export function phraseVisual({ caption }) {
   function draw() {
     dots = PHRASE.map((midi, i) => {
       const size = 14 + 34 * loud(i);
-      return h("i", { style: `left:${(100 * at(i)) / SPAN}%;bottom:${8 + (midi - 60) * 9}px;width:${size}px;height:${size}px` });
+      return h("i", { style: `left:${(100 * at(i)) / SPAN}%;bottom:${26 + (midi - 60) * 9}px;width:${size}px;height:${size}px` });
     });
     stage.replaceChildren(h("div.phrase-dots", dots), h("div.phrase-axis", Array.from({ length: SPAN }, (_, i) => h("span", { style: `left:${(100 * i) / SPAN}%` }, i ? String(i) : "0 giây"))));
     note.textContent = WORDS[level];
@@ -219,7 +219,15 @@ function pickVisual({ label, options }) {
   return root;
 }
 
-const KINDS = { keys: noteKeysVisual, demo: demoVisual, beat: beatVisual, degrees: keysVisual, pick: pickVisual, time: timeVisual, phrase: phraseVisual };
+/** Các phần của một buổi tập, theo thứ tự; bấm vào để mở chỗ tập phần đó. */
+function sessionVisual({ caption, parts }) {
+  const root = h("figure.visual.theory-visual", h("figcaption", caption),
+    h("ol.session", parts.map(([name, why, href, size]) => h("li", { style: `--size:${size}` }, h("a", { href }, h("b", name), h("span", why))))));
+  root.dispose = () => {};
+  return root;
+}
+
+const KINDS = { session: sessionVisual, keys: noteKeysVisual, demo: demoVisual, beat: beatVisual, degrees: keysVisual, pick: pickVisual, time: timeVisual, phrase: phraseVisual };
 export const theoryVisual = (spec) => KINDS[spec.type](spec);
 
 // ---------- hình nhỏ ở mục lục ----------
@@ -243,10 +251,10 @@ function smallStaff({ staff, key = "C" }) {
   const { Renderer, Stave } = Vex.Flow;
   const host = h("div");
   const renderer = new Renderer(host, Renderer.Backends.SVG);
-  renderer.resize(120, 78);
+  renderer.resize(120, 90);
   new Stave(4, -10, 112, { fill_style: "currentColor" }).addClef(staff === "R" ? "treble" : "bass").addKeySignature(key).setContext(renderer.getContext()).draw();
   const picture = host.querySelector("svg");
-  picture?.setAttribute("viewBox", "0 8 120 70");
+  picture?.setAttribute("viewBox", "0 6 120 82");
   return host;
 }
 const smallBars = ({ bars }) => h("div.small-bars", bars.map((row) => h("span", row.map((d) => h(`i${d < 0 ? ".rest" : ""}`, { style: `flex:${Math.abs(d)}` })))));
