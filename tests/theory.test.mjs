@@ -87,6 +87,15 @@ test("tên nốt ghi trong lời là các nốt được tô", () => {
   assert.deepEqual(names(find("gam-truong")[3]), ["Rê", "Mi", "Fa thăng", "Sol", "La", "Si", "Đô thăng", "Rê"]);
 });
 
+test("nốt mẫu trên khuông nằm gọn quanh khuông, không rơi xuống nhiều dòng kẻ phụ", () => {
+  const demos = TOPICS.flatMap((t) => t.look.flatMap((l) => (l.type === "pick" ? l.options.map((o) => o[1]) : [l]))).filter((l) => l.type === "demo");
+  assert.ok(demos.length >= 7);
+  for (const { caption, piece } of demos) {
+    const [low, high] = piece.R ? [60, 81] : [43, 62];
+    for (const step of buildScore({ id: "x", ...piece }).steps) for (const n of step.notes) assert.ok(n.midi >= low && n.midi <= high, `${caption} ${n.midi}`);
+  }
+});
+
 test("nốt đố trên khuông đúng là phím phải bấm", () => {
   for (const t of TOPICS) {
     for (const [, goal] of t.ask) {

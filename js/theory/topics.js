@@ -111,10 +111,10 @@ export const GROUPS = [
         idea: "Vạch nhịp chia bản nhạc thành từng ô đều nhau. Hai con số ở đầu khuông cho biết mỗi ô có gì.",
         look: [{ type: "pick", label: "Số chỉ nhịp", options: [
           ["2/4", { type: "time", top: 2, bottom: 4, means: ["hai phách trong một ô", "nốt đen là một phách"], beat: beat("Một mạnh một nhẹ, như bước đi đều.", 2, [["Đen", [1, 1]]]) }],
-          ["4/4", { type: "time", top: 4, bottom: 4, means: ["bốn phách trong một ô", "nốt đen là một phách"], beat: beat("Mạnh ở phách 1. Đây là nhịp hay gặp nhất.", 4, [["Đen", [1, 1, 1, 1]]]) }],
           ["3/4", { type: "time", top: 3, bottom: 4, means: ["ba phách trong một ô", "nốt đen là một phách"], beat: beat("Mạnh ở phách 1 rồi hai phách nhẹ, như điệu valse.", 3, [["Đen", [1, 1, 1]]]) }],
+          ["4/4", { type: "time", top: 4, bottom: 4, means: ["bốn phách trong một ô", "nốt đen là một phách"], beat: beat("Mạnh ở phách 1. Đây là nhịp hay gặp nhất.", 4, [["Đen", [1, 1, 1, 1]]]) }],
           ["6/8", { type: "time", top: 6, bottom: 8, means: ["sáu móc đơn trong một ô", "đếm bằng móc đơn"], beat: beat("Mạnh ở 1 và 4, nghe thành hai nhóm ba.", 6, [["Móc đơn", Array(6).fill(1)]], { unit: 8, group: 3 }) }],
-        ] }, demo("Vạch đứng trên khuông là vạch nhịp. Qua mỗi vạch lại đếm từ 1.", { time: "3/4", R: ly`c'4 e g | f a c |`, absolute: true })],
+        ] }, demo("Vạch đứng trên khuông là vạch nhịp. Qua mỗi vạch lại đếm từ 1.", { time: "3/4", R: ly`c4 e g | f a c |` })],
         lessons: ["nhip-ba", "nhip-sau-tam"],
       },
       {
