@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "9b8a899";
+const VERSION = "98c8848";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "e883c2a693338d3e",
+  "css/app.css": "83f1a4ec89769aec",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -108,7 +108,7 @@ const FILES = {
   "js/view/stage2d.js": "3f1c477be8a7d158",
   "js/view/stage3d.js": "047a5265c0a96cd9",
   "js/view/test-view.js": "21de5c7781a95d85",
-  "js/view/trail.js": "ccbc927048a71e94",
+  "js/view/trail.js": "3ec68b2e45098722",
   "js/view/visuals.js": "5eaa0ff89b15e2d0",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",

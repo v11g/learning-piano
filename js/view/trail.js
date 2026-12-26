@@ -24,7 +24,7 @@ export function stepDots(lesson, at) {
 /**
  * Vừa xong một bước: đang ở đâu trong bài và trong lộ trình.
  * @param {number} at bước vừa chơi
- * @param {string} [nextHref] bước sắp tới, tô khác màu
+ * @param {string} [nextHref] bước sắp tới, tô khác màu. Chưa đạt thì không có, và chỉ vẽ các bước của bài cho gọn
  */
 export function trail(lesson, at, nextHref) {
   const steps = stepsOf(lesson);
@@ -40,8 +40,8 @@ export function trail(lesson, at, nextHref) {
   return h("section.trail", { "aria-label": "Lộ trình" },
     h("ol.trail-steps", groups.map((g) => h("li", h("span", g.title), h("span.trail-hands", g.steps.map((s) =>
       h(`b${s.done ? ".done" : ""}${s.i === at ? ".here" : ""}${s.href === nextHref ? ".next" : ""}`, s.done ? icon("check") : null, SHORT[s.hands ?? "ear"], s.done ? h("span.sr", ", đã đạt") : null)))))),
-    keys(part, { here: lesson, next }),
-    h("p.trail-where", h("span", `Bài ${lesson.number}: ${lesson.title}`), h("span", `${lessons.filter((l) => lessonProgress(l).complete).length}/${lessons.length} bài, ${part.title === level.title ? "" : `${part.title}, `}${level.title}`)));
+    nextHref && keys(part, { here: lesson, next }),
+    nextHref && h("p.trail-where", h("span", `Bài ${lesson.number}: ${lesson.title}`), h("span", `Xong ${lessons.filter((l) => lessonProgress(l).complete).length}/${lessons.length} bài, ${part.title === level.title ? "" : `${part.title}, `}${level.title}`)));
 }
 
 /** Cả lộ trình trên một hình: ba cấp, mỗi cấp là phần chung rồi tách hai nhánh, cuối cấp là bài kiểm tra. */

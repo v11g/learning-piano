@@ -550,8 +550,8 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 .goal-test.here { color: var(--right); box-shadow: inset 0 0 0 2px var(--right); }
 
 /* ---------- Khung hẹp ---------- */
-/* Màn hình thấp: bảng kết quả phủ cả trang, vì phần dưới không đủ chỗ */
-@media (max-height: 760px) {
+/* Màn hình thấp hoặc hẹp: bảng kết quả phủ cả trang, vì phần dưới không đủ chỗ */
+@media (max-height: 760px), (max-width: 699px) {
   .result { position: fixed; z-index: 5; }
 }
 @media (max-width: 699px) {
@@ -560,6 +560,12 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .overview li { grid-template-columns: minmax(0, 1fr); }
   .overview li > p { display: flex; align-items: baseline; gap: 8px; }
   .mini-keys { gap: 1px; }
+  .overview li { gap: 2px; margin-top: 10px; }
+  .overview .mini-keys { height: 18px; }
+  .overview .fork-roads { gap: 3px; }
+  .overview .run { gap: 1px; }
+  .overview .run small { line-height: 1.3; }
+  .overview .goal-test { width: 40px; height: 40px; }
   .road { gap: 7px; }
   .fork-roads { padding-left: 7px; }
   h1 { font-size: 27px; }
