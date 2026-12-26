@@ -5,6 +5,7 @@
 import { NOTE_NAMES, QUARTER, voicesOf } from "../practice/score.js";
 
 const LETTERS = "cdefgab";
+const BIGGER = 1.15; // cỡ nốt so với cỡ vừa mắt
 const LEFT = 14;
 const NAMES = { 1: "w", 2: "h", 4: "q", 8: "8", 16: "16", 32: "32", 64: "64" };
 const SVG = "http://www.w3.org/2000/svg";
@@ -46,8 +47,7 @@ export class Notation {
   }
 
   /**
-   * @param {{hands:string, names:boolean, fingers:"none"|"given"|"all", stretch?:number, beat?:number}} view
-   *   beat: bề rộng tối thiểu của một phách
+   * @param {{hands:string, names:boolean, fingers:"none"|"given"|"all", stretch?:number}} view
    * @param {number} [gap] khoảng cách hai khuông; không cho thì vẽ thử một lần rồi đặt vừa đủ
    */
   render(score, view, gap = 0) {
@@ -94,7 +94,7 @@ export class Notation {
       joined.forEach((group) => formatter.joinVoices(group));
       const minimum = formatter.preCalculateMinTotalWidth(voices);
       const beats = (measure.end - measure.start) / meter.beat;
-      const width = Math.max(minimum * 1.25 + 26, beats * (view.beat ?? 46) + 18) * stretch;
+      const width = Math.max(minimum * 1.25 + 26, beats * 46 + 18) * stretch;
       staves.forEach((stave) => stave.setWidth(head + width + 12));
       staves.forEach((stave) => stave.setNoteStartX(x + head));
       if (measure === score.measures.at(-1) && !score.open) staves.forEach((stave) => stave.setEndBarType(Vex.Flow.Barline.type.END));
@@ -142,8 +142,23 @@ export class Notation {
     this.svg.setAttribute("viewBox", `0 ${this.y0} ${this.width} ${this.naturalHeight}`);
     this.#zones();
     this.#dim(view.hands);
-    this.host.style.setProperty("--natural", Math.ceil(this.naturalHeight));
+    this.usual = this.#usualHeight(score, view, shown);
+    this.grow = Math.max(1, (BIGGER * this.naturalHeight) / this.usual); // khung phải cao thêm chừng này thì nốt mới đủ cỡ
+    this.host.style.setProperty("--grow", this.grow.toFixed(3));
     this.layout();
+  }
+
+  /** Chiều cao ước chừng của bản nhạc nếu chừa lề thoáng, làm mốc để cỡ nốt giữa các bài không chênh nhau nhiều. */
+  #usualHeight(score, view, shown) {
+    const events = (hand) => voicesOf(score.hands[hand]).flatMap((v) => v.events);
+    const top = openingClef(score, shown[0]) === "treble" ? 38 : 26; // Fa trên cùng của khóa Sol, La trên cùng của khóa Fa
+    const highest = Math.max(...events(shown[0]).flatMap((e) => e.pitches.map((p) => p.octave * 7 + p.step)));
+    const stack = (hand) => Math.max(...events(hand).map((e) => e.pitches.length));
+    const gap = shown.length < 2 ? 0 : view.names ? 136 + 13 * Math.max(0, stack("R") + stack("L") - 4) : 112;
+    const ledger = Math.max(0, (highest - top - 4) * 5);
+    const above = Math.max(0, -this.ink[shown[0]].top - (score.chords ? 30 : 34) - ledger);
+    const below = Math.max(score.pedal.length ? 18 : 0, this.ink[shown.at(-1)].bottom - 100);
+    return 108 + (score.chords ? 62 : 46) + (score.marks.length ? 20 : 0) + ledger + above + gap + below;
   }
 
   /** Khuông này có nét vẽ từ y này (tới y kia), cộng chừng 10 đơn vị cho bề cao của chữ và dấu hóa. */
@@ -468,10 +483,8 @@ export class Notation {
   layout() {
     if (!this.svg) return;
     const height = this.host.clientHeight || this.naturalHeight;
-    // To hết mức khung cho phép, miễn là bề ngang còn thấy trọn chừng một ô nhịp; bài dày nốt thì vẫn giữ từ 1,4 lần
-    const bar = this.bars.reduce((sum, b) => sum + b.end - b.x, 0) / this.bars.length;
-    const most = Math.min(2.5, Math.max(1.4, (this.host.clientWidth || 800) / bar));
-    this.scale = Math.min(most, Math.max(0.55, height / this.naturalHeight));
+    // Nhỉnh hơn cỡ vừa mắt một chút, nhưng không vượt ra ngoài khung
+    this.scale = Math.min(BIGGER * Math.min(1.9, Math.max(0.55, height / this.usual)), Math.max(0.55, height / this.naturalHeight));
     // VexFlow ghi cỡ gốc vào style, và style thắng thuộc tính, nên phải đặt lại ở style.
     this.svg.style.width = `${this.width * this.scale}px`;
     this.svg.style.height = `${this.naturalHeight * this.scale}px`;

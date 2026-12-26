@@ -16,7 +16,7 @@ const draw = (id, { width, height, names = false }) => {
   Object.defineProperty(host, "clientWidth", { value: width });
   Object.defineProperty(host, "clientHeight", { value: height });
   const notation = new Notation(host);
-  notation.render(score, { hands: Object.keys(score.hands).length > 1 ? "RL" : Object.keys(score.hands)[0], names, fingers: "given", beat: 38 });
+  notation.render(score, { hands: Object.keys(score.hands).length > 1 ? "RL" : Object.keys(score.hands)[0], names, fingers: "given" });
   return { score, host, notation };
 };
 // Mỗi bài dạy một bài hát là đủ đại diện, để kiểm thử không quá lâu
@@ -43,26 +43,32 @@ test("mọi chữ, số ngón và nốt nằm trong khung cắt; chữ của hai
   }
 });
 
-test("điện thoại cầm dọc: một tay to gần gấp đôi cỡ gốc, hai tay từ cỡ gốc trở lên", () => {
-  const scales = pieces.map((id) => {
-    const { notation, score } = draw(id, { width: 390, height: Object.keys(score0(id)).length > 1 ? 340 : 281 });
-    return { id, two: Object.keys(score.hands).length > 1, scale: notation.scale };
-  });
-  const middle = (list) => list.map((s) => s.scale).sort((a, b) => a - b)[list.length >> 1];
-  assert.ok(middle(scales.filter((s) => !s.two)) >= 1.8);
-  assert.ok(middle(scales.filter((s) => s.two)) >= 1.35);
-  for (const s of scales) assert.ok(s.scale >= 0.9, `${s.id} ${s.scale}`);
+test("cỡ nốt nhỉnh hơn mốc 1,15 lần, và khung cao thêm vừa đủ cho bài nhiều dòng kẻ phụ", () => {
+  for (const id of pieces) {
+    const score = buildScore(pieceById(id));
+    const host = document.createElement("div");
+    let height = 240;
+    Object.defineProperty(host, "clientWidth", { value: 390 });
+    Object.defineProperty(host, "clientHeight", { get: () => height });
+    const notation = new Notation(host);
+    notation.render(score, { hands: "RL", names: false, fingers: "given" });
+    assert.ok(notation.grow >= 1 && notation.grow < 1.6, `${id} ${notation.grow}`);
+    height = 240 * notation.grow;
+    notation.layout();
+    const before = Math.min(1.9, 240 / notation.usual);
+    assert.ok(notation.scale >= before * 1.14 && notation.scale <= before * 1.15 * notation.grow + 0.01, `${id} ${notation.scale / before}`);
+    assert.ok(notation.naturalHeight * notation.scale <= height + 1, `${id} bị cắt`);
+  }
 });
-const score0 = (id) => buildScore(pieceById(id)).hands;
 
 test("bản nhạc xếp hàng trên điện thoại: mỗi hàng gọn trong bề ngang, đủ mọi ô", () => {
   for (const id of ["joy", "elise-tron", "clementi", "petzold"].filter((x) => pieceById(x))) {
     const host = document.createElement("div");
     const score = buildScore(pieceById(id));
-    drawLines(host, score, { width: 290, most: 420 });
+    drawLines(host, score, { width: 410, most: 470 });
     const boxes = [...host.querySelectorAll("svg")].map((svg) => svg.getAttribute("viewBox").split(" ").map(Number));
     assert.ok(boxes.length > 1);
-    for (const [, , width] of boxes) assert.ok(width <= 440, `${id}: hàng rộng ${width}`);
+    for (const [, , width] of boxes) assert.ok(width <= 480, `${id}: hàng rộng ${width}`);
     assert.equal(host.querySelectorAll(".bar-zone").length, score.measures.length);
   }
 });

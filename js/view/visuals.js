@@ -125,7 +125,7 @@ export function demoVisual({ caption, piece, names = false }) {
     notation.follow(0);
     showStep(score.steps[0]);
   }
-  notation.render(score, { hands: "RL", names: true, fingers: names ? "none" : "all", beat: 38 });
+  notation.render(score, { hands: "RL", names: true, fingers: names ? "none" : "all" });
   rest();
   const observer = new ResizeObserver(() => notation.layout());
   observer.observe(host);

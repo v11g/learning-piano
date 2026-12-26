@@ -214,9 +214,14 @@ export class PracticeView {
   }
 
   #renderNotation() {
-    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given", beat: 38 });
-    // Bài hai tay hoặc nhiều dòng kẻ phụ thì khuông nhạc được phần cao hơn phím
-    this.main.style.setProperty("--sheet", `${Math.min(1.9, Math.max(1, 0.62 + this.notation.naturalHeight * 0.0036)).toFixed(2)}fr`);
+    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given" });
+    // Bài có nhiều nốt cao thấp thì khuông nhạc được chia thêm chiều cao, để nốt không nhỏ đi
+    const rows = (fr) => {
+      const share = Math.min(0.68, (fr / (1 + fr)) * this.notation.grow);
+      return `${(share / (1 - share)).toFixed(2)}fr`;
+    };
+    this.main.style.setProperty("--sheet", rows(0.8));
+    this.main.style.setProperty("--sheet-low", rows(1.35)); // điện thoại nằm ngang
     this.notation.showLoop(this.loop);
     if (this.mode === "wait" && this.session) this.#markWaiting();
   }

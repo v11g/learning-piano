@@ -341,7 +341,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .visual { background: var(--paper); border-radius: 16px; padding: 20px; }
 .visual figcaption { font-weight: 600; margin-bottom: 12px; max-width: 62ch; }
 .visual > button { margin-top: 14px; }
-.demo-notation { position: relative; height: clamp(150px, var(--natural, 110) * 1.9px, 340px); overflow: hidden; color: var(--ink); }
+.demo-notation { position: relative; height: calc(210px * var(--grow, 1)); overflow: hidden; color: var(--ink); }
 .flat-keyboard { display: block; width: 100%; height: auto; max-height: 190px; margin-top: 8px; touch-action: manipulation; }
 .flat-keyboard rect { stroke: #15161d; stroke-width: 1.5; fill: var(--ivory); }
 .flat-keyboard .black rect { fill: #15161d; }
@@ -517,7 +517,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .check-step { color: var(--muted); font-size: 15px; }
 .check { position: relative; }
 .check .coach { padding-inline: 0; text-align: left; min-height: 48px; }
-.check-notation { position: relative; height: clamp(170px, var(--natural, 120) * 1.9px, 340px); overflow: hidden; color: var(--ink); }
+.check-notation { position: relative; height: calc(230px * var(--grow, 1)); overflow: hidden; color: var(--ink); }
 .check-count { position: absolute; right: 28px; top: 12px; font-size: 64px; line-height: 1; font-weight: 800; color: var(--right); }
 .check .branch { background: var(--ground); }
 .flat-keyboard [data-state="hit"] rect { fill: #12a566; }
@@ -550,7 +550,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 /* ---------- Màn hình tập ---------- */
 /* Thanh đầu và thanh dưới nằm đè; phần còn lại chừa chỗ bằng padding, nên khi ẩn thanh thì khuông nhạc và phím nở ra êm */
 .practice {
-  position: relative; display: grid; grid-template-rows: minmax(130px, var(--sheet, 1fr)) minmax(150px, 1fr); height: 100vh; height: 100dvh; outline: 0;
+  position: relative; display: grid; grid-template-rows: minmax(130px, var(--sheet, 0.8fr)) minmax(150px, 1fr); height: 100vh; height: 100dvh; outline: 0;
   padding: var(--top-bar, 57px) 0 var(--bottom-bar, 61px); background: linear-gradient(var(--paper) 50%, var(--ebony) 50%);
 }
 .practice.focused { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
@@ -694,6 +694,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .keys .key { grid-template-columns: 22px minmax(0, 1fr) auto; padding-left: 56px; padding-right: 12px; gap: 10px; }
   .keys li:not(:last-child):not(:nth-child(7n + 3)):not(:nth-child(7n))::after { width: 46px; }
   .visual { padding: 16px; }
+  .demo-notation { height: calc(180px * var(--grow, 1)); }
   .beats { --name: 62px; }
   .beat-line, .beat-row { gap: 12px; }
   .beat-name { font-size: 14px; }
@@ -739,7 +740,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .result-card { padding: 14px 18px; }
   .result-card h2 { font-size: 21px; }
   .result-actions { margin-top: 10px; }
-  .practice { grid-template-rows: minmax(100px, 1.7fr) minmax(90px, 1fr); }
+  .practice { grid-template-rows: minmax(100px, var(--sheet-low, 1.35fr)) minmax(90px, 1fr); }
   .practice.focused { padding-top: var(--top-bar, 48px); } /* lời nhắc đứng yên trên dải này, chỉ các nút biến mất */
   /* Gọi nút ra giữa bài: hàng nút nằm trên vùng nốt rơi, phím đàn vẫn bấm được */
   .focused:not(.bare) > .controls { top: var(--stage-top, 50%); bottom: auto; }

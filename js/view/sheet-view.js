@@ -72,12 +72,12 @@ export function sheetView(root, { item, text, back, rewrite }) {
   let again = null; // trang vẽ lại sau khi đổi tên hoặc đổi bè
   const widthNow = () => {
     const room = lines.clientWidth || 900;
-    return room < 520 ? 290 : room < 860 ? 520 : 700; // màn hình thì nốt to hơn trên giấy
+    return room < 520 ? 410 : room < 860 ? 660 : 940; // màn hình thì nốt to hơn trên giấy một chút
   };
   const draw = (width) => {
     if (width === drawn) return;
     drawn = width;
-    drawLines(lines, score, { width, most: width < 400 ? 420 : width });
+    drawLines(lines, score, { width, most: width < 500 ? 470 : width });
   };
   const show = () => {
     const piece = pieceOf(item, variant);

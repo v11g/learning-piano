@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "aafaaad";
+const VERSION = "85ac73b";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "78b52e62d5cb1ca0",
+  "css/app.css": "a4a44dd3f8aa4e42",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -98,13 +98,13 @@ const FILES = {
   "js/view/lesson-view.js": "8877655dfdfb3b7b",
   "js/view/level-view.js": "de0c5477b31960b3",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",
-  "js/view/notation.js": "f3b48243fb88fc2e",
+  "js/view/notation.js": "226a38fc7fb55704",
   "js/view/path-view.js": "00ae2bb5b6b97faf",
   "js/view/placement-view.js": "2cb2f438ed54e0f2",
-  "js/view/practice-view.js": "caeeae757a9b18ae",
+  "js/view/practice-view.js": "da67bcdfd3c6f093",
   "js/view/settings-view.js": "614d2a4a29fb697d",
   "js/view/sheet-lines.js": "fa20e05400b26ce0",
-  "js/view/sheet-view.js": "969776805167f20f",
+  "js/view/sheet-view.js": "ede6f252098cd27c",
   "js/view/sheets-view.js": "d4527aa8101c0be0",
   "js/view/shell.js": "ab103d2e8bd394ac",
   "js/view/stage2d.js": "3f1c477be8a7d158",
@@ -113,7 +113,7 @@ const FILES = {
   "js/view/theory-view.js": "c56d506de95c63e4",
   "js/view/theory-visuals.js": "82eee82cd1c2db65",
   "js/view/try-keys.js": "e91a43200319cc1d",
-  "js/view/visuals.js": "b493c46459aeb061",
+  "js/view/visuals.js": "9a1260163ac36b32",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",
   "sheets/ban-nhac-tap-piano.pdf": "49f5d84af41d185e",
