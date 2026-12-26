@@ -445,7 +445,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .note-key.black rect { fill: #15161d; }
 .note-key.white.chosen rect { fill: #cfe0ff; }
 .note-key.black.chosen rect { fill: #2f6fe0; }
-.note-key.on rect, .note-key.black.on rect { fill: #e07222; }
+.note-key:is(.white, .black).on rect, .note-key:is(.white, .black).chosen.on rect { fill: #e07222; }
 .note-keys text { font-family: "Be Vietnam Pro", sans-serif; }
 .note-key text { pointer-events: none; }
 .note-key .name { font-size: 14px; font-weight: 800; fill: #9a9da6; }
@@ -497,8 +497,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .thumb .white.chosen { fill: #8db6fb; }
 .thumb .black.chosen { fill: #2f6fe0; }
 .thumb .arc { fill: none; stroke: #e07222; stroke-width: 1.4; }
-.thumb svg path, .thumb svg rect { stroke: currentColor; }
-.thumb div > svg path, .thumb div > svg rect { fill: currentColor; }
+.thumb div > svg path, .thumb div > svg rect { fill: currentColor; stroke: currentColor; }
 .thumb text { font: 800 9px "Be Vietnam Pro", sans-serif; fill: var(--ink); }
 .small-bars { display: grid; gap: 6px; width: 150px; }
 .small-bars span { display: flex; gap: 3px; }
@@ -648,6 +647,17 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 @media (max-width: 699px) {
   .theory .degrees { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .theory-idea { font-size: 19px; }
+  .topics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .topic { grid-template-rows: 72px auto; gap: 8px; padding: 12px; font-size: 15px; }
+  .topic-name { gap: 6px; }
+  .topic-name small { min-width: 0; }
+  .thumb svg { height: 66px; }
+  .thumb > div { max-width: 100%; }
+  .small-bars { width: 110px; }
+  .small-bars i { height: 16px; }
+  .small-text { font-size: 22px; }
+  .small-time { font-size: 36px; }
+  .session b { flex-basis: 100%; }
   .try { padding: 16px; }
   .result-card { padding: 18px; }
   h1 { font-size: 27px; }

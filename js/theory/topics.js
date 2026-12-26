@@ -215,7 +215,7 @@ export const GROUPS = [
     topics: [
       {
         id: "bai-tap", title: "Ba bài tập khởi đầu", thumb: { text: "C G Am F" },
-        idea: "Một bài cho tai, một bài cho nhịp, một bài cho tay. Mỗi bài dùng lại những điều đã đọc ở trên.",
+        idea: "Một bài cho tai, một bài cho nhịp, một bài cho tay. Mỗi bài dùng lại những điều đã đọc ở các chủ đề trước.",
         look: [
           { type: "keys", caption: "1. Tai: nghe từng nốt của gam Đô, hát lại tên nốt, rồi mới bấm.", options: [scale("Gam Đô", 60, MAJOR)] },
           beat("2. Nhịp: đếm thành tiếng 1 2 3 4 và gõ theo, phách 1 mạnh hơn.", 4, [["Đen", [1, 1, 1, 1]]]),
