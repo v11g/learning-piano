@@ -14,6 +14,8 @@ import { leaveFullscreen } from "./view/focus.js";
 import { homeView } from "./view/home-view.js";
 import { lessonView } from "./view/lesson-view.js";
 import { lockedView } from "./view/level-view.js";
+import { theoryIndex, theoryTopic } from "./view/theory-view.js";
+import { topicById } from "./theory/topics.js";
 import { listenView } from "./view/listen-view.js";
 import { pathView } from "./view/path-view.js";
 import { placementView } from "./view/placement-view.js";
@@ -71,6 +73,7 @@ function screenOf(address) {
   if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => listening(ear) };
   if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
   if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
+  if (page === "nhac-ly") return topicById(id) ? { place: "nhac-ly", exact: false, draw: () => theoryTopic(root, topicById(id)) } : { place: "nhac-ly", list: true, draw: () => theoryIndex(root) };
   if (page === "ban-nhac" && id && hands) return { place: "ban-nhac", screen: "practice", task: true, draw: () => withLibrary(() => sheetPractice(id, pieceId, hands)) };
   if (page === "ban-nhac" && id) return { place: "ban-nhac", exact: false, draw: () => withLibrary(() => sheetPage(id, pieceId)) };
   if (page === "ban-nhac") return { place: "ban-nhac", list: true, draw: () => withLibrary(() => library.sheetsView(root, { query: address.query, rewrite: remember })) };

@@ -55,7 +55,8 @@ export function flatKeyboard(from, to, { onKey, label = "Bàn phím" } = {}) {
   return { root, show };
 }
 
-export function demoVisual({ caption, piece }) {
+/** @param {{caption:string, piece:object, names?:boolean}} spec names: ghi tên nốt lên phím thay cho số ngón */
+export function demoVisual({ caption, piece, names = false }) {
   const score = buildScore({ id: "demo", ...piece });
   const midis = score.steps.flatMap((s) => s.notes.map((n) => n.midi));
   const host = h("div.demo-notation");
@@ -71,7 +72,7 @@ export function demoVisual({ caption, piece }) {
   const showStep = (step) => {
     notation.clearMarks();
     for (const n of step.notes) notation.mark(n.id, "now");
-    keyboard.show(new Map(step.notes.map((n) => [n.midi, n])));
+    keyboard.show(new Map(step.notes.map((n) => [n.midi, names ? { ...n, finger: midiName(n.midi, score.fifths < 0).split(" ")[0] } : n])));
   };
   async function sound(midi) {
     audio();
@@ -124,7 +125,7 @@ export function demoVisual({ caption, piece }) {
     notation.follow(0);
     showStep(score.steps[0]);
   }
-  notation.render(score, { hands: "RL", names: true, fingers: "all" });
+  notation.render(score, { hands: "RL", names: true, fingers: names ? "none" : "all" });
   rest();
   const observer = new ResizeObserver(() => notation.layout());
   observer.observe(host);
@@ -153,7 +154,7 @@ export function chordAt([name, pitch], degree) {
  * Bảng đổi giọng: chọn giọng, mỗi bậc hiện hợp âm tương ứng, bấm để nghe.
  * `song` là khoảng [thấp nhất, cao nhất] của một bài tính từ nốt chủ, tô sẵn hai phím đó.
  */
-export function keysVisual({ caption, degrees, song }) {
+export function keysVisual({ caption, degrees, song, all = "Nghe cả vòng" }) {
   const keyboard = flatKeyboard(48, 84, { label: "Bàn phím" });
   const buttons = h("div.degrees");
   let tonic = TONICS[song ? 4 : 0];
@@ -166,7 +167,7 @@ export function keysVisual({ caption, degrees, song }) {
     }), buttons, keyboard.root,
     h("div.row", song
       ? [h("button", { type: "button", onclick: () => ends(0) }, icon("play"), h("span", "Nốt thấp nhất")), h("button", { type: "button", onclick: () => ends(1) }, icon("play"), h("span", "Nốt cao nhất"))]
-      : h("button", { type: "button", onclick: () => play(degrees) }, icon("play"), h("span", "Nghe cả vòng"))));
+      : h("button", { type: "button", onclick: () => play(degrees) }, icon("play"), h("span", all))));
 
   // Giọng Sol: Rê ngay trên Đô giữa tới Rê phía trên. Các giọng khác lấy vị trí gần đó nhất.
   const base = () => (tonic[1] > 7 ? 48 : 60) + tonic[1];
