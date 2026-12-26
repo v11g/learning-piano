@@ -66,3 +66,20 @@ test("bản nhạc xếp hàng trên điện thoại: mỗi hàng gọn trong b�
     assert.equal(host.querySelectorAll(".bar-zone").length, score.measures.length);
   }
 });
+
+test("đứng ở nốt đầu thì thấy cả khóa nhạc, và con trỏ luôn nằm trong màn hình khi đi tiếp", () => {
+  const left = (el) => Number(/translate3d\((-?[\d.]+)px/.exec(el.style.transform)[1]);
+  for (const id of ["petzold", "joy", "clair-de-lune", "ba-hop-am"]) {
+    const { notation, score } = draw(id, { width: 390, height: 300 });
+    notation.follow(0);
+    if (notation.anchors[0].x * notation.scale < 290) assert.ok(left(notation.scroller) >= 0, id);
+    let before = Infinity;
+    for (const { tick } of notation.anchors) {
+      notation.follow(tick);
+      assert.ok(left(notation.cursor) >= 0 && left(notation.cursor) <= 390, `${id} ở ${tick}: ${left(notation.cursor)}`);
+      assert.ok(left(notation.scroller) <= before, `${id}: khuông không được chạy lùi`);
+      before = left(notation.scroller);
+    }
+    assert.ok(score.measures.length > 0);
+  }
+});

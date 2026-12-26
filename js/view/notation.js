@@ -484,7 +484,11 @@ export class Notation {
     const width = this.host.clientWidth || 800;
     const x = this.xAt(tick) * this.scale;
     const total = this.width * this.scale;
-    const shift = total <= width ? (total - width) / 2 : Math.min(Math.max(0, x - width * 0.34), total - width);
+    // Nốt đầu thì còn thấy trọn khóa nhạc và số chỉ nhịp, rồi con trỏ lùi dần về một phần ba bên trái để thấy trước
+    const first = this.anchors[0].x * this.scale;
+    const start = Math.max(0, first - width * 0.75);
+    const wanted = Math.max(start, Math.min(x - width * 0.34, start + (x - first) * 1.6));
+    const shift = total <= width ? (total - width) / 2 : Math.min(wanted, total - width);
     this.scroller.style.transform = `translate3d(${-shift}px,0,0)`;
     this.cursor.style.transform = `translate3d(${x - shift}px,0,0)`;
   }
