@@ -45,8 +45,12 @@ export class Notation {
     this.marks = new Map();
   }
 
-  /** @param {{hands:string, names:boolean, fingers:"none"|"given"|"all"}} view */
-  render(score, view, lift = 0) {
+  /**
+   * @param {{hands:string, names:boolean, fingers:"none"|"given"|"all", stretch?:number, beat?:number}} view
+   *   beat: bề rộng tối thiểu của một phách
+   * @param {number} [gap] khoảng cách hai khuông; không cho thì vẽ thử một lần rồi đặt vừa đủ
+   */
+  render(score, view, gap = 0) {
     const { Renderer, Stave, StaveConnector, Voice, Formatter } = Vex.Flow;
     this.score = score;
     this.view = view;
@@ -54,14 +58,10 @@ export class Notation {
     this.scroller.replaceChildren();
     const both = Boolean(score.hands.R && score.hands.L);
     const shown = both ? ["R", "L"] : [score.hands.R ? "R" : "L"];
-    this.markRoom = score.marks.length ? 20 : 0;
-    this.topY = lift + this.markRoom + (score.chords ? 62 : 46) + this.#ledgerRoom(score, shown[0]);
-    // Tên nốt của hai tay cùng nằm giữa hai khuông: hợp âm càng nhiều nốt thì khuông càng xa nhau
-    const stack = (hand) => Math.max(...voicesOf(score.hands[hand]).flatMap((v) => v.events.map((e) => e.pitches.length)));
-    const gap = view.names && both ? 136 + 13 * Math.max(0, stack("R") + stack("L") - 4) : 112;
-    const bottom = this.topY + (both ? gap : 0) + 100;
-    this.naturalHeight = bottom + 8;
-    this.staffY = Object.fromEntries(shown.map((h, i) => [h, this.topY + i * gap - 40]));
+    this.staffY = Object.fromEntries(shown.map((h, i) => [h, 40 + i * (gap || 112)]));
+    // Mép trên và mép dưới của mọi thứ vẽ ở mỗi khuông, tính từ dòng trên cùng. Khóa Sol nhô ra khỏi khuông.
+    this.ink = Object.fromEntries(shown.map((h) => [h, openingClef(score, h) === "treble" ? { top: -16, bottom: 58 } : { top: -4, bottom: 46 }]));
+    this.near = Object.fromEntries(shown.map((h) => [h, new Map()])); // như trên nhưng theo từng phách, để hai khuông chỉ xa nhau ở chỗ thật sự chạm
 
     const renderer = new Renderer(this.scroller, Renderer.Backends.SVG);
     const context = renderer.getContext();
@@ -72,7 +72,6 @@ export class Notation {
     let x = LEFT;
     this.bars = [];
     this.shared = [];
-    const numbers = []; // chỗ đặt số của chùm
     for (const measure of score.measures) {
       const { meter } = measure;
       const first = measure.index === 0;
@@ -95,7 +94,7 @@ export class Notation {
       joined.forEach((group) => formatter.joinVoices(group));
       const minimum = formatter.preCalculateMinTotalWidth(voices);
       const beats = (measure.end - measure.start) / meter.beat;
-      const width = Math.max(minimum * 1.25 + 26, beats * 46 + 18) * stretch;
+      const width = Math.max(minimum * 1.25 + 26, beats * (view.beat ?? 46) + 18) * stretch;
       staves.forEach((stave) => stave.setWidth(head + width + 12));
       staves.forEach((stave) => stave.setNoteStartX(x + head));
       if (measure === score.measures.at(-1) && !score.open) staves.forEach((stave) => stave.setEndBarType(Vex.Flow.Barline.type.END));
@@ -114,7 +113,7 @@ export class Notation {
         part.beams.forEach((beam) => beam.setContext(context).draw());
         part.tuplets.forEach((tuplet) => {
           tuplet.setContext(context).draw();
-          numbers.push(tuplet.getYPosition());
+          this.#reach(shown[i], tuplet.getYPosition(), undefined, measure.start);
         });
         part.map.forEach((note, id) => placed.set(id, note));
       });
@@ -129,25 +128,43 @@ export class Notation {
 
     this.#ties(score, shown, placed, context);
     this.#anchors(score, shown, placed);
-    this.edges = { top: Math.min(this.topY, ...numbers) - 10, bottom: Math.max(0, ...numbers) + 10 }; // số của chùm ba, chùm hai
     this.#labels(score, shown, placed, view);
-    const short = (score.chords ? 32 : 12) + this.markRoom - this.edges.top;
-    if (short > 0 && !lift) return this.render(score, view, short); // số ngón vượt mép trên: hạ cả khuông xuống
-    this.pedalY = Math.max(bottom + 14, this.edges.bottom + 14);
-    this.naturalHeight = Math.max(bottom, score.pedal.length ? this.pedalY + 4 : this.edges.bottom) + 8;
-    renderer.resize(this.width, this.naturalHeight);
-    this.svg.setAttribute("viewBox", `0 0 ${this.width} ${this.naturalHeight}`);
+    if (both && !gap) {
+      const fit = this.#fit(score);
+      if (Math.abs(fit - 112) > 4) return this.render(score, view, fit);
+    }
+    this.#headings(score, shown[0]);
     this.#expression(score, shown);
+    const last = shown.at(-1);
+    this.naturalHeight = Math.max(this.staffY[last] + 40 + this.ink[last].bottom, score.pedal.length ? this.pedalY + 3 : 0) + 4 - this.y0;
+    renderer.resize(this.width, this.naturalHeight);
+    this.svg.setAttribute("viewBox", `0 ${this.y0} ${this.width} ${this.naturalHeight}`);
     this.#zones();
     this.#dim(view.hands);
+    this.host.style.setProperty("--natural", Math.ceil(this.naturalHeight));
     this.layout();
   }
 
-  /** Chỗ trống thêm phía trên khi bài có nốt cao nhiều dòng kẻ phụ. */
-  #ledgerRoom(score, hand) {
-    const top = openingClef(score, hand) === "treble" ? 38 : 26; // Fa trên cùng của khóa Sol, La trên cùng của khóa Fa
-    const highest = Math.max(...voicesOf(score.hands[hand]).flatMap((v) => v.events).flatMap((e) => e.pitches.map((p) => p.octave * 7 + p.step)));
-    return Math.max(0, (highest - top - 4) * 5);
+  /** Khuông này có nét vẽ từ y này (tới y kia), cộng chừng 10 đơn vị cho bề cao của chữ và dấu hóa. */
+  #reach(hand, from, to = from, tick = 0) {
+    const beat = Math.floor(tick / this.score.beat);
+    const staff = this.staffY[hand] + 40;
+    const { near } = this;
+    if (!near[hand].has(beat)) near[hand].set(beat, { top: 0, bottom: 40 });
+    for (const ink of [this.ink[hand], near[hand].get(beat)]) {
+      ink.top = Math.min(ink.top, from - staff - 10);
+      ink.bottom = Math.max(ink.bottom, to - staff + 10);
+    }
+  }
+  /** Khoảng cách nhỏ nhất giữa hai khuông để không phách nào chạm nhau. */
+  #fit(score) {
+    const { R, L } = this.near;
+    const spoken = new Set(score.dynamics.flatMap(({ start }) => [0, 1].map((k) => Math.floor(start / score.beat) + k)));
+    let fit = 88;
+    for (const beat of new Set([...R.keys(), ...L.keys(), ...spoken])) {
+      fit = Math.max(fit, (R.get(beat)?.bottom ?? 40) - (L.get(beat)?.top ?? 0) + 4 + (spoken.has(beat) ? 18 : 0));
+    }
+    return fit;
   }
 
   /** Dấu hóa cần viết trong một ô, xét chung các bè theo thứ tự thời gian. */
@@ -298,6 +315,7 @@ export class Notation {
         const ys = note.getYs();
         let top = Math.min(...ys) - 6;
         let low = Math.max(...ys) + 6;
+        this.#reach(hand, top + 2, low - 2, event.start);
         if (event.base > 1) {
           const up = note.getStemDirection() > 0;
           const { topY } = note.getStemExtents(); // đầu đuôi nốt, đã tính cả thanh ngang
@@ -310,6 +328,7 @@ export class Notation {
           if (note.getStemDirection() > 0) low += 9;
           else top -= 9;
         }
+        this.#reach(hand, top + 7, low - 7, event.start);
         const x = note.getAbsoluteX() + 6;
         const fresh = event.pitches.filter((p) => !p.tied);
         const two = parts.length > 1; // hai bè: tên nốt nằm cùng phía với số ngón của bè đó, lùi ra ngoài
@@ -320,8 +339,7 @@ export class Notation {
           list.forEach((p, i) => {
             const y = above !== second ? Math.min(staffTop - 7, top - 6) - (list.length - 1 - i) * 11 : Math.max(staffBottom + 15, low + 13) + i * 11;
             this.#text(x, y, p.finger, `finger hand-${hand}`);
-            this.edges.top = Math.min(this.edges.top, y);
-            this.edges.bottom = Math.max(this.edges.bottom, y);
+            this.#reach(hand, y - 1, y - 7, event.start);
           });
         }
         if (view.names && fresh.length) {
@@ -330,30 +348,47 @@ export class Notation {
           const names = [...fresh].sort((a, b) => b.midi - a.midi).map((p) => NOTE_NAMES[p.step] + (p.alter > 0 ? "♯" : p.alter < 0 ? "♭" : ""));
           const last = (names.length - 1) * 13;
           names.forEach((n, i) => this.#text(x, under ? y + i * 13 : y - last + i * 13, n, "note-name"));
-          if (under) this.edges.bottom = Math.max(this.edges.bottom, y + last);
-          else this.edges.top = Math.min(this.edges.top, y - last);
+          this.#reach(hand, under ? y : y - last, (under ? y + last : y) - 7, event.start);
         }
       }
     }
     for (const notes of this.shared) {
       const x = notes.reduce((sum, n) => sum + n.getAbsoluteX() + 6, 0) / notes.length;
-      this.#text(x, Math.min(...notes.map((n) => n.getStemExtents().topY)) - 6, "3", "tuplet-number");
+      const y = Math.min(...notes.map((n) => n.getStemExtents().topY)) - 6;
+      this.#text(x, y, "3", "tuplet-number");
+      // Số nằm ở khuông nào thì tính cho khuông đó; nét vẽ quanh nó đã tính theo từng nốt rồi
+      const hand = shown.find((h) => y < this.staffY[h] + 80) ?? shown.at(-1);
+      this.#reach(hand, y, undefined, -1);
     }
+  }
+
+  /** Tên hợp âm và tên đoạn, nằm ngay trên nét cao nhất. Từ đó ra mép trên của cả hình. */
+  #headings(score, hand) {
+    let y = this.staffY[hand] + 40 + this.ink[hand].top;
     if (score.chords) {
       score.chords.split("|").forEach((bar, i) => {
         const measure = score.measures[i + (score.pickup && !score.continued ? 1 : 0)];
         if (!measure) return;
         const list = bar.trim().split(/\s+/);
-        list.forEach((name, k) => name !== "." && this.#text(this.xAt(measure.start + ((measure.end - measure.start) * k) / list.length) - 6, 18 + this.markRoom, name, "chord-name"));
+        list.forEach((name, k) => name !== "." && this.#text(this.xAt(measure.start + ((measure.end - measure.start) * k) / list.length) - 6, y - 3, name, "chord-name"));
       });
+      y -= 18;
     }
-    for (const { measure, text } of score.marks) this.#text(this.xAt(score.measures[measure].start) - 6, 16, text, "section-name");
+    for (const { measure, text } of score.marks) this.#text(this.xAt(score.measures[measure].start) - 6, y - 3, text, "section-name");
+    this.y0 = y - (score.marks.length ? 18 : 0) - 4;
   }
 
   /** Sắc thái giữa hai khuông và pedal vang ở dưới cùng. */
   #expression(score, shown) {
-    const y = this.staffY[shown[0]] + 40 + (shown.length > 1 ? 78 : 66);
-    for (const { start, text } of score.dynamics) this.#text(this.xAt(start) - 10, y, text, "dynamic");
+    const [first] = shown;
+    for (const { start, text } of score.dynamics) {
+      const beat = Math.floor(start / score.beat);
+      const low = Math.max(48, ...[0, 1].map((k) => this.near[first].get(beat + k)?.bottom ?? 40));
+      this.#text(this.xAt(start) - 10, this.staffY[first] + 40 + low + 12, text, "dynamic");
+      if (shown.length < 2) this.ink[first].bottom = Math.max(this.ink[first].bottom, low + 16);
+    }
+    const last = shown.at(-1);
+    this.pedalY = this.staffY[last] + 40 + this.ink[last].bottom + 12;
     for (const { start, end } of score.pedal) {
       const path = document.createElementNS(SVG, "path");
       const [from, to] = [this.xAt(start) - 4, this.xAt(end) - 9];
@@ -368,7 +403,7 @@ export class Notation {
     this.zones = this.bars.map((bar, i) => {
       const rect = document.createElementNS(SVG, "rect");
       rect.setAttribute("x", bar.x);
-      rect.setAttribute("y", 0);
+      rect.setAttribute("y", this.y0);
       rect.setAttribute("width", bar.end - bar.x);
       rect.setAttribute("height", this.naturalHeight);
       rect.setAttribute("class", "bar-zone");
@@ -432,7 +467,10 @@ export class Notation {
   layout() {
     if (!this.svg) return;
     const height = this.host.clientHeight || this.naturalHeight;
-    this.scale = Math.min(1.9, Math.max(0.55, height / this.naturalHeight));
+    // To hết mức khung cho phép, miễn là bề ngang còn thấy trọn chừng một ô nhịp; bài dày nốt thì vẫn giữ từ 1,4 lần
+    const bar = this.bars.reduce((sum, b) => sum + b.end - b.x, 0) / this.bars.length;
+    const most = Math.min(2.5, Math.max(1.4, (this.host.clientWidth || 800) / bar));
+    this.scale = Math.min(most, Math.max(0.55, height / this.naturalHeight));
     // VexFlow ghi cỡ gốc vào style, và style thắng thuộc tính, nên phải đặt lại ở style.
     this.svg.style.width = `${this.width * this.scale}px`;
     this.svg.style.height = `${this.naturalHeight * this.scale}px`;

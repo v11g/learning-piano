@@ -2,6 +2,7 @@
 import { DRILLS, lessonById } from "../course/course.js";
 import { isOpen } from "../course/path.js";
 import { GROUPS, TOPICS, topicById } from "../theory/topics.js";
+import { STEP_WAIT, advance, autoNext } from "./advance.js";
 import { h, icon } from "./dom.js";
 import { theoryVisual, thumb } from "./theory-visuals.js";
 import { tryKeys } from "./try-keys.js";
@@ -19,14 +20,19 @@ export function theoryIndex(root) {
   return null;
 }
 
-export function theoryTopic(root, topic) {
+export function theoryTopic(root, topic, go) {
   const visuals = topic.look.map(theoryVisual);
-  const quiz = topic.ask.length ? tryKeys(topic.ask) : null;
+  const [before, after] = [TOPICS[topic.number - 2], TOPICS[topic.number]];
+  let going = null; // hết câu hỏi thì tự mở chủ đề sau; làm lại từ đầu thì thôi
+  const onDone = (signal) => {
+    going = after && autoNext() ? advance({ next: { href: hrefOf(after), label: `Tiếp: ${after.title}` }, seconds: STEP_WAIT, go, signal }) : null;
+    return going?.nodes ?? [];
+  };
+  const quiz = topic.ask.length ? tryKeys(topic.ask, { onDone, onAgain: () => going?.stop() }) : null;
   const links = [
     ...topic.lessons.map(lessonById).filter(isOpen).map((l) => [`#/bai/${l.id}`, `Bài ${l.number}: ${l.title}`]),
     ...topic.drills.map((id) => DRILLS.find((d) => d.id === id)).map((d) => [`#/doc-not/${d.id}`, `Đọc nốt nhanh: ${d.title}`]),
   ];
-  const [before, after] = [TOPICS[topic.number - 2], TOPICS[topic.number]];
   root.replaceChildren(h("main.theory",
     h("header.lesson-top", h("a.icon-button", { href: "#/nhac-ly", "aria-label": "Về mục lục nhạc lý" }, icon("back")),
       h("div", h("p", `Nhạc lý ${topic.number}, ${topic.group.toLowerCase()}`), h("h1", topic.title), h("p.theory-idea", topic.idea))),

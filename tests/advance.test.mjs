@@ -130,8 +130,8 @@ test("còn đánh đàn linh tinh thì chờ thêm", async () => {
   assert.equal(here(), "#/bai/khoa-fa");
 });
 
-test("chạm màn hình, Esc, hay nút Ở lại đều dừng; nút đi tiếp vẫn còn", async () => {
-  const stops = [() => touch(), () => window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })), () => button("Ở lại").click()];
+test("Esc hay nút Ở lại thì dừng; nút đi tiếp vẫn còn", async () => {
+  const stops = [() => window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })), () => button("Ở lại").click()];
   for (const stop of stops) {
     await go("#/bai/do-dai-not/ba-truong-do/R");
     play();
@@ -147,7 +147,74 @@ test("chạm màn hình, Esc, hay nút Ở lại đều dừng; nút đi tiếp 
   assert.equal(here(), "#/bai/do-dai-not/mary-phai/R");
 });
 
-test("trang của bài mới: có hình minh họa thì chờ 20 giây, chạm để xem tiếp, bấm Tập ngay thì vào luôn", async () => {
+test("chạm màn hình không làm mất phần tự đi, chỉ đếm lại từ đầu", async () => {
+  await go("#/bai/do-dai-not/ba-truong-do/R");
+  play();
+  await wait(4);
+  touch();
+  await wait(4);
+  assert.equal(here(), "#/bai/do-dai-not/ba-truong-do/R");
+  await wait(1.5);
+  assert.equal(here(), "#/bai/do-dai-not/mary-phai/R");
+});
+
+test("tiếng ồn liên tục trong phòng không giữ trang lại mãi", async () => {
+  await lastOfLessonTwo();
+  play();
+  for (let i = 0; i < 30 && here() !== "#/bai/khoa-fa"; i++) {
+    await wait(1);
+    heard([48]);
+  }
+  assert.equal(here(), "#/bai/khoa-fa");
+});
+
+test("bấm Tập tiếp ở trang đầu: trang của bài tự vào phần tập; Bài sau cũng vậy", async () => {
+  await go("#/");
+  $(".continue").click();
+  await tick();
+  assert.equal(here(), "#/bai/nam-not-khoa-sol");
+  assert.ok($(".opening .go-next"));
+  await wait(21);
+  assert.equal(here(), stepsOf(lessonById("nam-not-khoa-sol"))[0].href);
+  await go("#/bai/nam-not-khoa-sol");
+  assert.equal($(".go-next"), null);
+  $(".lesson-next a").click();
+  await tick();
+  assert.equal(here(), "#/bai/do-dai-not");
+  await wait(21);
+  assert.equal(here(), stepsOf(lessonById("do-dai-not"))[0].href);
+});
+
+test("bài chỉ có vài lượt bấm: vấp một lần vẫn đạt và được đánh dấu xong, vấp hai lần thì chưa", async () => {
+  await go("#/bai/ba-hop-am/ba-hop-am/L");
+  play(2);
+  assert.equal($(".go-next"), null);
+  await go("#/bai/ba-hop-am");
+  await go("#/bai/ba-hop-am/ba-hop-am/L");
+  play(1);
+  assert.ok($(".go-next"));
+  assert.ok(stepsOf(lessonById("ba-hop-am"))[0].done);
+});
+
+test("nhạc lý: đúng hết câu hỏi thì tự mở chủ đề sau, làm lại từ đầu thì thôi", async () => {
+  const solve = () => {
+    for (const midi of [60, 67, 64, 69, 71]) {
+      heard([midi]);
+      button("Câu kế")?.click();
+      clock.time += 0.3;
+    }
+  };
+  await go("#/nhac-ly/bay-not");
+  solve();
+  button("Làm lại từ đầu").click();
+  await wait(12);
+  assert.equal(here(), "#/nhac-ly/bay-not");
+  solve();
+  await wait(5.2);
+  assert.equal(here(), "#/nhac-ly/quang-tam");
+});
+
+test("trang của bài mới: có hình minh họa thì chờ 20 giây, chạm thì đếm lại, bấm Tập ngay thì vào luôn", async () => {
   await lastOfLessonTwo();
   play();
   await wait(5.2);
@@ -155,13 +222,14 @@ test("trang của bài mới: có hình minh họa thì chờ 20 giây, chạm �
   assert.match($(".opening").textContent, /Xem hình minh họa/);
   await wait(10);
   touch($(".visual"));
-  await wait(40);
+  await wait(15);
   assert.equal(here(), "#/bai/khoa-fa");
   button("Tập ngay").click();
   await tick();
   assert.equal(here(), stepsOf(lessonById("khoa-fa"))[0].href);
-  await go("#/bai/khoa-fa"); // tự mở thì không đếm gì cả
-  assert.equal($(".opening"), null);
+  await go("#/bai/khoa-fa"); // tự mở từ danh sách thì chỉ có nút, không đếm
+  assert.equal($(".opening .go-next"), null);
+  assert.equal(button("Tập ngay").getAttribute("href"), stepsOf(lessonById("khoa-fa"))[0].href);
 });
 
 test("nhảy qua một mục thì cuối bài quay lại mục đó, rồi mới sang bài sau", async () => {

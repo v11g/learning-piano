@@ -12,7 +12,7 @@ import { demoVisual, keysVisual } from "./visuals.js";
 const VISUALS = { demo: demoVisual, beat: beatVisual, keys: keysVisual };
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
-/** @param {{next:object, seconds:number, go:function}} [start] vừa tự sang bài này: đếm ngược rồi vào tập */
+/** @param {{next:object, seconds:number, go?:function, note?:string}} [start] có `go` là đang đi theo lộ trình: đếm ngược rồi vào tập */
 export function lessonView(root, lesson, start = null) {
   const controller = new AbortController();
   const visuals = lesson.look.map((v, i) => VISUALS[v.type](v, { input: lesson.look.findIndex((x) => x.type === "beat") === i })); // một trang chỉ cần một hàng nút micro
@@ -45,8 +45,9 @@ export function lessonView(root, lesson, start = null) {
     return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), `${where}. ${why}`);
   });
   let opening = null;
-  if (start) {
-    const note = h("p", { role: "status" }, `Bài mới. ${visuals.length ? `Xem hình minh họa, ${start.seconds} giây nữa` : `${start.seconds} giây nữa`} trang tự mở phần tập. Chạm màn hình để ở lại xem.`);
+  if (start && !start.go) opening = h("section.opening", h("p", start.note), h("div.row", h("a.button.primary", { href: start.next.href }, start.next.label)));
+  else if (start) {
+    const note = h("p", { role: "status" }, `Bài mới. ${visuals.length ? `Xem hình minh họa, ${start.seconds} giây nữa` : `${start.seconds} giây nữa`} trang tự mở phần tập. Chạm màn hình thì đếm lại từ đầu.`);
     const { nodes } = advance({ ...start, signal: controller.signal, quiet: 5, onStop: () => (note.textContent = "Cứ xem thoải mái, bấm Tập ngay khi sẵn sàng.") });
     opening = h("section.opening", note, h("div.row", nodes));
     keepAwake(controller.signal);
@@ -58,7 +59,7 @@ export function lessonView(root, lesson, start = null) {
     visuals.length ? h("div.visuals", visuals) : null,
     h("section.pieces", h("h2", "Tập"), h("ol", items, ears)),
     also.length ? h("section.also", h("h2", "Nên xem thêm"), h("ul", also)) : null,
-    h("footer.lesson-next", h("a", { href: next.href }, next.label))));
+    h("footer.lesson-next", h("a.go-on", { href: next.href }, next.label))));
   return () => {
     controller.abort();
     visuals.forEach((v) => v.dispose());

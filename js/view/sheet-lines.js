@@ -25,13 +25,15 @@ function slice(score, from, to) {
 /**
  * Vẽ cả bài vào `host`.
  * @param {number} width bề rộng một hàng, tính bằng đơn vị vẽ: số nhỏ thì nốt to và ít ô mỗi hàng
+ *   most: nới hàng tới chừng này nếu có ô nhịp dài quá, để mọi hàng cùng một cỡ nốt
  */
-export function drawLines(host, score, { width = 900, names = false, fingers = "given" } = {}) {
+export function drawLines(host, score, { width = 900, most = width, names = false, fingers = "given" } = {}) {
   const view = { hands: Object.keys(score.hands).length > 1 ? "RL" : Object.keys(score.hands)[0], names, fingers };
   const probe = new Notation(document.createElement("div"));
   probe.render(score, view);
   const room = 30 + probe.bars[0].head; // khóa, hóa biểu ở đầu mỗi hàng
   const own = probe.bars.map((b, i) => b.width * 0.74 + 12 + (i ? b.head : 0)); // giấy hẹp nên xếp sát hơn khuông chạy ngang
+  width = Math.min(most, Math.max(width, room + Math.max(...own)));
   // Xếp ô vào hàng: đầy thì xuống hàng, và xuống hàng ở chỗ sang đoạn mới nếu hàng đã hơn nửa
   const starts = new Set(score.marks.map((m) => m.measure));
   const lines = [];
@@ -59,7 +61,7 @@ export function drawLines(host, score, { width = 900, names = false, fingers = "
     svg.removeAttribute("width");
     svg.removeAttribute("height");
     const wide = notation.width > width * 0.93 ? notation.width : width;
-    svg.setAttribute("viewBox", `0 0 ${wide} ${notation.naturalHeight}`);
+    svg.setAttribute("viewBox", `0 ${notation.y0} ${wide} ${notation.naturalHeight}`);
     svg.style.cssText = "width:100%;height:auto;display:block";
     const row = document.createElement("div");
     row.className = "sheet-line";

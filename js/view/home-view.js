@@ -45,7 +45,7 @@ export function homeView(root) {
         ] : [
           h("p", `Bài ${lesson.number}, ${lesson.branch ? `nhánh ${partOf(lesson).title}` : partOf(lesson).title.toLowerCase()}${lesson.level === "so-cap" ? "" : `, ${level.title}`}`),
           h("h1", lesson.title), h("p.goal", lesson.goal),
-          h("a.button.continue", { href: `#/bai/${lesson.id}` }, icon("play"), h("span", fresh ? "Bắt đầu" : "Tập tiếp")),
+          h("a.button.continue.go-on", { href: `#/bai/${lesson.id}` }, icon("play"), h("span", fresh ? "Bắt đầu" : "Tập tiếp")),
         ],
         level.id === "so-cap" && h("a.find-start", { href: "#/chon-bai" }, startLesson() ? "Chọn lại bài bắt đầu" : "Đã biết chơi một chút? Kiểm tra để chọn bài bắt đầu")),
       h("ol.hero-items", items)),

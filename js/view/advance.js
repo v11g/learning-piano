@@ -1,6 +1,7 @@
 /**
  * Tự sang bước kế: đạt thì đếm ngược vài giây rồi đi tiếp, tay không phải rời phím đàn.
- * Chạm màn hình, cuộn, nhấn Esc hoặc Tab, hay chuyển sang trang khác đều dừng đếm; nút vẫn còn đó để đi khi muốn.
+ * Chạm màn hình, cuộn hay che trang chỉ làm đồng hồ đếm lại từ đầu, vì trên điện thoại chạm nhầm là chuyện thường.
+ * Muốn dừng hẳn thì bấm Ở lại, Esc hoặc Tab; nút đi tiếp vẫn còn đó.
  */
 import { hub } from "../input/hub.js";
 import { settings } from "../store.js";
@@ -10,6 +11,7 @@ export const autoNext = () => settings.auto !== false;
 export const STEP_WAIT = 5; // giây, giữa hai bước trong một bài
 export const LESSON_WAIT = 20; // giây, để xem hình minh họa của bài mới
 export const PLAIN_LESSON_WAIT = 8; // giây, bài không có hình minh họa
+const PLAYING = 20; // còn đánh đàn thì chờ, nhưng cộng lại không quá chừng này giây: tiếng trong phòng lọt vào micro không được giữ trang lại mãi
 
 /**
  * @param {{next:{href:string,label:string}, seconds:number, go:(href:string)=>void, signal:AbortSignal, quiet?:number, onStop?:()=>void}} options
@@ -28,6 +30,7 @@ export function advance({ next, seconds, go, signal, quiet = 3, onStop }) {
   const stay = h("button", { type: "button", onclick: () => stop() }, "Ở lại");
   let left = seconds;
   let last = performance.now();
+  let spare = PLAYING;
   let frame = requestAnimationFrame(tick);
 
   function tick(time) {
@@ -56,11 +59,17 @@ export function advance({ next, seconds, go, signal, quiet = 3, onStop }) {
   }
 
   const on = { signal: controller.signal, capture: true };
-  document.addEventListener("pointerdown", ({ target }) => link.contains(target) || stop(), on);
-  document.addEventListener("wheel", stop, { ...on, passive: true });
+  const again = () => (left = Math.max(left, seconds));
+  document.addEventListener("pointerdown", ({ target }) => link.contains(target) || again(), on);
+  for (const name of ["wheel", "touchmove"]) document.addEventListener(name, again, { ...on, passive: true });
   window.addEventListener("keydown", ({ key }) => (key === "Escape" || key === "Tab") && stop(), on);
-  document.addEventListener("visibilitychange", () => document.hidden && stop(), on);
-  hub.addEventListener("heard", () => (left = Math.min(seconds, Math.max(left, quiet))), { signal: controller.signal });
+  document.addEventListener("visibilitychange", again, on);
+  hub.addEventListener("heard", ({ detail }) => {
+    if (!detail.strong(0.8).length || left >= quiet) return;
+    const more = Math.min(spare, quiet - left);
+    spare -= more;
+    left += more;
+  }, { signal: controller.signal });
   signal.addEventListener("abort", end, { once: true });
   return { nodes: [link, stay], link, stop, running: () => !controller.signal.aborted };
 }

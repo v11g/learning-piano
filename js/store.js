@@ -36,7 +36,7 @@ const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD theo gi�
 
 /**
  * Kết quả tốt nhất của mỗi bài, tách theo tay (R, L, RL) và chế độ.
- * @param {{hands:string, mode:"wait"|"tempo", accuracy:number, speed:number}} result
+ * @param {{hands:string, mode:"wait"|"tempo", accuracy:number, speed:number, passed?:boolean}} result passed: lượt này đạt, xem goodRun
  */
 export function recordPiece(id, result) {
   const entry = (state.pieces[id] ??= { runs: 0, best: {} });
@@ -45,17 +45,21 @@ export function recordPiece(id, result) {
   const key = `${result.hands}/${result.mode}`;
   const best = entry.best[key];
   const better = !best || result.accuracy > best.accuracy || (result.accuracy === best.accuracy && result.speed > best.speed);
-  if (better) entry.best[key] = { accuracy: result.accuracy, speed: result.speed };
+  const earned = result.passed || best?.passed;
+  if (better || (earned && !best.passed)) entry.best[key] = { ...(better ? { accuracy: result.accuracy, speed: result.speed } : best), ...(earned && { passed: true }) };
   state.days[today()] = (state.days[today()] ?? 0) + 1;
   save();
   return better;
 }
 export const pieceRecord = (id) => state.pieces[id] ?? null;
 
-/** Một bài coi là xong khi chơi trọn (đủ các tay của bài) đúng từ 90% trở lên. */
+/** Đạt là đúng từ 90%. Bài chỉ có vài lượt bấm thì được vấp một lần, vì một lỗi đã là hơn 10%. */
+export const goodRun = (right, total) => right / total >= 0.9 || (total >= 3 && total - right <= 1);
+
+/** Một bài coi là xong khi chơi trọn (đủ các tay của bài) và đạt. */
 export function pieceDone(id, hands) {
   const best = state.pieces[id]?.best ?? {};
-  return ["wait", "tempo"].some((mode) => (best[`${hands}/${mode}`]?.accuracy ?? 0) >= 0.9);
+  return ["wait", "tempo"].map((mode) => best[`${hands}/${mode}`]).some((b) => b && (b.passed || b.accuracy >= 0.9));
 }
 
 export function recordDrill(id, { seconds, correct, total }) {

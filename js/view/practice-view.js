@@ -9,7 +9,7 @@ import { pressFromComputer } from "../input/computer-keys.js";
 import { hub } from "../input/hub.js";
 import { TempoSession, WaitSession } from "../practice/match.js";
 import { NOTE_NAMES, QUARTER, beatGrid, buildScore, mainSteps, midiName, stepsFor } from "../practice/score.js";
-import { recordDrill, recordPiece, settings } from "../store.js";
+import { goodRun, recordDrill, recordPiece, settings } from "../store.js";
 import { STEP_WAIT, advance, autoNext } from "./advance.js";
 import { choice, h, icon } from "./dom.js";
 import { FocusMode, enterFullscreen, focusWanted, keepAwake } from "./focus.js";
@@ -214,7 +214,9 @@ export class PracticeView {
   }
 
   #renderNotation() {
-    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given" });
+    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given", beat: 38 });
+    // Bài hai tay hoặc nhiều dòng kẻ phụ thì khuông nhạc được phần cao hơn phím
+    this.main.style.setProperty("--sheet", `${Math.min(1.9, Math.max(1, 0.62 + this.notation.naturalHeight * 0.0036)).toFixed(2)}fr`);
     this.notation.showLoop(this.loop);
     if (this.mode === "wait" && this.session) this.#markWaiting();
   }
@@ -353,12 +355,13 @@ export class PracticeView {
       return;
     }
     const seconds = Math.max(1, Math.round(time - this.startedAt));
+    const good = goodRun(session.cleanSteps, total);
     if (this.drill) recordDrill(this.drill.id, { seconds, correct: session.cleanSteps, total });
-    else recordPiece(this.score.id, { hands: this.hands, mode: "wait", accuracy: session.cleanSteps / total, speed: 1 });
+    else recordPiece(this.score.id, { hands: this.hands, mode: "wait", accuracy: session.cleanSteps / total, speed: 1, passed: good });
     this.#showResult({
       headline: session.cleanSteps === total ? `Đúng cả ${total} lượt bấm` : `${session.cleanSteps}/${total} lượt bấm đúng ngay`,
       lines: this.drill ? [`${seconds} giây, trung bình ${(seconds / total).toFixed(1).replace(".", ",")} giây một ${this.drill.chords ? "hợp âm" : "nốt"}.`] : [],
-      good: session.cleanSteps / total >= 0.9,
+      good,
     });
   }
 
@@ -525,7 +528,8 @@ export class PracticeView {
     // Gõ nhầm một phím thì đã mất nốt đó rồi, chỉ trừ thêm cho những nốt thừa.
     const notes = Math.max(0, s.hit - Math.max(0, s.wrong - (s.total - s.hit)) * 0.5) / s.total;
     const followed = s.steady >= s.hit * 0.75;
-    recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy: followed ? notes : Math.min(notes, 0.85), speed: this.speed });
+    const good = followed && goodRun(notes * s.total, s.total);
+    recordPiece(this.score.id, { hands: this.hands, mode: "tempo", accuracy: followed ? notes : Math.min(notes, 0.85), speed: this.speed, passed: good });
     for (const { step } of s.missed) errors[this.#measureOf(this.tempoSteps[step].start)]++;
     this.errors = errors;
     const lines = [s.onTime === s.hit ? "Tất cả đúng nhịp." : `${s.onTime} nốt đúng nhịp, ${s.early} sớm, ${s.late} trễ.`];
@@ -533,7 +537,7 @@ export class PracticeView {
     if (!followed) lines.push(`Nốt thì đúng, nhịp chưa đều. ${this.speed > 0.45 ? "Giảm tốc độ rồi thử lại." : "Tập ở chế độ Chờ nốt đúng cho quen tay trước."}`);
     // Lệch đều một phía và ít tản mát thường là độ trễ của micro: nhớ lại để lần sau báo sớm trễ cho đúng
     if (s.hit >= 12 && Math.abs(s.median) > 0.03 && s.spread < 0.09 && hub.source === "mic") settings.inputDelay = Math.round(((settings.inputDelay ?? 0) + s.median) * 1000) / 1000;
-    this.#showResult({ headline: `${s.hit}/${s.total} nốt đúng`, lines, good: notes >= 0.9 && followed });
+    this.#showResult({ headline: `${s.hit}/${s.total} nốt đúng`, lines, good });
     this.#buttons();
   }
 
@@ -592,7 +596,7 @@ export class PracticeView {
     this.going = good && next && this.options.go && autoNext() && !recorded
       ? advance({ next, seconds: STEP_WAIT, go: this.options.go, signal: this.abort.signal, onStop: () => hint.isConnected && (hint.textContent = replay) }) : null;
     const replay = this.drill ? "" : this.mode === "tempo" ? "Đánh nốt đầu trên đàn thì trang đếm lại từ đầu." : "Đánh lại từ nốt đầu là chơi lại, không cần chạm màn hình.";
-    const hint = h("p.result-hint", { role: "status" }, this.going ? `Tự đi tiếp sau ${STEP_WAIT} giây. Chạm màn hình để ở lại, đánh nốt đầu để chơi lại.` : replay);
+    const hint = h("p.result-hint", { role: "status" }, this.going ? `Tự đi tiếp sau ${STEP_WAIT} giây. Bấm Ở lại để dừng, đánh nốt đầu để chơi lại.` : replay);
     const goal = this.options.go && !good ? "Đúng từ 90% là sang bước kế." : null;
     if (good && next && !this.drill) again.classList.remove("primary");
     const following = this.going ? this.going.nodes : next ? [h(`a.button${good && !this.drill ? ".primary" : ""}`, { href: next.href, onclick: (event) => {

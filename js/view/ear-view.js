@@ -15,10 +15,14 @@ const VOICINGS = { C: [48, 60, 64, 67], G: [43, 59, 62, 67], Am: [45, 60, 64, 69
 const NAMES = { major: "Trưởng", minor: "Thứ", maj7: "Trưởng bảy", 7: "Át bảy", m7: "Thứ bảy", m7b5: "Nửa giảm", maj9: "Trưởng chín", 9: "Át chín", m9: "Thứ chín", "7b9": "Át chín giáng" };
 /** Các nốt của một màu hợp âm, tính từ nốt gốc. */
 const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], maj7: [0, 4, 7, 11], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10], maj9: [0, 4, 7, 11, 14], 9: [0, 4, 7, 10, 14], m9: [0, 3, 7, 10, 14], "7b9": [0, 4, 7, 10, 13] };
+const FIRST_WAIT = 4; // giây, để kịp đọc tên bài
 const SPREAD = 1.2; // giây, để gom các nốt của một hợp âm gõ rải
 
-/** @param {{next:()=>object, go:function}|null} flow đang đi theo lộ trình thì đạt là tự sang bước kế */
-export function earView(root, ear, random = Math.random, back = "#/luyen", flow = null) {
+/**
+ * @param {{next:()=>object, go:function}|null} flow đang đi theo lộ trình thì đạt là tự sang bước kế
+ * @param {boolean} begin trang vừa tự sang tới đây: câu đầu tự bắt đầu
+ */
+export function earView(root, ear, random = Math.random, back = "#/luyen", flow = null, begin = false) {
   const controller = new AbortController();
   const { signal } = controller;
   const input = ear.pool ? inputBar() : null;
@@ -137,7 +141,7 @@ export function earView(root, ear, random = Math.random, back = "#/luyen", flow 
     const next = share >= 0.8 && flow ? flow.next() : null;
     const going = next && autoNext() ? advance({ next, seconds: STEP_WAIT, go: flow.go, signal }) : null;
     card.replaceChildren(h("h2", `${right}/${asked} hợp âm đúng`),
-      h("p", share >= 0.8 ? next ? (going ? "Đạt. Trang tự đi tiếp, chạm màn hình để ở lại." : "Đạt.") : "Đạt. Sang bài khác được rồi." : "Từ 80% là đạt. Nghe chậm lại, hát theo nốt trầm trước khi chọn."),
+      h("p", share >= 0.8 ? next ? (going ? "Đạt. Trang tự đi tiếp, bấm Ở lại để dừng." : "Đạt.") : "Đạt. Sang bài khác được rồi." : "Từ 80% là đạt. Nghe chậm lại, hát theo nốt trầm trước khi chọn."),
       h("div.row", going ? going.nodes : next && h("a.button.primary", { href: next.href }, next.label),
         h(`button${next ? "" : ".primary"}`, { type: "button", onclick: () => earRestart() }, "Lượt mới"), h("a.button", { href: `#/bai/${lesson.id}` }, `Về bài ${lesson.number}`)));
   }
@@ -153,7 +157,8 @@ export function earView(root, ear, random = Math.random, back = "#/luyen", flow 
       h("div", h("h1", ear.title), h("p.goal", best ? `Tốt nhất ${Math.round(best * 100)}%.` : ear.pool ? "Trả lời bằng nút, hoặc bấm lại hợp âm trên đàn." : ear.kinds ? "Trang chơi một hợp âm, bạn chọn màu của nó." : "Trang chơi một hợp âm, bạn chọn trưởng hay thứ."))),
     card, input && h("section.check-manual", h("h2", "Trả lời bằng đàn"), input)));
   progress.textContent = `${ear.rounds} câu`;
-  say("Bấm để nghe câu đầu.");
+  say(begin ? `Câu đầu bắt đầu sau ${FIRST_WAIT} giây.` : "Bấm để nghe câu đầu.");
+  if (begin) timer = setTimeout(ask, FIRST_WAIT * 1000);
   actions.replaceChildren(h("button.primary", { type: "button", onclick: ask }, icon("play"), h("span", "Bắt đầu")));
   hub.addEventListener("heard", hear, { signal });
   window.addEventListener("keydown", pressFromComputer, { signal });

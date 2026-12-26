@@ -44,7 +44,7 @@ export class Shell {
       settings.sidebar = settings.sidebar === "gon" ? "rong" : "gon";
       this.#arrange();
     } }, icon("side"));
-    this.resume = h("a.side-resume", { href: "#/" });
+    this.resume = h("a.side-resume.go-on", { href: "#/" });
     this.install = h("button.side-install", { type: "button", hidden: true, onclick: () => installNow() }, icon("install"), h("span", "Cài ứng dụng"));
     this.tree = h("div.side-tree");
     this.nav = h("nav.side", { "aria-label": "Điều hướng chính" },

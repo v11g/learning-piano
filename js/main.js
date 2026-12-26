@@ -73,7 +73,7 @@ function screenOf(address) {
   if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => listening(ear) };
   if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
   if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
-  if (page === "nhac-ly") return topicById(id) ? { place: "nhac-ly", exact: false, draw: () => theoryTopic(root, topicById(id)) } : { place: "nhac-ly", list: true, draw: () => theoryIndex(root) };
+  if (page === "nhac-ly") return topicById(id) ? { place: "nhac-ly", exact: false, draw: () => theoryTopic(root, topicById(id), advanceTo) } : { place: "nhac-ly", list: true, draw: () => theoryIndex(root) };
   if (page === "ban-nhac" && id && hands) return { place: "ban-nhac", screen: "practice", task: true, draw: () => withLibrary(() => sheetPractice(id, pieceId, hands)) };
   if (page === "ban-nhac" && id) return { place: "ban-nhac", exact: false, draw: () => withLibrary(() => sheetPage(id, pieceId)) };
   if (page === "ban-nhac") return { place: "ban-nhac", list: true, draw: () => withLibrary(() => library.sheetsView(root, { query: address.query, rewrite: remember })) };
@@ -167,10 +167,10 @@ function redraw() {
   window.scrollTo(0, scrollY);
 }
 
-/** Trang của một bài. Tự sang tới đây thì chờ người học xem hình minh họa rồi vào bước đầu tiên. */
+/** Trang của một bài. Đang đi theo lộ trình thì chờ người học xem hình minh họa rồi vào bước đầu tiên. */
 function lessonPage(lesson) {
-  if (!arrived || !autoNext()) return lessonView(root, lesson);
   const first = firstStep(lesson);
+  if (!arrived || !autoNext()) return lessonView(root, lesson, { next: { href: first.href, label: "Tập ngay" }, note: `Bước tiếp theo: ${first.title}.` });
   return lessonView(root, lesson, { next: { href: first.href, label: "Tập ngay" }, seconds: lesson.look.length ? LESSON_WAIT : PLAIN_LESSON_WAIT, go: advanceTo });
 }
 
@@ -189,7 +189,7 @@ function listening(ear) {
   const at = stepsOf(lesson).findIndex((s) => s.id === ear.id && s.hands === null);
   // Mở từ mục Luyện tập thì chỉ là luyện thêm, không dẫn đi đâu
   const flow = arrived || back.startsWith("#/bai/") ? { next: () => stepAfter(lesson, at), go: advanceTo } : null;
-  return earView(root, ear, Math.random, back, flow);
+  return earView(root, ear, Math.random, back, flow, arrived && autoNext());
 }
 
 function drill(definition) {
@@ -203,7 +203,18 @@ function drill(definition) {
   return () => view.dispose();
 }
 
+// "Tập tiếp", "Bài sau" cũng là đi theo lộ trình: bài mở ra tự vào phần tập, như khi trang tự sang
+document.addEventListener("click", (event) => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || !event.target.closest?.("a.go-on")) return;
+  moving = event.target.closest("a.go-on").getAttribute("href") !== location.hash;
+});
 window.addEventListener("hashchange", route);
 route();
+// Mở ứng dụng mà bản mới đã tải sẵn từ lần trước thì thay luôn, khi người dùng chưa làm gì
+let touched = false;
+for (const name of ["pointerdown", "keydown"]) window.addEventListener(name, () => (touched = true), { once: true, capture: true });
+offline.addEventListener("change", () => {
+  if (offline.waiting && !touched && performance.now() < 8000 && !screenOf(read(shown)).screen) offline.update();
+});
 offline.start();
 hub.reconnectMidi();

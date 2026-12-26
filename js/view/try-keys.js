@@ -24,8 +24,11 @@ export function meets(target, midi, last) {
   return pitch(midi) === target;
 }
 
-/** @param {[string, any][]} questions xem js/theory/topics.js */
-export function tryKeys(questions) {
+/**
+ * @param {[string, any][]} questions xem js/theory/topics.js
+ * @param {{onDone?:(signal:AbortSignal)=>HTMLElement[], onAgain?:()=>void}} [options] onDone: vừa đúng câu cuối, trả về các nút đi tiếp
+ */
+export function tryKeys(questions, { onDone, onAgain } = {}) {
   const controller = new AbortController();
   const { signal } = controller;
   const input = inputBar({ compact: true });
@@ -59,6 +62,7 @@ export function tryKeys(questions) {
 
   function open(i) {
     clearTimeout(timer);
+    onAgain?.();
     index = i;
     at = 0;
     last = null;
@@ -90,14 +94,20 @@ export function tryKeys(questions) {
   }
   function right() {
     done = true;
+    let ending = [];
     say("Đúng rồi.", "good");
     const next = index + 1;
     if (next < questions.length) timer = setTimeout(() => open(next), 1300);
     else {
       timer = 0;
       say("Đúng rồi, hết câu hỏi.", "good");
+      ending = onDone?.(signal) ?? [];
     }
     actions.replaceChildren(h("button.primary", { type: "button", onclick: () => open(next % questions.length) }, next < questions.length ? "Câu kế" : "Làm lại từ đầu"));
+    if (ending.length) {
+      actions.firstChild.classList.remove("primary");
+      actions.prepend(...ending);
+    }
   }
   function wrong(midi) {
     misses++;
