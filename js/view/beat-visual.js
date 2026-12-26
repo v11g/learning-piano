@@ -117,7 +117,7 @@ export function beatVisual({ caption, beats, rows, unit = 4, bar = beats, group 
         } else tuplets.push({ start: at, size, notes: 1, count });
       }
       const fill = h("i");
-      const text = pedal ? (d > 0 ? "nhấn giữ" : "") : d < 0 ? "lặng" : [sizeText(size), unit === 4 && h("span", " phách")];
+      const text = pedal ? (d > 0 ? "giữ" : "") : d < 0 ? "lặng" : [sizeText(size), unit === 4 && h("span", " phách")];
       const node = h(`span.block${d < 0 ? ".rest" : ""}`, { style: `left:${place(at)};width:${place(size)}` }, fill,
         d > 0 && !pedal && noteShape(count ? 0.5 : (size * 4) / unit), h("small", {}, ...[text].flat()));
       const block = { node, fill, start: at, size, sounds: d > 0, hands: [r] };

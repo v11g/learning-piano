@@ -369,7 +369,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .visual .beat-row { width: 100%; min-height: 0; margin-top: 8px; padding: 0; border: 0; border-radius: 10px; background: none; text-align: left; opacity: 0.4; }
 .visual .beat-row:hover { opacity: 0.7; }
 .visual .beat-row.chosen { opacity: 1; }
-.beat-name { font-weight: 600; font-size: 15px; }
+.beat-name { font-weight: 600; font-size: 15px; line-height: 1.25; white-space: normal; }
 .lane { position: relative; display: block; height: 48px; }
 .block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 5px; container-type: inline-size; border: 2px solid var(--paper); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #3b82f6 24%, var(--paper)); color: var(--ink); background-clip: padding-box; }
 .block > i { position: absolute; inset: 0; background: color-mix(in srgb, #3b82f6 62%, var(--paper)); transform: scaleX(0); transform-origin: left; }
