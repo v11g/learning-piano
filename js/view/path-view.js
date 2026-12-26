@@ -5,6 +5,7 @@ import { settings } from "../store.js";
 import { branchCards } from "./branch-view.js";
 import { h, icon } from "./dom.js";
 import { levelTabs, lockedCard } from "./level-view.js";
+import { overview } from "./trail.js";
 
 export function pathView(root, partId, redraw) {
   const { lesson: current } = nextUp();
@@ -26,7 +27,8 @@ export function pathView(root, partId, redraw) {
   const following = part.branch && chosenBranch()?.id === part.branch;
   const last = lessonsOf(null, level.id).at(-1);
   root.replaceChildren(h("main.path-page",
-    h("header.page-top", h("h1", "Bài học"), level.id === "so-cap" ? h("a", { href: "#/chon-bai" }, "Kiểm tra để chọn bài bắt đầu") : null),
+    h("header.page-top", h("h1", "Lộ trình"), level.id === "so-cap" ? h("a", { href: "#/chon-bai" }, "Kiểm tra để chọn bài bắt đầu") : null),
+    overview(),
     levelTabs(level.id),
     !open && lockedCard(level.id),
     h("nav.segments", { "aria-label": `Phần của ${level.title}` }, partsOf(level.id).map((p) => {

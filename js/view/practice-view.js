@@ -10,6 +10,7 @@ import { hub } from "../input/hub.js";
 import { TempoSession, WaitSession } from "../practice/match.js";
 import { NOTE_NAMES, QUARTER, beatGrid, buildScore, mainSteps, midiName, stepsFor } from "../practice/score.js";
 import { recordDrill, recordPiece, settings } from "../store.js";
+import { STEP_WAIT, advance, autoNext } from "./advance.js";
 import { choice, h, icon } from "./dom.js";
 import { FocusMode, enterFullscreen, focusWanted, keepAwake } from "./focus.js";
 import { inputBar } from "./input-bar.js";
@@ -19,12 +20,15 @@ import { Stage2D } from "./stage2d.js";
 
 const HAND_LABEL = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 const LISTEN_LAG = 0.22; // micro cần chừng này giây để báo xong một nốt
+const REPLAY_AFTER = 1.2; // giây sau khi hết bài, để tiếng ngân của nốt cuối không bị coi là chơi lại
 const HINT_AFTER = 6; // giây, trong bài luyện đọc nốt
 
 export class PracticeView {
   /**
    * @param {HTMLElement} root
-   * @param {{piece:object, hands?:string, names?:boolean, drill?:object, back:string, next?:{href:string, label:string}, stage?:object}} options
+   * @param {{piece:object, hands?:string, names?:boolean, drill?:object, back:string, stage?:object,
+   *   next?:object|((good:boolean)=>object), place?:{dots:HTMLElement, text:string}, trail?:(next:object)=>HTMLElement, go?:(href:string)=>void}} options
+   *   next: bước kế { href, label }; place, trail: chỗ đang đứng trong lộ trình; có `go` thì đạt là tự sang bước kế
    */
   constructor(root, options) {
     this.root = root;
@@ -96,10 +100,10 @@ export class PracticeView {
     this.summary = h("span.summary");
     this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
 
-    const about = [options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
+    const about = [options.place?.text, options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
     const top = h("header.practice-top",
       h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
-      h("div.practice-title", h("h1", score.title), about && h("p", about)),
+      h("div.practice-title", h("h1", score.title), about && h("p", options.place?.dots, about)),
       this.input);
     const bottom = h("footer.controls",
       this.drill ? null : this.optionPanel, this.drill ? null : this.optionsToggle,
@@ -251,6 +255,8 @@ export class PracticeView {
   // ---------- chế độ chờ nốt ----------
 
   #restart() {
+    this.going?.stop();
+    this.going = null;
     this.result.hidden = true;
     this.errors.fill(0);
     this.notation.clearMarks();
@@ -280,10 +286,27 @@ export class PracticeView {
 
   #hear(heard) {
     if (heard.source === "screen") this.playedOnScreen = true;
-    if (this.running === "demo" || !this.result.hidden) return;
+    if (this.running === "demo") return;
+    if (!this.result.hidden) return this.#hearAfter(heard);
     if (this.mode === "wait") this.#hearWaiting(heard);
     else if (this.running === "tempo") this.#hearInTempo(heard);
     else for (const midi of heard.strong(0.8)) this.stage?.flash(midi, "hit");
+  }
+
+  /** Bảng kết quả đang mở: đánh nốt đầu của bài là chơi lại, không phải với tay ra màn hình. */
+  #hearAfter(heard) {
+    if (this.drill || performance.now() / 1000 - this.finishedAt < REPLAY_AFTER) return;
+    const strong = heard.strong(0.8);
+    if (!this.steps[0].notes.some((n) => strong.includes(n.midi))) return;
+    this.focus.ready();
+    if (this.mode === "tempo") {
+      this.#startTempo();
+      this.focus.enter();
+      this.#buttons();
+    } else {
+      this.#restart();
+      this.#hearWaiting(heard);
+    }
   }
 
   #hearWaiting(heard) {
@@ -562,15 +585,31 @@ export class PracticeView {
       enterFullscreen();
       this.options.again();
     } }, this.drill ? "Lượt mới" : "Chơi lại");
-    const { next } = this.options;
+    // Bước kế tính sau khi đã ghi kết quả, vì bài vừa xong hay chưa là tùy lượt này
+    const next = typeof this.options.next === "function" ? this.options.next(good) : this.options.next;
+    const recorded = this.#recordingBlock(headline);
+    const path = this.options.trail?.(good ? next : null);
+    // Đang ghi lại thì người chơi cần lưu tệp trước, nên không tự đi
+    this.going = good && next && this.options.go && autoNext() && !recorded
+      ? advance({ next, seconds: STEP_WAIT, go: this.options.go, signal: this.abort.signal, onStop: () => hint.isConnected && (hint.textContent = replay) }) : null;
+    const replay = this.drill ? "" : this.mode === "tempo" ? "Đánh nốt đầu trên đàn thì trang đếm lại từ đầu." : "Đánh lại từ nốt đầu là chơi lại, không cần chạm màn hình.";
+    const hint = h("p.result-hint", { role: "status" }, this.going ? `Tự đi tiếp sau ${STEP_WAIT} giây. Chạm màn hình để ở lại, đánh nốt đầu để chơi lại.` : replay);
+    const goal = path && !good ? "Đúng từ 90% là sang bước kế." : null;
+    if (good && next && !this.drill) again.classList.remove("primary");
+    const following = this.going ? this.going.nodes : next ? [h(`a.button${good && !this.drill ? ".primary" : ""}`, { href: next.href, onclick: (event) => {
+      if (!this.options.go || !good || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      this.options.go(next.href);
+    } }, next.label)] : [];
     const wire = !good && !this.drill && hub.source === "mic" && hub.midiSupported && settings.instrument === "dien" ? "Đàn điện nối dây USB thì trang nhận đúng từng phím." : null;
     this.result.replaceChildren(h("div.result-card", { class: `result-card${good ? " good" : ""}` },
-      h("h2", headline), [...lines, wire].filter(Boolean).map((l) => h("p", l)), bars || null, this.#recordingBlock(headline),
-      h("div.result-actions", again, next && h("a.button", { href: next.href }, next.label))));
+      h("h2", headline), [...lines, goal, wire].filter(Boolean).map((l) => h("p", l)), path, good ? null : bars || null, recorded,
+      h("div.result-actions", good && !this.drill ? [...following, again] : [again, ...following]), hint, good ? bars || null : null));
+    this.finishedAt = performance.now() / 1000;
     this.result.hidden = false;
     this.focus.leave();
     this.#say("", "");
-    again.focus({ preventScroll: true });
+    (this.going?.link ?? again).focus({ preventScroll: true });
   }
 
   #toggleMeasure(i) {

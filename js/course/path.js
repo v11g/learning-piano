@@ -1,6 +1,6 @@
 /** Đường đi của người học: cấp nào đang mở, bài bắt đầu, nhánh đã chọn, bài đang học và bước kế tiếp. */
 import { earDone, earRecord, pieceDone, pieceRecord, settings, testRecord } from "../store.js";
-import { BRANCHES, LESSONS, LEVELS, lessonAfter, lessonById, lessonsOf, levelById } from "./course.js";
+import { BRANCHES, EARS, LESSONS, LEVELS, lessonAfter, lessonById, lessonsOf, levelById } from "./course.js";
 import { LEVEL_TESTS } from "./level-tests.js";
 import { pieceById } from "./pieces.js";
 
@@ -11,6 +11,33 @@ export function lessonProgress(lesson) {
   const total = lesson.play.length + lesson.ears.length;
   const started = done > 0 || lesson.play.some(([id]) => pieceRecord(id)) || lesson.ears.some(earRecord);
   return { done, total, started, complete: done === total };
+}
+/** Mọi bước của một bài theo thứ tự nên tập: từng tay của từng mục, rồi các bài luyện nghe. */
+export function stepsOf(lesson) {
+  return [
+    ...lesson.play.flatMap(([id, list]) => list.map((hands) => ({ id, hands, href: `#/bai/${lesson.id}/${id}/${hands}`, title: pieceById(id).title, done: pieceDone(id, hands) }))),
+    ...lesson.ears.map((id) => ({ id, hands: null, href: `#/nghe-hop-am/${id}`, title: EARS.find((e) => e.id === id).title, done: earDone(id) })),
+  ];
+}
+/** Bước nên bắt đầu khi mở một bài: bước đầu tiên của mục đầu tiên chưa xong. Xong hết thì từ đầu. */
+export function firstStep(lesson) {
+  const steps = stepsOf(lesson);
+  const open = [...lesson.play.filter(([id]) => !pieceDone(id, handsOf(pieceById(id)))).map(([id]) => id), ...lesson.ears.filter((id) => !earDone(id))][0];
+  return steps.find((s) => s.id === open && !s.done) ?? steps[0];
+}
+const labelOf = (step, before) => (step.hands === null ? "Sang phần luyện nghe" : step.id !== before?.id ? `Tiếp: ${step.title}` : { R: "Sang tay phải", L: "Sang tay trái", RL: "Ghép hai tay" }[step.hands]);
+/**
+ * Sau bước thứ `at`: bước kế trong bài; hết các bước thì quay lại mục còn bỏ dở, không còn mục nào thì sang bài sau.
+ * @param {boolean} [good] lượt vừa rồi đạt hay chưa; chưa đạt thì chỉ chỉ đường, không gom việc bỏ dở
+ */
+export function stepAfter(lesson, at, good = true) {
+  const steps = stepsOf(lesson);
+  if (steps[at + 1]) return { href: steps[at + 1].href, label: labelOf(steps[at + 1], steps[at]) };
+  if (good && !lessonProgress(lesson).complete) {
+    const left = firstStep(lesson);
+    if (left !== steps[at] && left.href !== steps[at]?.href) return { href: left.href, label: labelOf(left, steps[at]) };
+  }
+  return { ...nextStep(lesson), leaving: true };
 }
 const doneOf = (lessons) => ({ done: lessons.filter((l) => lessonProgress(l).complete).length, total: lessons.length });
 

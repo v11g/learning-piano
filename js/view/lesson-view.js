@@ -3,13 +3,17 @@ import { branchById, nextStep, partOf } from "../course/path.js";
 import { pieceById } from "../course/pieces.js";
 import { SHEETS, SHEET_PAGES } from "../course/sheet-pages.js";
 import { earDone, earRecord, pieceDone, pieceRecord } from "../store.js";
+import { advance } from "./advance.js";
 import { h, icon } from "./dom.js";
+import { keepAwake } from "./focus.js";
 import { demoVisual, keysVisual, rhythmVisual } from "./visuals.js";
 
 const VISUALS = { demo: demoVisual, rhythm: rhythmVisual, keys: keysVisual };
 const HANDS = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
 
-export function lessonView(root, lesson) {
+/** @param {{next:object, seconds:number, go:function}} [start] vừa tự sang bài này: đếm ngược rồi vào tập */
+export function lessonView(root, lesson, start = null) {
+  const controller = new AbortController();
   const visuals = lesson.look.map((v) => VISUALS[v.type](v));
   const next = nextStep(lesson);
   const branch = branchById(lesson.branch);
@@ -39,12 +43,23 @@ export function lessonView(root, lesson) {
     const where = other.branch !== null && other.branch !== lesson.branch ? ` (nhánh ${branchById(other.branch).title})` : "";
     return h("li", h("a", { href: `#/bai/${id}` }, `Bài ${other.number}: ${other.title}`), `${where}. ${why}`);
   });
+  let opening = null;
+  if (start) {
+    const note = h("p", { role: "status" }, `Bài mới. ${visuals.length ? `Xem hình minh họa, ${start.seconds} giây nữa` : `${start.seconds} giây nữa`} trang tự mở phần tập. Chạm màn hình để ở lại xem.`);
+    const { nodes } = advance({ ...start, signal: controller.signal, quiet: 5, onStop: () => (note.textContent = "Cứ xem thoải mái, bấm Tập ngay khi sẵn sàng.") });
+    opening = h("section.opening", note, h("div.row", nodes));
+    keepAwake(controller.signal);
+  }
   root.replaceChildren(h("main.lesson",
     h("header.lesson-top", h("a.icon-button", { href: `#/lo-trinh/${partOf(lesson).id}`, "aria-label": "Về danh sách bài" }, icon("back")),
       h("div", h("p", `Bài ${lesson.number}, ${branch ? `nhánh ${branch.title}` : STAGES[lesson.stage].title.toLowerCase()}${lesson.level === "so-cap" ? "" : `, ${levelById(lesson.level).title}`}`), h("h1", lesson.title), h("p.goal", lesson.goal))),
+    opening,
     visuals.length ? h("div.visuals", visuals) : null,
     h("section.pieces", h("h2", "Tập"), h("ol", items, ears)),
     also.length ? h("section.also", h("h2", "Nên xem thêm"), h("ul", also)) : null,
     h("footer.lesson-next", h("a", { href: next.href }, next.label))));
-  return () => visuals.forEach((v) => v.dispose());
+  return () => {
+    controller.abort();
+    visuals.forEach((v) => v.dispose());
+  };
 }

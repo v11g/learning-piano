@@ -1,11 +1,12 @@
 /** Điều hướng theo phần sau dấu # nên chạy được ở mọi thư mục con, không cần cấu hình máy chủ. */
 import { DRILLS, EARS, drillPiece, lessonById, lessonOfEar, levelById } from "./course/course.js";
-import { isOpen, nextStep, unlocked } from "./course/path.js";
+import { firstStep, isOpen, stepAfter, stepsOf, unlocked } from "./course/path.js";
 import { pieceById } from "./course/pieces.js";
 import { hub } from "./input/hub.js";
 import { offline } from "./offline.js";
 import { updateBar } from "./view/app-section.js";
 import { branchView } from "./view/branch-view.js";
+import { LESSON_WAIT, PLAIN_LESSON_WAIT, autoNext } from "./view/advance.js";
 import { h } from "./view/dom.js";
 import { drillsView } from "./view/drills-view.js";
 import { earView } from "./view/ear-view.js";
@@ -20,12 +21,15 @@ import { PracticeView } from "./view/practice-view.js";
 import { settingsView } from "./view/settings-view.js";
 import { Shell } from "./view/shell.js";
 import { testView } from "./view/test-view.js";
+import { stepDots, trail } from "./view/trail.js";
 
 const shell = new Shell(document.getElementById("app"));
 const root = shell.page;
 let dispose = null;
 let shown = null; // địa chỉ đang hiện
 let origin = null; // trang danh sách hoặc bài học đã mở màn hình tập, để nút quay lại về đúng chỗ
+let moving = false; // đang tự sang bước kế, chưa tới nơi
+let arrived = false; // màn hình đang hiện là do tự sang
 const scrolls = new Map(); // chỗ đang cuộn ở mỗi trang danh sách
 
 /** Phần sau dấu hỏi là bộ lọc của trang danh sách. */
@@ -60,12 +64,12 @@ function screenOf(address) {
   const lesson = page === "bai" ? lessonById(id) : null;
   if (lesson && !isOpen(lesson)) return { place: "bai-hoc", exact: false, draw: () => lockedView(root, lesson.level, lesson) };
   if (lesson && pieceId && lesson.play.some(([p]) => p === pieceId)) return { place: "bai-hoc", screen: "practice", lesson, task: true, draw: () => practice(lesson, pieceId, hands) };
-  if (lesson) return { place: "bai-hoc", exact: false, lesson, draw: () => lessonView(root, lesson) };
+  if (lesson) return { place: "bai-hoc", exact: false, lesson, draw: () => lessonPage(lesson) };
   const drillOf = page === "doc-not" && DRILLS.find((d) => d.id === id);
   if (drillOf) return { place: "luyen", screen: "practice", task: true, draw: () => drill(drillOf) };
   const ear = page === "nghe-hop-am" && EARS.find((e) => e.id === id);
   if (ear && !isOpen(lessonOfEar(ear.id))) return { place: "luyen", exact: false, draw: () => lockedView(root, lessonOfEar(ear.id).level, lessonOfEar(ear.id)) };
-  if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => earView(root, ear, Math.random, origin ?? "#/luyen") };
+  if (ear) return { place: "luyen", screen: "focus", exact: false, task: true, draw: () => listening(ear) };
   if (page === "lo-trinh") return { place: "bai-hoc", list: true, draw: () => pathView(root, id, redraw) };
   if (page === "luyen") return { place: "luyen", list: true, draw: () => drillsView(root) };
   if (page === "ban-nhac" && id && hands) return { place: "ban-nhac", screen: "practice", task: true, draw: () => withLibrary(() => sheetPractice(id, pieceId, hands)) };
@@ -119,7 +123,15 @@ function sheetPractice(id, text, hands) {
   return () => view.dispose();
 }
 
+/** Đi tiếp trong lộ trình, tự động hoặc bằng nút ở bảng kết quả. */
+function advanceTo(href) {
+  moving = true;
+  location.hash = href;
+}
+
 function route() {
+  arrived = moving;
+  moving = false;
   const hash = location.hash || "#/";
   const before = shown && screenOf(read(shown));
   if (before?.list) scrolls.set(shown, window.scrollY);
@@ -136,7 +148,7 @@ function route() {
 function render(now) {
   dispose?.();
   shell.update(now); // xếp khung trước, để màn hình đo đúng bề rộng
-  if (now.screen !== "practice") leaveFullscreen(); // sang bài kế thì ở nguyên toàn màn hình
+  if (now.screen !== "practice" && !(arrived && now.lesson)) leaveFullscreen(); // sang bài kế thì ở nguyên toàn màn hình
   dispose = now.draw();
   named(now.home);
   updateBar(Boolean(now.screen));
@@ -153,16 +165,30 @@ function redraw() {
   window.scrollTo(0, scrollY);
 }
 
+/** Trang của một bài. Tự sang tới đây thì chờ người học xem hình minh họa rồi vào bước đầu tiên. */
+function lessonPage(lesson) {
+  if (!arrived || !autoNext()) return lessonView(root, lesson);
+  const first = firstStep(lesson);
+  return lessonView(root, lesson, { next: { href: first.href, label: "Tập ngay" }, seconds: lesson.look.length ? LESSON_WAIT : PLAIN_LESSON_WAIT, go: advanceTo });
+}
+
 function practice(lesson, pieceId, hands) {
-  // Gợi ý bước kế: tay tiếp theo của bài này, rồi mục kế trong bài học, rồi bài học sau
-  const flat = lesson.play.flatMap(([p, list]) => list.map((k) => [p, k]));
-  const at = flat.findIndex(([p, k]) => p === pieceId && k === hands);
-  const after = flat[at + 1];
-  const next = at >= 0 && after
-    ? { href: `#/bai/${lesson.id}/${after[0]}/${after[1]}`, label: after[0] === pieceId ? (after[1] === "RL" ? "Ghép hai tay" : "Sang tay trái") : `Tiếp: ${pieceById(after[0]).title}` }
-    : lesson.ears.length ? { href: `#/nghe-hop-am/${lesson.ears[0]}`, label: "Sang phần luyện nghe" } : nextStep(lesson);
-  const view = new PracticeView(root, { piece: pieceById(pieceId), hands, names: lesson.names || undefined, back: origin ?? `#/bai/${lesson.id}`, next });
+  const at = stepsOf(lesson).findIndex((s) => s.id === pieceId && s.hands === hands);
+  const view = new PracticeView(root, {
+    piece: pieceById(pieceId), hands, names: lesson.names || undefined, back: origin ?? `#/bai/${lesson.id}`,
+    place: { dots: stepDots(lesson, at), text: `Bài ${lesson.number}${at < 0 ? "" : `, bước ${at + 1}/${stepsOf(lesson).length}`}` },
+    next: (good) => stepAfter(lesson, at, good), trail: (next) => trail(lesson, at, next?.href), go: advanceTo,
+  });
   return () => view.dispose();
+}
+
+function listening(ear) {
+  const back = origin ?? "#/luyen";
+  const lesson = lessonOfEar(ear.id);
+  const at = stepsOf(lesson).findIndex((s) => s.id === ear.id && s.hands === null);
+  // Mở từ mục Luyện tập thì chỉ là luyện thêm, không dẫn đi đâu
+  const flow = arrived || back.startsWith("#/bai/") ? { next: () => stepAfter(lesson, at), trail: (next) => trail(lesson, at, next.href), go: advanceTo } : null;
+  return earView(root, ear, Math.random, back, flow);
 }
 
 function drill(definition) {

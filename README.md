@@ -76,6 +76,19 @@ Xem thử ở cỡ khác ngay trên máy tính: `tests/khung.html?rong=390&cao=8
 
 Bài đọc nốt và bài kiểm tra đầu vào dùng chung chế độ này; bài kiểm tra chỉ làm mờ nút, không mở toàn màn hình.
 
+## Tự đi tiếp và lộ trình
+
+Đạt một bước (đúng từ 90%, chơi theo nhịp thì còn phải đều nhịp) là trang đếm 5 giây rồi tự mở bước kế, tay không phải rời phím đàn. `js/view/advance.js` lo phần đếm, `stepAfter` trong `js/course/path.js` chọn bước kế:
+
+- Thứ tự: từng tay của một bản nhạc, bản kế trong bài, mục còn bỏ dở của bài đó, rồi bài học sau. Hết phần chung thì tới chỗ chọn nhánh, hết nhánh thì tới bài kiểm tra cuối cấp.
+- Sang bài học mới thì mở trang của bài, chờ 20 giây để xem hình minh họa (8 giây nếu bài không có hình), rồi vào bước đầu tiên.
+- Chạm màn hình, cuộn, Esc, Tab hoặc chuyển sang ứng dụng khác là dừng đếm. Còn đánh đàn thì chờ thêm.
+- Dưới 90% thì ở lại. Ở bảng kết quả, đánh lại nốt đầu của bài là chơi lại, không cần chạm màn hình.
+- Kho bản nhạc, luyện đọc nốt, và luyện nghe mở từ mục Luyện tập thì không tự đi đâu. Đang bật **Ghi lại lượt chơi** cũng vậy, để kịp lưu tệp.
+- Tắt trong **Cài đặt → Khi đạt một bước**.
+
+Lộ trình (`js/view/trail.js`) hiện ở ba chỗ: đầu màn hình tập ghi bài và bước đang tập, bảng kết quả ghi bước vừa đạt với bước sắp tới, và `#/lo-trinh` vẽ cả ba cấp trên một hình, mỗi bài một phím.
+
 ## Cấu trúc
 
 Không có bước build. Trình duyệt nạp thẳng các module trong `js/`.
