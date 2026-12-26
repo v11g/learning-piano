@@ -76,6 +76,10 @@ Xem thử ở cỡ khác ngay trên máy tính: `tests/khung.html?rong=390&cao=8
 
 Bài đọc nốt và bài kiểm tra đầu vào dùng chung chế độ này; bài kiểm tra chỉ làm mờ nút, không mở toàn màn hình.
 
+## Nhịp và phách
+
+Bài 2 dùng `js/view/beat-visual.js` (trong bài học: `beat(chú thích, số phách, hàng)`): bóng chạm đất đúng từng phách, cú rơi vào phách 1 cao hơn, thanh của mỗi nốt đầy dần theo thời gian, và phần Gõ theo chấm sớm hay trễ. Gõ bằng phím đàn (micro, USB MIDI), phím máy tính hoặc chạm vào hình. Lúc gõ theo trang chỉ phát tiếng nhịp để micro không nghe nhầm. Trễ đều qua micro được trừ đi. Các bài khác vẫn dùng `rhythm`. Kiểm thử: `tests/beat.test.mjs`.
+
 ## Tự đi tiếp
 
 Đạt một bước (đúng từ 90%, chơi theo nhịp thì còn phải đều nhịp) là trang đếm 5 giây rồi tự mở bước kế, tay không phải rời phím đàn. `js/view/advance.js` lo phần đếm, `stepAfter` trong `js/course/path.js` chọn bước kế:

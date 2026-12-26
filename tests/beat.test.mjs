@@ -89,6 +89,8 @@ test("gõ sớm, gõ trễ và lỡ nốt được nói rõ", () => {
   assert.equal(app.querySelectorAll(".tap.early").length, 8);
   play([[0], [1, 0.2], [2, 0.2], [3], [4], [5, 0.2]]);
   assert.match(coach(), /3\/8 nốt đúng lúc\. Bạn hay vào trễ/);
+  play([[0], [1], [2]]);
+  assert.match(coach(), /3\/8 nốt đúng lúc\. Còn 5 nốt chưa gõ/);
   play([]);
   assert.match(coach(), /Chưa thấy bạn gõ/);
 });

@@ -378,14 +378,14 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .beat-name { font-weight: 600; font-size: 15px; }
 .lane { position: relative; display: block; height: 48px; }
 .block { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; border: 2px solid var(--paper); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, #3b82f6 24%, var(--paper)); color: var(--ink); background-clip: padding-box; }
-.block > i { position: absolute; inset: 0; background: #2f6fe0; transform: scaleX(0); transform-origin: left; }
+.block > i { position: absolute; inset: 0; background: color-mix(in srgb, #3b82f6 62%, var(--paper)); transform: scaleX(0); transform-origin: left; }
 .block > small, .note-shape { position: relative; }
 .block > small { font-size: 14px; font-weight: 600; white-space: nowrap; }
-.block.on { color: #fff; }
 .block.rest { background: none; border: 2px dashed var(--line); }
 .note-shape { flex: none; width: 17px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 .note-shape .solid { fill: currentColor; }
-.taps { height: 34px; margin-top: 10px; border-radius: 10px; background: var(--ground); }
+.beats > :last-child { margin-top: 10px; }
+.taps { height: 34px; border-radius: 10px; background: var(--ground); }
 .taps i { position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
 .taps .target { width: 4px; height: 100%; border-radius: 2px; background: var(--line); }
 .taps .target.missed { background: var(--bad); }

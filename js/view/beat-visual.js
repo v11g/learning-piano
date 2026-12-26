@@ -26,7 +26,7 @@ function shape(tag, attributes, ...children) {
 function noteShape(beats) {
   const whole = beats >= 4;
   const head = shape("ellipse", { cx: 9, cy: 25, rx: whole ? 7.2 : 6, ry: whole ? 4.8 : 4.4, transform: whole ? "" : "rotate(-22 9 25)", class: beats >= 2 ? "hollow" : "solid" });
-  return shape("svg", { viewBox: "0 0 18 32", class: "note-shape", "aria-hidden": "true" }, head, ...(whole ? [] : [shape("path", { d: "M14.600 23V3" })]));
+  return shape("svg", { viewBox: whole ? "0 9 18 32" : "0 0 18 32", class: "note-shape", "aria-hidden": "true" }, head, ...(whole ? [] : [shape("path", { d: "M14.6 23V3" })]));
 }
 
 /** Lệch chừng này giây vẫn là đúng lúc. */
@@ -102,7 +102,6 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     lines.forEach((l, i) => {
       l.root.classList.toggle("chosen", i === row);
       l.blocks.forEach((b) => (b.fill.style.transform = "scaleX(0)"));
-      l.blocks.forEach((b) => b.node.classList.remove("on"));
     });
     dots = [];
     taps.replaceChildren(...lines[row].blocks.filter((b) => b.sounds).map((b) => h("i.target", { style: `left:${place(b.start)}` })));
@@ -114,19 +113,20 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     const part = at - beat;
     const here = ((beat % beats) + beats) % beats;
     const last = here === beats - 1;
-    const y = -(last ? HIGH - 4 : LOW) * 4 * part * (1 - part) * 1;
+    const y = -(last ? HIGH - 4 : LOW) * 4 * part * (1 - part);
     const squash = playing ? 1 - 0.28 * Math.exp(-part * 14) : 1;
     ball.style.left = place(here + part);
     next.style.left = place(part - 1);
     for (const b of [ball, next]) b.style.transform = `translate(-50%, ${y.toFixed(1)}px) scale(${(2 - squash).toFixed(3)}, ${squash.toFixed(3)})`;
-    ball.style.opacity = last ? 1 - part : 1;
-    next.style.opacity = last ? part : 0;
+    // Cuối ô: bóng này mờ đi ở mép phải trong lúc bóng của ô sau hiện ra ở mép trái, cùng rơi vào phách 1.
+    const turn = last ? Math.max(0, (part - 0.7) / 0.3) : 0;
+    ball.style.opacity = 1 - turn;
+    next.style.opacity = turn;
     numbers.forEach((n, i) => n.classList.toggle("on", playing && i === here));
     const inBar = here + part;
     for (const b of lines[chosen].blocks) {
       const done = !playing || at < 0 ? 0 : Math.min(1, Math.max(0, (inBar - b.start) / b.size));
       b.fill.style.transform = `scaleX(${done.toFixed(3)})`;
-      b.node.classList.toggle("on", done > 0);
     }
   }
   const rest = () => draw(0, false);
@@ -228,9 +228,11 @@ export function beatVisual({ caption, beats, rows, first = rows.length - 1 }) {
     const good = results.filter((r) => r === "good").length;
     const early = results.filter((r) => r === "early").length;
     const late = results.length - good - early;
+    const missed = total - results.length;
     if (!results.length) return say("Chưa thấy bạn gõ. Chạm vào hình, bấm phím cách, hoặc bật micro rồi gõ một phím đàn.", "partial");
     const advice = good === total && !extra ? (chosen === 0 ? "" : " Thử hàng khác nhé.")
       : extra > total / 2 ? " Chỉ gõ khi có nốt mới, không phải mỗi phách."
+        : missed > early + late ? ` Còn ${missed} nốt chưa gõ.`
         : early > late ? " Bạn hay vào sớm, chờ bóng chạm đất hãy gõ." : late > early ? " Bạn hay vào trễ, gõ đúng lúc bóng chạm đất." : " Nhìn bóng và đếm thành tiếng rồi thử lại.";
     say(`${good}/${total} nốt đúng lúc.${advice}`, good >= total * 0.75 && !extra ? "good" : "partial");
   }
