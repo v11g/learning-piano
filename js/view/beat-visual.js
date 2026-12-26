@@ -377,8 +377,9 @@ export function beatVisual({ caption, beats, rows, unit = 4, bar = beats, group 
   rest();
   const heavy = numbers.slice(0, bar).flatMap((_, i) => (strong(i) ? [i + 1] : []));
   say(foot ? "Bấm Nghe mẫu để thấy tay và chân lệch nhau. Gõ theo chỉ chấm phần tay."
+    : together ? "Xanh là tay phải, cam là tay trái. Tập từng hàng cho đều rồi tới hàng Ghép."
     : heavy.length > 1 ? `Bóng chạm đất ở mỗi số đếm, rơi vào ${heavy.slice(0, -1).join(", ")} và ${heavy[heavy.length - 1]} từ cao hơn. Bấm một hàng để nghe.`
-      : unit === 4 && played.some((l) => l.blocks.some((b) => near(b.start % 1, 0.5))) ? "Bóng chạm đất là phách, lên cao nhất là chữ “và”. Bấm một hàng để nghe."
+      : unit === 4 && played.every((l) => l.blocks.every((b) => whole(b.start * 4))) && played.some((l) => l.blocks.some((b) => near(b.start % 1, 0.5))) ? "Bóng chạm đất là phách, lên cao nhất là chữ “và”. Bấm một hàng để nghe."
         : "Mỗi phách bóng chạm đất một lần, phách 1 rơi từ cao hơn. Bấm một hàng để nghe.");
   root.dispose = () => {
     stop();

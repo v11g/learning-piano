@@ -353,7 +353,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .flat-keyboard [data-hand="L"] rect { fill: #e07222; }
 .flat-keyboard [data-hand="R"] .middle-c, .flat-keyboard [data-hand="L"] .middle-c { fill: #fff; }
 .beat-visual { grid-column: 1 / -1; }
-.beats { --name: 78px; outline: 0; touch-action: manipulation; }
+.beats { --name: 92px; outline: 0; touch-action: manipulation; }
 .beat-line, .beat-row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; gap: 10px; }
 .sky { position: relative; margin-top: 18px; border-bottom: 3px solid var(--ink); }
 .arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
@@ -377,7 +377,7 @@ body[data-nav="tabs"] .update-bar span { flex: 1; }
 .block > small { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .block > .note-shape, .block > small:nth-child(2) { margin-left: 10px; }
 /* Thanh hẹp: bỏ chữ “phách”, rồi bỏ cả con số, chỉ còn hình nốt. */
-@container (max-width: 92px) { .block > small span { display: none; } .block > .note-shape { margin-left: 6px; } }
+@container (max-width: 104px) { .block > small span { display: none; } .block > .note-shape { margin-left: 6px; } }
 @container (max-width: 46px) { .block > small { display: none; } .block > .note-shape { margin: auto; } }
 .right .block, .block.right { background-color: color-mix(in srgb, var(--right) 22%, var(--paper)); }
 .right .block > i, .block.right > i { background: color-mix(in srgb, var(--right) 58%, var(--paper)); }
