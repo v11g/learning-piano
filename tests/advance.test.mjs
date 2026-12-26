@@ -1,4 +1,4 @@
-/** Tự sang bước kế: đi hết phần chung mà không chạm màn hình, dừng khi cần, và lộ trình hiện đúng chỗ. */
+/** Tự sang bước kế: đi hết phần chung mà không chạm màn hình, dừng khi cần. */
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { fakeBrowser } from "./fake-browser.mjs";
@@ -11,8 +11,7 @@ const { buildScore, stepsFor } = await import("../js/practice/score.js");
 const { pieceById } = await import("../js/course/pieces.js");
 const { LESSONS, lessonById, lessonsOf } = await import("../js/course/course.js");
 const { lessonProgress, stepsOf } = await import("../js/course/path.js");
-const { importProgress, recordPiece, recordTest, settings } = await import("../js/store.js");
-const { LEVEL_TESTS } = await import("../js/course/level-tests.js");
+const { importProgress, recordPiece, settings } = await import("../js/store.js");
 await import("../js/main.js");
 
 const tick = async () => {
@@ -197,35 +196,8 @@ test("kho bản nhạc và luyện đọc nốt không tự đi đâu", async ()
   run(0.1);
   assert.equal($(".result").hidden, false);
   assert.equal($(".go-next"), null);
-  assert.equal($(".trail"), null);
   await wait(20);
   assert.equal(here(), "#/ban-nhac/mary-phai/tap/R");
-});
-
-test("lộ trình: bảng kết quả ghi bước vừa đạt và bước sắp tới, đầu màn hình tập ghi bước đang tập", async () => {
-  await go("#/bai/do-dai-not/ba-truong-do/R");
-  assert.match($(".practice-title").textContent, /Bài 2, bước 1\/2/);
-  assert.equal(app.querySelectorAll(".step-dots i").length, 2);
-  play();
-  assert.equal(app.querySelectorAll(".trail-hands .done").length, 1);
-  assert.ok($(".trail-hands .here.done"));
-  assert.equal(app.querySelectorAll(".trail-hands .next").length, 1);
-  assert.equal(app.querySelectorAll(".trail .mini-keys i").length, 16);
-  await wait(5.2);
-  play();
-  assert.ok($(".trail .mini-keys .here.done")); // xong bài 2
-  assert.ok($(".trail .mini-keys .here + .next")); // sắp sang bài 3
-});
-
-test("trang lộ trình vẽ đủ ba cấp trên một hình và chỉ đúng một chỗ đang đứng", async () => {
-  await go("#/lo-trinh");
-  assert.equal(app.querySelectorAll(".overview .mini-keys i").length, LESSONS.length);
-  assert.equal(app.querySelectorAll(".overview .here").length, 1);
-  assert.match($(".overview h2").textContent, /bài 1: /);
-  for (const part of LEVEL_TESTS["so-cap"]) recordTest("so-cap", part.id);
-  await go("#/lo-trinh/nen-tang");
-  assert.equal(app.querySelectorAll(".overview .goal-test.done").length, 1);
-  assert.match($(".overview h2").textContent, /bài 46: /);
 });
 
 test("luyện nghe trong bài học: đạt thì đi tiếp; mở từ mục Luyện tập thì không", async () => {

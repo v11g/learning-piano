@@ -15,7 +15,7 @@ import { levelHref } from "./level-view.js";
 
 export const PLACES = [
   { id: "trang-dau", href: "#/", title: "Trang đầu", icon: "home" },
-  { id: "bai-hoc", href: "#/lo-trinh", title: "Lộ trình", icon: "path" },
+  { id: "bai-hoc", href: "#/lo-trinh", title: "Bài học", icon: "path" },
   { id: "luyen", href: "#/luyen", title: "Luyện tập", icon: "drill" },
   { id: "ban-nhac", href: "#/ban-nhac", title: "Bản nhạc", icon: "music" },
   { id: "cai-dat", href: "#/cai-dat", title: "Cài đặt", icon: "settings" },

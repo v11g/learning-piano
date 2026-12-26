@@ -27,8 +27,8 @@ export class PracticeView {
   /**
    * @param {HTMLElement} root
    * @param {{piece:object, hands?:string, names?:boolean, drill?:object, back:string, stage?:object,
-   *   next?:object|((good:boolean)=>object), place?:{dots:HTMLElement, text:string}, trail?:(next:object)=>HTMLElement, go?:(href:string)=>void}} options
-   *   next: bước kế { href, label }; place, trail: chỗ đang đứng trong lộ trình; có `go` thì đạt là tự sang bước kế
+   *   next?:object|((good:boolean)=>object), go?:(href:string)=>void}} options
+   *   next: bước kế { href, label }; có `go` thì đạt là tự sang bước kế
    */
   constructor(root, options) {
     this.root = root;
@@ -100,10 +100,10 @@ export class PracticeView {
     this.summary = h("span.summary");
     this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
 
-    const about = [options.place?.text, options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
+    const about = [options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
     const top = h("header.practice-top",
       h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
-      h("div.practice-title", h("h1", score.title), about && h("p", options.place?.dots, about)),
+      h("div.practice-title", h("h1", score.title), about && h("p", about)),
       this.input);
     const bottom = h("footer.controls",
       this.drill ? null : this.optionPanel, this.drill ? null : this.optionsToggle,
@@ -588,13 +588,12 @@ export class PracticeView {
     // Bước kế tính sau khi đã ghi kết quả, vì bài vừa xong hay chưa là tùy lượt này
     const next = typeof this.options.next === "function" ? this.options.next(good) : this.options.next;
     const recorded = this.#recordingBlock(headline);
-    const path = this.options.trail?.(good ? next : null);
     // Đang ghi lại thì người chơi cần lưu tệp trước, nên không tự đi
     this.going = good && next && this.options.go && autoNext() && !recorded
       ? advance({ next, seconds: STEP_WAIT, go: this.options.go, signal: this.abort.signal, onStop: () => hint.isConnected && (hint.textContent = replay) }) : null;
     const replay = this.drill ? "" : this.mode === "tempo" ? "Đánh nốt đầu trên đàn thì trang đếm lại từ đầu." : "Đánh lại từ nốt đầu là chơi lại, không cần chạm màn hình.";
     const hint = h("p.result-hint", { role: "status" }, this.going ? `Tự đi tiếp sau ${STEP_WAIT} giây. Chạm màn hình để ở lại, đánh nốt đầu để chơi lại.` : replay);
-    const goal = path && !good ? "Đúng từ 90% là sang bước kế." : null;
+    const goal = this.options.go && !good ? "Đúng từ 90% là sang bước kế." : null;
     if (good && next && !this.drill) again.classList.remove("primary");
     const following = this.going ? this.going.nodes : next ? [h(`a.button${good && !this.drill ? ".primary" : ""}`, { href: next.href, onclick: (event) => {
       if (!this.options.go || !good || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -603,7 +602,7 @@ export class PracticeView {
     } }, next.label)] : [];
     const wire = !good && !this.drill && hub.source === "mic" && hub.midiSupported && settings.instrument === "dien" ? "Đàn điện nối dây USB thì trang nhận đúng từng phím." : null;
     this.result.replaceChildren(h("div.result-card", { class: `result-card${good ? " good" : ""}` },
-      h("h2", headline), [...lines, goal, wire].filter(Boolean).map((l) => h("p", l)), path, good ? null : bars || null, recorded,
+      h("h2", headline), [...lines, goal, wire].filter(Boolean).map((l) => h("p", l)), good ? null : bars || null, recorded,
       h("div.result-actions", good && !this.drill ? [...following, again] : [again, ...following]), hint, good ? bars || null : null));
     this.finishedAt = performance.now() / 1000;
     this.result.hidden = false;

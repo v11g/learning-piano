@@ -21,7 +21,6 @@ import { PracticeView } from "./view/practice-view.js";
 import { settingsView } from "./view/settings-view.js";
 import { Shell } from "./view/shell.js";
 import { testView } from "./view/test-view.js";
-import { stepDots, trail } from "./view/trail.js";
 
 const shell = new Shell(document.getElementById("app"));
 const root = shell.page;
@@ -176,8 +175,7 @@ function practice(lesson, pieceId, hands) {
   const at = stepsOf(lesson).findIndex((s) => s.id === pieceId && s.hands === hands);
   const view = new PracticeView(root, {
     piece: pieceById(pieceId), hands, names: lesson.names || undefined, back: origin ?? `#/bai/${lesson.id}`,
-    place: { dots: stepDots(lesson, at), text: `Bài ${lesson.number}${at < 0 ? "" : `, bước ${at + 1}/${stepsOf(lesson).length}`}` },
-    next: (good) => stepAfter(lesson, at, good), trail: (next) => trail(lesson, at, next?.href), go: advanceTo,
+    next: (good) => stepAfter(lesson, at, good), go: advanceTo,
   });
   return () => view.dispose();
 }
@@ -187,7 +185,7 @@ function listening(ear) {
   const lesson = lessonOfEar(ear.id);
   const at = stepsOf(lesson).findIndex((s) => s.id === ear.id && s.hands === null);
   // Mở từ mục Luyện tập thì chỉ là luyện thêm, không dẫn đi đâu
-  const flow = arrived || back.startsWith("#/bai/") ? { next: () => stepAfter(lesson, at), trail: (next) => trail(lesson, at, next.href), go: advanceTo } : null;
+  const flow = arrived || back.startsWith("#/bai/") ? { next: () => stepAfter(lesson, at), go: advanceTo } : null;
   return earView(root, ear, Math.random, back, flow);
 }
 

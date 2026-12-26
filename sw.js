@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "d00d3c4";
+const VERSION = "2738719";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "d840da0e130f558e",
+  "css/app.css": "0f3dc41678028fe3",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -74,7 +74,7 @@ const FILES = {
   "js/library/songs-viet.js": "65de5f834993a3e9",
   "js/library/tune.js": "2c22c6522fe0b1b6",
   "js/library/tunes.js": "e538fa211e319888",
-  "js/main.js": "64e54cd220fb1d84",
+  "js/main.js": "36d3e61620b11cd0",
   "js/offline.js": "a49078095099ab61",
   "js/practice/fingering.js": "78156f1abf1f09dc",
   "js/practice/match.js": "74f7b6e8b5a6d372",
@@ -86,7 +86,7 @@ const FILES = {
   "js/view/check.js": "3c47776e98821874",
   "js/view/dom.js": "71177cd27ba79655",
   "js/view/drills-view.js": "9a16928e1183c43c",
-  "js/view/ear-view.js": "e818f44d2b335328",
+  "js/view/ear-view.js": "39d75c92821b7cc1",
   "js/view/focus.js": "4d1faed24d823561",
   "js/view/home-view.js": "e97952b16d612fef",
   "js/view/input-bar.js": "d7ac3c94f964970d",
@@ -97,18 +97,17 @@ const FILES = {
   "js/view/level-view.js": "de0c5477b31960b3",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",
   "js/view/notation.js": "c89ea44808cc19bb",
-  "js/view/path-view.js": "f7ba8c8a8389daae",
+  "js/view/path-view.js": "00ae2bb5b6b97faf",
   "js/view/placement-view.js": "2cb2f438ed54e0f2",
-  "js/view/practice-view.js": "66eea0bd67fcd12a",
+  "js/view/practice-view.js": "f34312f0b454f2e6",
   "js/view/settings-view.js": "44be70535013aacf",
   "js/view/sheet-lines.js": "70a18f26ed75c8b8",
   "js/view/sheet-view.js": "5fdae4706ff8bab9",
   "js/view/sheets-view.js": "d4527aa8101c0be0",
-  "js/view/shell.js": "4fc1cf1ea2b88ed3",
+  "js/view/shell.js": "96029d7493decb58",
   "js/view/stage2d.js": "3f1c477be8a7d158",
   "js/view/stage3d.js": "047a5265c0a96cd9",
   "js/view/test-view.js": "21de5c7781a95d85",
-  "js/view/trail.js": "3ec68b2e45098722",
   "js/view/visuals.js": "5eaa0ff89b15e2d0",
   "manifest.webmanifest": "5d0eafb16ed82fe0",
   "selftest.html": "6872c05044aa9e80",

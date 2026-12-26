@@ -66,7 +66,7 @@ test("điều hướng: máy tính, máy tính bảng, điện thoại dọc và
 test("điều hướng chỉ đúng nơi đang đứng, nút quay lại về chỗ đã mở", async () => {
   const place = () => app.querySelector(".place[aria-current]")?.textContent;
   const back = () => app.querySelector(".page .icon-button").getAttribute("href");
-  for (const [hash, name] of [["#/", "Trang đầu"], ["#/lo-trinh", "Lộ trình"], ["#/luyen", "Luyện tập"], ["#/ban-nhac", "Bản nhạc"], ["#/cai-dat", "Cài đặt"], ["#/nghe", "Cài đặt"], ["#/huong-di", "Lộ trình"], ["#/chon-bai", "Lộ trình"], ["#/bai/elise", "Lộ trình"], ["#/khong-co", "Trang đầu"]]) {
+  for (const [hash, name] of [["#/", "Trang đầu"], ["#/lo-trinh", "Bài học"], ["#/luyen", "Luyện tập"], ["#/ban-nhac", "Bản nhạc"], ["#/cai-dat", "Cài đặt"], ["#/nghe", "Cài đặt"], ["#/huong-di", "Bài học"], ["#/chon-bai", "Bài học"], ["#/bai/elise", "Bài học"], ["#/khong-co", "Trang đầu"]]) {
     await go(hash);
     assert.equal(place(), name, hash);
     assert.equal(app.querySelectorAll("h1").length, 1, hash);

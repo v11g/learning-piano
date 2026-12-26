@@ -17,7 +17,7 @@ const NAMES = { major: "Trưởng", minor: "Thứ", maj7: "Trưởng bảy", 7: 
 const KINDS = { major: [0, 4, 7], minor: [0, 3, 7], maj7: [0, 4, 7, 11], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10], maj9: [0, 4, 7, 11, 14], 9: [0, 4, 7, 10, 14], m9: [0, 3, 7, 10, 14], "7b9": [0, 4, 7, 10, 13] };
 const SPREAD = 1.2; // giây, để gom các nốt của một hợp âm gõ rải
 
-/** @param {{next:()=>object, trail:function, go:function}|null} flow đang đi theo lộ trình thì đạt là tự sang bước kế */
+/** @param {{next:()=>object, go:function}|null} flow đang đi theo lộ trình thì đạt là tự sang bước kế */
 export function earView(root, ear, random = Math.random, back = "#/luyen", flow = null) {
   const controller = new AbortController();
   const { signal } = controller;
@@ -138,7 +138,6 @@ export function earView(root, ear, random = Math.random, back = "#/luyen", flow 
     const going = next && autoNext() ? advance({ next, seconds: STEP_WAIT, go: flow.go, signal }) : null;
     card.replaceChildren(h("h2", `${right}/${asked} hợp âm đúng`),
       h("p", share >= 0.8 ? next ? (going ? "Đạt. Trang tự đi tiếp, chạm màn hình để ở lại." : "Đạt.") : "Đạt. Sang bài khác được rồi." : "Từ 80% là đạt. Nghe chậm lại, hát theo nốt trầm trước khi chọn."),
-      next ? flow.trail(next) : "",
       h("div.row", going ? going.nodes : next && h("a.button.primary", { href: next.href }, next.label),
         h(`button${next ? "" : ".primary"}`, { type: "button", onclick: () => earRestart() }, "Lượt mới"), h("a.button", { href: `#/bai/${lesson.id}` }, `Về bài ${lesson.number}`)));
   }
