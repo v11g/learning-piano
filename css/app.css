@@ -583,6 +583,22 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 .coach[data-tone="partial"] { color: var(--left); }
 .stage { position: relative; background: var(--ebony); overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.stage canvas[hidden] { display: none; }
+.looks { flex: none; }
+.looks button { gap: 6px; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+
+/* Kiểu xem: chỉ nốt rơi. Khuông nhạc nhường hết chỗ, lời nhắc còn một dải mỏng */
+.practice[data-look="keys"] { grid-template-rows: auto minmax(0, 1fr); }
+[data-look="keys"] .notation { display: none; }
+[data-look="keys"] .coach { min-height: 62px; display: grid; place-items: center; } /* đủ hai dòng, để vùng nốt rơi không đổi cỡ theo lời nhắc */
+[data-look="keys"] .progress-line { height: 5px; }
+/* Kiểu xem: chỉ khuông nhạc. Vạch tiến độ, tiếng đếm và bảng kết quả dời lên trên khuông */
+.practice[data-look="sheet"] { grid-template-rows: minmax(0, 1fr) 0; background: var(--paper); }
+[data-look="sheet"] .stage { position: static; overflow: visible; background: none; }
+[data-look="sheet"] .progress-line { inset: auto 0 var(--bottom-bar, 61px); background: var(--line); }
+[data-look="sheet"].bare .progress-line { bottom: env(safe-area-inset-bottom); }
+[data-look="sheet"] .count-in { z-index: 1; inset: calc(var(--top-bar, 57px) + 4px) 0 auto; place-items: start end; padding-right: 48px; font-size: 64px; line-height: 1; color: var(--right); }
+[data-look="sheet"] .result { z-index: 5; position: fixed; }
 .count-in { position: absolute; inset: 0; display: grid; place-items: center; font-size: 110px; font-weight: 800; color: #fff; pointer-events: none; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: var(--paper); }
 .control-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
@@ -729,6 +745,10 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .control-options .speed input { flex: 1; }
 }
 /* Điện thoại: nút phụ chỉ còn biểu tượng */
+@media (max-width: 699px) {
+  .looks button { padding: 6px 10px; }
+  .looks button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 699px), (max-height: 500px) {
   .control-buttons button { flex: 0 0 48px; padding: 8px 6px; }
   .control-buttons button.primary { flex: 1 1 auto; }
@@ -740,11 +760,23 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
   .result-card { padding: 14px 18px; }
   .result-card h2 { font-size: 21px; }
   .result-actions { margin-top: 10px; }
-  .practice { grid-template-rows: minmax(100px, var(--sheet-low, 1.35fr)) minmax(90px, 1fr); }
+  .practice[data-look="both"] { grid-template-rows: minmax(100px, var(--sheet-low, 1.35fr)) minmax(90px, 1fr); }
   .practice.focused { padding-top: var(--top-bar, 48px); } /* lời nhắc đứng yên trên dải này, chỉ các nút biến mất */
   /* Gọi nút ra giữa bài: hàng nút nằm trên vùng nốt rơi, phím đàn vẫn bấm được */
   .focused:not(.bare) > .controls { top: var(--stage-top, 50%); bottom: auto; }
   .bare > .controls { display: none; }
+  .control-buttons { flex: 0 1 auto; }
+  .looks { margin: 0 auto; }
+  .looks button { padding: 6px 10px; }
+  .options-toggle { order: 1; margin-left: 0; }
+  /* Chỉ nốt rơi: đang chơi thì nốt rơi chiếm trọn màn hình, lời nhắc chỉ hiện khi đánh sai hoặc thiếu */
+  .practice[data-look="keys"].focused { padding-top: 0; }
+  .focused[data-look="keys"]:not(.bare) > .controls { top: var(--top-bar, 48px); }
+  .bare[data-look="keys"] .coach { top: calc(12px + env(safe-area-inset-top)); left: 50%; right: auto; width: max-content; max-width: calc(100% - 120px); min-height: 0; height: auto; padding: 6px 14px; border-radius: 10px; background: var(--paper); transform: translateX(-50%); }
+  .bare[data-look="keys"] .coach:not([data-tone="wrong"], [data-tone="partial"]), .bare[data-look="keys"] .coach:empty { visibility: hidden; }
+  .bare[data-look="keys"] .listening { top: calc(13px + env(safe-area-inset-top)); }
+  /* Chỉ khuông nhạc: không có vùng nốt rơi, nên hàng nút gọi ra nằm lại ở đáy */
+  .focused[data-look="sheet"]:not(.bare) > .controls { top: auto; bottom: 0; }
   .control-options { grid-template-columns: repeat(6, 1fr); width: min(660px, calc(100% - 16px)); }
   .control-options .choice { grid-column: span 3; }
   .control-options > button, .control-options > button:last-child { grid-column: span 2; }

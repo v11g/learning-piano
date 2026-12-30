@@ -1,5 +1,6 @@
 /**
  * Màn hình tập một bài: khuông nhạc ở trên, bàn phím 3D ở dưới.
+ * Ba kiểu xem: chỉ nốt rơi (keys), cả hai (both, mặc định), chỉ khuông nhạc (sheet). Nghe và chấm thì như nhau.
  * Ba trạng thái: chờ nốt (wait), chạy theo nhịp (tempo), nghe mẫu (demo).
  */
 import { audio, now } from "../audio/engine.js";
@@ -17,8 +18,11 @@ import { inputBar } from "./input-bar.js";
 import { rangeFor } from "./keyboard-layout.js";
 import { Notation } from "./notation.js";
 import { Stage2D } from "./stage2d.js";
+import { StageNames } from "./stage-names.js";
 
 const HAND_LABEL = { R: "Tay phải", L: "Tay trái", RL: "Hai tay" };
+const LOOKS = [["keys", "falling", "Nốt rơi"], ["both", "both", "Cả hai"], ["sheet", "sheet", "Khuông nhạc"]];
+const LOW = "(max-height: 500px) and (min-width: 560px)"; // điện thoại nằm ngang, như trong app.css
 const LISTEN_LAG = 0.22; // micro cần chừng này giây để báo xong một nốt
 const REPLAY_AFTER = 1.2; // giây sau khi hết bài, để tiếng ngân của nốt cuối không bị coi là chơi lại
 const HINT_AFTER = 6; // giây, trong bài luyện đọc nốt
@@ -42,6 +46,8 @@ export class PracticeView {
     this.mode = "wait";
     this.speed = settings.speed ?? 0.7;
     this.names = options.names ?? settings.names ?? false;
+    this.namesAsked = Boolean(settings.names); // tự bật tên nốt, khác với bài đầu khóa bật sẵn
+    this.look = !this.drill && LOOKS.some(([key]) => key === settings.look) ? settings.look : "both";
     this.click = settings.click ?? true;
     this.loop = null;
     this.playedOnScreen = false;
@@ -76,10 +82,9 @@ export class PracticeView {
     this.clickButton = h("button", { type: "button", "aria-pressed": String(this.click), onclick: () => this.#toggleClick() }, icon("click"), h("span", "Tiếng nhịp"));
     this.speedLabel = h("output", { for: "speed" });
     this.speedInput = h("input", { id: "speed", type: "range", min: 40, max: 120, step: 5, value: Math.round(this.speed * 100), "aria-label": "Tốc độ", oninput: () => this.#setSpeed(this.speedInput.value / 100) });
-    const nameButton = h("button.text", { type: "button", "aria-pressed": String(this.names), onclick: () => {
-      this.names = !this.names;
+    this.nameButton = h("button.text", { type: "button", "aria-pressed": String(this.#named), onclick: () => {
+      this.names = this.namesAsked = !this.#named;
       settings.names = this.names;
-      nameButton.setAttribute("aria-pressed", String(this.names));
       this.#renderNotation();
     } }, "Tên nốt");
     const focusButton = h("button", { type: "button", "aria-pressed": String(focusWanted()), onclick: () => {
@@ -96,24 +101,34 @@ export class PracticeView {
 
     // Màn hình rộng: các lựa chọn nằm thẳng trên thanh dưới. Điện thoại: gom vào một bảng để nhường chỗ cho khuông nhạc và phím.
     this.optionPanel = h("div.control-options", { id: "practice-options" }, hands, modes,
-      h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel), this.clickButton, nameButton, focusButton, this.recordButton);
+      h("label.speed", h("span", "Tốc độ"), this.speedInput, this.speedLabel), this.clickButton, this.nameButton, focusButton, this.recordButton);
     this.summary = h("span.summary");
     this.optionsToggle = h("button.options-toggle", { type: "button", "aria-expanded": "false", "aria-controls": "practice-options", onclick: () => this.#openOptions(!this.optionPanel.classList.contains("open")) }, icon("settings"), this.summary);
+
+    const looks = LOOKS.map(([key, sign, text]) => h("button", { type: "button", title: text, "aria-label": text, "aria-pressed": String(key === this.look), "data-look": key, onclick: () => this.#setLook(key) }, icon(sign), h("span", text)));
+    this.lookSwitch = this.drill ? null : h("div.choice.looks", { role: "group", "aria-label": "Kiểu xem" }, looks);
 
     const about = [options.piece.source, this.#eased && "micro chấm nốt chính"].filter(Boolean).join(", ");
     const top = h("header.practice-top",
       h("a.icon-button", { href: options.back, "aria-label": "Quay lại" }, icon("back")),
       h("div.practice-title", h("h1", score.title), about && h("p", about)),
-      this.input);
+      this.lookSwitch, this.input);
     const bottom = h("footer.controls",
       this.drill ? null : this.optionPanel, this.drill ? null : this.optionsToggle,
       h("div.control-buttons", this.playButton, this.drill ? null : this.demoButton, this.drill ? null : this.loopButton));
+    // Điện thoại nằm ngang: thanh đầu dành cho lời nhắc, nên nút chọn kiểu xem xuống thanh dưới, chỗ còn trống
+    const low = window.matchMedia?.(LOW);
+    const seat = () => this.lookSwitch && (low?.matches ? bottom.append(this.lookSwitch) : this.input.before(this.lookSwitch));
+    seat();
+    low?.addEventListener?.("change", seat, { signal: this.abort.signal });
     // Vạch tiến độ và chấm báo đang nghe là hai thứ còn lại khi các nút đã ẩn
     this.progress = h("i");
     this.dot = h("span.listening", { "aria-hidden": "true" }, h("i"));
     const stage = h("section.stage", this.canvas, h("div.progress-line", { "aria-hidden": "true" }, this.progress), this.count, this.result);
     this.main = h("main.practice", top, h("section.sheet", this.dot, this.notationHost, this.coach), stage, bottom);
     this.main.classList.toggle("is-drill", Boolean(this.drill));
+    this.main.dataset.look = this.look;
+    this.notation.alone = this.look === "sheet";
     this.root.replaceChildren(this.main);
     this.focus = new FocusMode(this.main, { bars: () => [top, bottom], busy: () => this.optionPanel.classList.contains("open"), signal: this.abort.signal });
     this.#setSpeed(this.speed);
@@ -128,10 +143,9 @@ export class PracticeView {
     this.observer = new ResizeObserver(() => {
       measure();
       this.notation.layout();
-      this.stage?.resize();
-      if (this.view) this.stage?.update({ ...this.view, delta: 0 }); // đổi cỡ làm trắng canvas, vẽ lại ngay cho khỏi chớp
+      this.#fitStage();
     });
-    for (const part of [top, bottom, this.notationHost, this.canvas]) this.observer.observe(part);
+    for (const part of [top, bottom, this.notationHost, this.canvas, this.fallingCanvas]) if (part) this.observer.observe(part);
     // Lần xếp chỗ đầu tiên không cần chuyển động
     requestAnimationFrame(() => requestAnimationFrame(() => this.main.classList.add("eased")));
   }
@@ -144,7 +158,66 @@ export class PracticeView {
     this.summary.replaceChildren(h("b", HAND_LABEL[this.hands]), h("small", this.mode === "tempo" ? `Theo nhịp, ${Math.round(this.speed * 100)}%` : "Chờ nốt đúng"));
   }
 
-  async #openStage() {
+  /** Đổi kiểu xem ngay giữa bài: chỗ đang chơi, điểm và tiếng nghe được giữ nguyên. */
+  #setLook(look) {
+    if (look === this.look) return;
+    const waiting = !this.running && this.coach.dataset.tone === ""; // đang nhắc nốt kế thì nhắc lại theo kiểu xem mới
+    this.look = settings.look = look;
+    this.main.dataset.look = look;
+    for (const button of this.lookSwitch.children) button.setAttribute("aria-pressed", String(button.dataset.look === look));
+    this.notation.alone = look === "sheet";
+    this.#renderNotation();
+    this.notation.follow(Math.max(0, this.tick));
+    this.#openStage();
+    if (waiting && this.result.hidden) this.#coachNext();
+  }
+  /** Tên nốt trên khuông. Chỉ xem khuông nhạc là để tự đọc, nên chỉ hiện khi người dùng tự bật. */
+  get #named() {
+    return this.names && !this.drill && (this.look !== "sheet" || this.namesAsked);
+  }
+  /** Đang tự đọc khuông nhạc: lời nhắc không nói tên nốt, trừ khi đã vấp hai lần ở cùng một chỗ. */
+  get #reading() {
+    return this.look === "sheet" && this.wrongHere < 2;
+  }
+
+  /** Hai bàn phím, mỗi kiểu xem một cái: 3D (hoặc 2D) đi cùng khuông nhạc, và bản nốt rơi có tên. Cái nào dùng tới mới dựng. */
+  get #stages() {
+    return [this.stage, this.falling].filter(Boolean);
+  }
+  get #shown() {
+    return this.look === "keys" ? this.falling : this.look === "both" ? this.stage : null;
+  }
+  #flash(...what) {
+    this.#shown?.flash(...what); // chớp chỉ sống nửa giây, bàn phím đang ẩn không cần
+  }
+  #markNote(...what) {
+    for (const stage of this.#stages) stage.markNote(...what);
+  }
+  #fitStage() {
+    this.#shown?.resize();
+    if (this.view) this.#shown?.update({ ...this.view, delta: 0 }); // đổi cỡ làm trắng canvas, vẽ lại ngay cho khỏi chớp
+  }
+  #openStage() {
+    this.canvas.hidden = this.look !== "both";
+    if (this.fallingCanvas) this.fallingCanvas.hidden = this.look !== "keys";
+    if (this.look === "keys" && !this.falling) {
+      this.fallingCanvas = h("canvas.falling", { "aria-label": "Bàn phím có tên nốt" });
+      this.canvas.after(this.fallingCanvas);
+      this.observer?.observe(this.fallingCanvas);
+      this.falling = new StageNames(this.fallingCanvas, { onKey: (midi) => hub.press(midi) });
+      this.#dress(this.falling, this.stage);
+    }
+    if (this.look === "both" && !this.stage) this.opening ??= this.#openKeyboard();
+    this.#fitStage();
+  }
+  /** Bàn phím vừa dựng nhận bài và những nốt đã đánh từ bàn phím kia. */
+  #dress(stage, other) {
+    stage.resize();
+    this.#fillStage(stage);
+    for (const { note, step, state } of other?.notes ?? []) if (state) stage.markNote(step, note.midi, state);
+  }
+
+  async #openKeyboard() {
     const onKey = (midi) => hub.press(midi);
     let Stage = Stage2D;
     if (!this.options.stage && settings.view !== "2d") {
@@ -166,8 +239,8 @@ export class PracticeView {
       this.observer.observe(fresh);
       this.stage = new Stage2D(fresh, { onKey });
     }
-    this.stage.resize();
-    this.#fillStage();
+    this.#dress(this.stage, this.falling);
+    this.#fitStage();
   }
 
   #listen() {
@@ -214,7 +287,9 @@ export class PracticeView {
   }
 
   #renderNotation() {
-    this.notation.render(this.score, { hands: this.hands, names: this.names && !this.drill, fingers: this.drill ? "none" : "given" });
+    this.notation.render(this.score, { hands: this.hands, names: this.#named, fingers: this.drill ? "none" : "given" });
+    for (const [id, state] of [...this.notation.marks]) this.notation.mark(id, state); // vẽ lại giữa bài thì các nốt đã chơi vẫn giữ màu
+    this.nameButton.setAttribute("aria-pressed", String(this.#named));
     // Bài có nhiều nốt cao thấp thì khuông nhạc được chia thêm chiều cao, để nốt không nhỏ đi
     const rows = (fr) => {
       const share = Math.min(0.68, (fr / (1 + fr)) * this.notation.grow);
@@ -243,11 +318,13 @@ export class PracticeView {
     return this.piece.listen === "main" && !hub.midiNames.length;
   }
 
-  #fillStage() {
-    if (!this.stage || !this.steps) return;
+  #fillStage(...only) {
+    if (!this.steps) return;
     const midis = this.score.steps.flatMap((s) => s.notes.map((n) => n.midi));
-    this.stage.setScore(this.score, this.drill ? [] : this.all, rangeFor(this.drill ? [48, 79, ...midis] : midis));
-    this.stage.clearMarks();
+    for (const stage of only.length ? only : this.#stages) {
+      stage.setScore(this.score, this.drill ? [] : this.all, rangeFor(this.drill ? [48, 79, ...midis] : midis));
+      stage.clearMarks();
+    }
   }
 
   #range() {
@@ -267,7 +344,7 @@ export class PracticeView {
     this.result.hidden = true;
     this.errors.fill(0);
     this.notation.clearMarks();
-    this.stage?.clearMarks();
+    for (const stage of this.#stages) stage.clearMarks();
     const [from, to] = this.#range();
     this.session = new WaitSession(this.steps, from, to);
     this.tick = this.steps[from]?.start ?? 0;
@@ -297,7 +374,7 @@ export class PracticeView {
     if (!this.result.hidden) return this.#hearAfter(heard);
     if (this.mode === "wait") this.#hearWaiting(heard);
     else if (this.running === "tempo") this.#hearInTempo(heard);
-    else for (const midi of heard.strong(0.8)) this.stage?.flash(midi, "hit");
+    else for (const midi of heard.strong(0.8)) this.#flash(midi, "hit");
   }
 
   /** Bảng kết quả đang mở: đánh nốt đầu của bài là chơi lại, không phải với tay ra màn hình. */
@@ -325,16 +402,16 @@ export class PracticeView {
     const step = this.steps[session.index];
     const { hits, wrongs, advanced } = session.hear(heard);
     this.judged?.push({ t: heard.time, step: step.index, hits, wrongs, advanced });
-    for (const midi of hits) this.stage?.flash(midi, "hit");
+    for (const midi of hits) this.#flash(midi, "hit");
     for (const note of step.notes) if (hits.includes(note.midi)) this.notation.mark(note.id, "hit");
     if (hits.length && !session.done) this.focus.played();
     if (wrongs.length) this.#showWrong(step, wrongs, { tell: !advanced, sure: heard.exact });
     else if (!advanced && hits.length) {
       const missing = step.notes.filter((n) => session.missing.includes(n.midi));
-      this.#say(`Còn thiếu ${missing.map((n) => this.#noteLabel(n)).join(", ")}. Đánh lại cả hợp âm.`, "partial");
+      this.#say(this.#reading ? `Còn thiếu ${missing.length} nốt. Đánh lại cả hợp âm.` : `Còn thiếu ${missing.map((n) => this.#noteLabel(n)).join(", ")}. Đánh lại cả hợp âm.`, "partial");
     }
     if (!advanced) return;
-    for (const note of step.notes) this.stage?.markNote(step.index, note.midi, "hit");
+    for (const note of step.notes) this.#markNote(step.index, note.midi, "hit");
     this.waitingSince = now();
     this.wrongHere = 0;
     if (session.done) this.#finishWaiting(heard.time);
@@ -347,8 +424,8 @@ export class PracticeView {
   #showWrong(step, wrongs, { tell = true, sure = false } = {}) {
     this.wrongHere++;
     this.errors[this.#measureOf(step.start)]++;
-    for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
-    if (tell) this.#say(`${sure ? "Bạn vừa đánh" : "Trang nghe thấy"} ${wrongs.map((m) => this.#nameNear(m)).join(", ")}. Cần ${this.#describe(step)}.`, "wrong");
+    for (const midi of wrongs) this.#flash(midi, "wrong", this.#nameNear(midi));
+    if (tell) this.#say(`${sure ? "Bạn vừa đánh" : "Trang nghe thấy"} ${wrongs.map((m) => this.#nameNear(m)).join(", ")}. ${this.#reading ? "Đọc lại nốt đang sáng" : `Cần ${this.#describe(step)}`}.`, "wrong");
   }
 
   #finishWaiting(time) {
@@ -416,14 +493,14 @@ export class PracticeView {
     this.judged?.push({ t: heard.time, hits, wrongs });
     if (hits.length) this.focus.played();
     for (const { midi, step, offset } of hits) {
-      this.stage?.flash(midi, "hit");
+      this.#flash(midi, "hit");
       const item = this.tempoSteps[step];
       for (const note of item.notes) if (note.midi === midi) this.notation.mark(note.id, "hit");
-      this.stage?.markNote(item.index, midi, "hit");
+      this.#markNote(item.index, midi, "hit");
       const late = Math.abs(offset) > this.tempo.onTime;
       this.#say(late ? (offset < 0 ? "Hơi sớm" : "Hơi trễ") : "Đúng nhịp", late ? "partial" : "good");
     }
-    for (const midi of wrongs) this.stage?.flash(midi, "wrong", this.#nameNear(midi));
+    for (const midi of wrongs) this.#flash(midi, "wrong", this.#nameNear(midi));
     if (wrongs.length && !hits.length) this.#say(`Nốt lạ: ${wrongs.map((m) => this.#nameNear(m)).join(", ")}`, "wrong");
   }
 
@@ -497,7 +574,7 @@ export class PracticeView {
       for (const { step, midis } of this.tempo.expire(t - (hub.midiNames.length ? 0 : LISTEN_LAG))) {
         const item = this.tempoSteps[step];
         for (const note of item.notes) if (midis.includes(note.midi)) this.notation.mark(note.id, "missed");
-        for (const midi of midis) this.stage?.markNote(item.index, midi, "missed");
+        for (const midi of midis) this.#markNote(item.index, midi, "missed");
       }
       // Chờ thêm người chơi chậm ở cuối bài, còn đủ nốt rồi thì dừng luôn
       const over = t - zero - (until - from) * spt - LISTEN_LAG;
@@ -635,7 +712,7 @@ export class PracticeView {
   }
   #clearLoop() {
     if (!this.loop) {
-      this.#say("Bấm vào ô nhịp đầu, rồi ô nhịp cuối của đoạn muốn lặp.", "");
+      this.#say(this.look === "keys" ? "Chuyển sang Cả hai hoặc Khuông nhạc để bấm chọn ô nhịp muốn lặp." : "Bấm vào ô nhịp đầu, rồi ô nhịp cuối của đoạn muốn lặp.", "");
       return;
     }
     this.loop = null;
@@ -689,6 +766,7 @@ export class PracticeView {
     if (!this.session || this.session.done) return;
     const step = this.steps[this.session.index];
     if (this.drill) this.#say(this.hinting ? this.#describe(step) : this.#ready ? "Đọc nốt đang sáng rồi bấm trên đàn." : "Bật micro hoặc nối đàn điện để bắt đầu.", "");
+    else if (this.#reading) this.#say(this.#ready ? "Đọc nốt đang sáng rồi bấm trên đàn." : "Bật micro hoặc nối đàn điện, rồi đọc nốt đang sáng và bấm trên đàn.", "");
     else this.#say(this.#ready ? `${this.hands === "RL" ? "" : "Bấm "}${this.#describe(step)}` : `Bật micro hoặc nối đàn điện, rồi bấm ${this.#describe(step)}`, "");
   }
 
@@ -757,7 +835,7 @@ export class PracticeView {
       if (this.hinting) targets = new Map(this.all[step].notes.filter((n) => !this.session.got.has(n.midi)).map((n) => [n.midi, n.hand]));
     } else if (this.mode === "tempo") targets = new Map(this.all[0].notes.map((n) => [n.midi, n.hand]));
     this.view = { tick: this.tick, step, targets, delta, held: this.held };
-    this.stage?.update(this.view);
+    this.#shown?.update(this.view);
     this.frame = requestAnimationFrame((t) => this.#draw(t));
   }
 
@@ -768,6 +846,6 @@ export class PracticeView {
     cancelAnimationFrame(this.frame);
     this.observer.disconnect();
     this.input.dispose();
-    this.stage?.dispose();
+    for (const stage of this.#stages) stage.dispose();
   }
 }

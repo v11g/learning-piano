@@ -2,7 +2,7 @@
 import { QUARTER } from "../practice/score.js";
 import { keyboardLayout } from "./keyboard-layout.js";
 
-const COLORS = { R: "#3b82f6", L: "#f08431", hit: "#2fbf7a", wrong: "#f0476f", missed: "#5d6070" };
+export const COLORS = { R: "#3b82f6", L: "#f08431", hit: "#2fbf7a", wrong: "#f0476f", missed: "#5d6070" };
 
 export class Stage2D {
   constructor(canvas, { onKey } = {}) {
@@ -12,7 +12,7 @@ export class Stage2D {
     this.notes = [];
     if (onKey) {
       canvas.addEventListener("pointerdown", (event) => {
-        const midi = this.#pick(event);
+        const midi = this.pick(event);
         if (midi !== null) onKey(midi);
       });
     }
@@ -102,7 +102,7 @@ export class Stage2D {
           g.fill();
         }
         // Số ngón ngay trên phím cần bấm, vì khối nốt ngắn không đủ chỗ ghi số
-        const finger = hand && !flash ? this.#fingerAt(key.midi, tick) : null;
+        const finger = hand && !flash ? this.fingerAt(key.midi, tick) : null;
         if (finger) {
           g.fillStyle = "#fff";
           g.font = `800 ${Math.min(24, width * 0.62)}px "Be Vietnam Pro", sans-serif`;
@@ -118,7 +118,7 @@ export class Stage2D {
   }
 
   /** Số ngón của nốt gần thời điểm này nhất trên phím đó. */
-  #fingerAt(midi, tick) {
+  fingerAt(midi, tick) {
     let best = null;
     for (const item of this.notes) {
       if (item.note.midi === midi && (!best || Math.abs(item.start - tick) < Math.abs(best.start - tick))) best = item;
@@ -126,7 +126,7 @@ export class Stage2D {
     return best?.note.finger ?? null;
   }
 
-  #pick(event) {
+  pick(event) {
     const box = this.canvas.getBoundingClientRect();
     const x = ((event.clientX - box.left) / box.width) * this.layout.width;
     const keyHeight = Math.min(box.height * 0.38, (box.width / this.layout.width) * 5);

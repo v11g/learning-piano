@@ -63,6 +63,22 @@ Sáu nơi: **Trang đầu** (`#/`), **Bài học** (`#/lo-trinh`, `#/lo-trinh/de
 
 Xem thử ở cỡ khác ngay trên máy tính: `tests/khung.html?rong=390&cao=844&may=android&nen=dark#/lo-trinh`. Khung này đổi được cỡ, nền tối và loại máy mà trang tưởng là đang chạy; nó không thay được một chiếc điện thoại thật.
 
+## Ba kiểu xem khi tập
+
+Nhóm nút **Kiểu xem** trên màn hình tập (điện thoại nằm ngang thì ở thanh dưới) đổi được cả giữa bài và được nhớ cho bài sau. Nghe và chấm thì như nhau ở cả ba:
+
+| Kiểu | Trên màn hình | Dùng khi |
+|---|---|---|
+| **Nốt rơi** | Nốt rơi chiếm cả màn hình, tên nốt trên mọi phím và mọi khối (`js/view/stage-names.js`) | Tìm xem bài mới nằm ở đâu trên phím |
+| **Cả hai** (mặc định) | Khuông nhạc ở trên, nốt rơi ở dưới | Tập hằng ngày |
+| **Khuông nhạc** | Chỉ khuông nhạc, nốt to hơn khi điện thoại nằm ngang | Tập đọc |
+
+- Ở **Khuông nhạc**, lời nhắc không nói tên nốt; vấp hai lần ở cùng một chỗ mới nói. Tên nốt mà các bài đầu khóa bật sẵn cũng ẩn, trừ khi người dùng tự bật **Tên nốt**.
+- Ở **Nốt rơi**, màn hình hẹp thì trượt ngang theo bài để phím đủ rộng cho tên. Phím đen gọi thăng hay giáng theo cách bài viết. Kiểu này luôn vẽ 2D, vì nhìn thẳng thì khối thẳng hàng với phím và chữ dễ đọc.
+- Bài luyện đọc nốt và các bài kiểm tra không có nút này.
+
+Kiểm thử: `tests/looks.test.mjs`.
+
 ## Chế độ tập trung
 
 Ở màn hình tập, nốt đúng đầu tiên làm mờ tiêu đề và các nút; khi chơi theo nhịp thì ẩn ngay lúc đếm nếu đã có tiếng đàn vào. Còn lại khuông nhạc, phím, lời nhắc nốt cần bấm, vạch tiến độ và chấm báo đang nghe. `js/view/focus.js` lo việc này:

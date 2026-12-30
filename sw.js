@@ -4,7 +4,7 @@
  * và trình duyệt nhận ra có bản mới. Bản mới tải ngầm, chờ người dùng bấm Cập nhật rồi mới thay bản đang chạy.
  */
 // <danh-sach>
-const VERSION = "85ac73b";
+const VERSION = "b0c1834";
 const FILES = {
   "assets/icon.svg": "70582ef5e12f6a62",
   "assets/icons/apple-touch-icon.png": "ac4e52329663860c",
@@ -32,7 +32,7 @@ const FILES = {
   "assets/piano/Fs4.mp3": "146c503d21a31e33",
   "assets/piano/Fs5.mp3": "58235e2a5760d430",
   "assets/piano/Fs6.mp3": "c56176a960ef50e7",
-  "css/app.css": "a4a44dd3f8aa4e42",
+  "css/app.css": "b17a055a32a0e888",
   "css/fonts.css": "19f6eb4c6eb64cef",
   "index.html": "5567b39db639bf49",
   "js/audio/capture-worklet.js": "b1e8ec1f4c28027f",
@@ -86,7 +86,7 @@ const FILES = {
   "js/view/beat-visual.js": "f298c3aa1fcd499c",
   "js/view/branch-view.js": "e9825c75ea35eb60",
   "js/view/check.js": "3c47776e98821874",
-  "js/view/dom.js": "41587ca5b7e587a3",
+  "js/view/dom.js": "ac9af12b64af756a",
   "js/view/drills-view.js": "9a16928e1183c43c",
   "js/view/ear-view.js": "de552cb25e5fca22",
   "js/view/focus.js": "4d1faed24d823561",
@@ -98,16 +98,17 @@ const FILES = {
   "js/view/lesson-view.js": "8877655dfdfb3b7b",
   "js/view/level-view.js": "de0c5477b31960b3",
   "js/view/listen-view.js": "ed5f3b28b6644a1b",
-  "js/view/notation.js": "226a38fc7fb55704",
+  "js/view/notation.js": "14293068c7c40e3e",
   "js/view/path-view.js": "00ae2bb5b6b97faf",
   "js/view/placement-view.js": "2cb2f438ed54e0f2",
-  "js/view/practice-view.js": "da67bcdfd3c6f093",
+  "js/view/practice-view.js": "cd37f3f27043cbe8",
   "js/view/settings-view.js": "614d2a4a29fb697d",
   "js/view/sheet-lines.js": "fa20e05400b26ce0",
   "js/view/sheet-view.js": "ede6f252098cd27c",
   "js/view/sheets-view.js": "d4527aa8101c0be0",
   "js/view/shell.js": "ab103d2e8bd394ac",
-  "js/view/stage2d.js": "3f1c477be8a7d158",
+  "js/view/stage-names.js": "7a53619a4f7f39b1",
+  "js/view/stage2d.js": "b9fcd076a5ef8c85",
   "js/view/stage3d.js": "047a5265c0a96cd9",
   "js/view/test-view.js": "21de5c7781a95d85",
   "js/view/theory-view.js": "c56d506de95c63e4",
