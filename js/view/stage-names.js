@@ -139,7 +139,16 @@ export class StageNames extends Stage2D {
         if (finger) {
           g.fillStyle = INK;
           g.font = `800 ${Math.min(24, width * 0.7)}px ${FONT}`;
-          g.fillText(finger, x, line + height * (black ? 0.3 : 0.72 - (middle ? 0.05 : 0)));
+          // Phím trắng: đứng ngay trên tên nốt; phím ngắn thì nhường chỗ cho tên, số ngón đã có trên khối
+          const room = height * 0.4 - size * (middle ? 2.6 : 1.7);
+          const tall = Math.min(24, width * 0.7);
+          if (black) g.fillText(finger, x, line + height * 0.3);
+          else if (room >= tall * 0.8) g.fillText(finger, x, h - size * (middle ? 2.6 : 1.7) - tall * 0.45);
+          else {
+            const small = Math.min(tall, height * 0.6 - 4, 14);
+            g.font = `800 ${small}px ${FONT}`;
+            g.fillText(finger, x, h - size * (middle ? 2.3 : 1.55) - small * 0.5);
+          }
         }
         if (flash?.text) {
           g.fillStyle = "#ff8fa8";

@@ -484,11 +484,11 @@ export class Notation {
     if (!this.svg) return;
     const height = this.host.clientHeight || this.naturalHeight;
     // Nhỉnh hơn cỡ vừa mắt một chút, nhưng không vượt ra ngoài khung
-    // Đứng một mình (alone) thì chỗ cao thừa ra không làm nốt phình lên: bề ngang phải thấy được hơn một ô nhịp rưỡi
+    // Đứng một mình (alone) thì chỗ cao thừa ra không làm nốt phình lên: phải nhìn trước được vài ô nhịp
     let room = height;
     if (this.alone) {
       const bar = this.bars.reduce((sum, b) => sum + b.end - b.x, 0) / this.bars.length;
-      room = Math.min(380, Math.max(244, (this.usual * (this.host.clientWidth || 800)) / (bar * 1.6 * BIGGER)));
+      room = Math.min(this.usual * 1.4, 380, Math.max(244, (this.usual * (this.host.clientWidth || 800)) / (bar * 1.6 * BIGGER)));
     }
     this.scale = Math.min(BIGGER * Math.min(1.9, Math.max(0.55, room / this.usual)), Math.max(0.55, height / this.naturalHeight));
     // VexFlow ghi cỡ gốc vào style, và style thắng thuộc tính, nên phải đặt lại ở style.
