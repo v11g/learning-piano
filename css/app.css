@@ -597,7 +597,7 @@ select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid
 [data-look="sheet"] .stage { position: static; overflow: visible; background: none; }
 [data-look="sheet"] .progress-line { inset: auto 0 var(--bottom-bar, 61px); background: var(--line); }
 [data-look="sheet"].bare .progress-line { bottom: env(safe-area-inset-bottom); }
-[data-look="sheet"] .count-in { z-index: 1; inset: calc(var(--top-bar, 57px) + 4px) 0 auto; place-items: start end; padding-right: 48px; font-size: 64px; line-height: 1; color: var(--right); }
+[data-look="sheet"] .count-in { z-index: 1; inset: calc(var(--top-bar, 57px) + 12px) 24px auto auto; width: 92px; height: 92px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 56px; line-height: 1; }
 [data-look="sheet"] .result { z-index: 5; position: fixed; }
 .count-in { position: absolute; inset: 0; display: grid; place-items: center; font-size: 110px; font-weight: 800; color: #fff; pointer-events: none; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: var(--paper); }
