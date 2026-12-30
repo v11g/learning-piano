@@ -95,7 +95,8 @@ export class StageNames extends Stage2D {
       const color = COLORS[state ?? note.hand];
       g.fillStyle = color;
       this.block(x - width / 2, bottom - height - 1, width, height, Math.min(6, width / 4));
-      this.label(nameOf(note), x, bottom, { width, height, color, narrow: key.black, finger: note.finger });
+      // Khối đã bấm chỉ còn một mẩu ở mép phím thì thôi ghi tên, kẻo đè lên khối kế tiếp
+      if (state !== "hit" || height > 18) this.label(nameOf(note), x, bottom, { width, height, color, narrow: key.black, finger: note.finger });
       g.globalAlpha = 1;
     }
 
